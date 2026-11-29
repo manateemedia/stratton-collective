@@ -74,7 +74,7 @@ export default function FirmForm({ phone, phoneHref, email, siteName }) {
 
   return (
     <form className="fa-form" onSubmit={submit}>
-      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="fa-hp" aria-hidden="true" value={f.company_website || ""} onChange={(e) => set("company_website", e.target.value)} />
+      <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="new-password" className="fa-hp" aria-hidden="true" value={f.zq_hp_field || ""} onChange={(e) => set("zq_hp_field", e.target.value)} />
 
       <fieldset>
         <legend>Your firm</legend>

@@ -21,7 +21,8 @@ async function send(key, body) {
 export async function POST(req) {
   let d;
   try { d = await req.json(); } catch { return Response.json({ ok: false, error: "bad_request" }, { status: 400 }); }
-  if (clean(d.company_website)) return Response.json({ ok: true }); // honeypot: pretend success for bots
+  // Honeypot. Browser autofill can fill hidden fields, so we never drop a request: we only flag it.
+  const maybeSpam = !!clean(d.zq_hp_field);
 
   const f = {
     firm: clean(d.firm, 150), website: clean(d.website, 200), city: clean(d.city, 100), state: clean(d.state, 50),
@@ -47,10 +48,10 @@ export async function POST(req) {
   const html = `<h2>New firm account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: contact within 72 hours.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
-  const ok = await send(key, { from: `Firm signups <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email, subject: `New firm account request: ${f.firm} (${SITE.name})`, html, text });
+  const ok = await send(key, { from: `Firm signups <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New firm account request: ${f.firm} (${SITE.name})`, html, text });
   if (!ok) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
 
-  await send(key, {
+  if (!maybeSpam) await send(key, {
     from: `${SITE.name} <hello@${FROM_DOMAIN}>`, to: [f.email], reply_to: TO,
     subject: `We received your firm account request`,
     text: `Hi ${f.name},\n\nThanks for creating a firm account with ${SITE.name} for ${f.firm}. Your account is under review, and we will contact you within 72 hours to finish setting it up.\n\nQuestions in the meantime? Call or text ${SITE.phone} or reply to this email.\n\n${SITE.name}\n${SITE.url}`,
