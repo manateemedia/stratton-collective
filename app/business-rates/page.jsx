@@ -25,7 +25,7 @@ const PLAN_INCLUDES = [
 ];
 
 export const metadata = {
-  title: `Notary Rates for Law Firms and Businesses | ${SITE.name}`,
+  title: "Notary Rates for Law Firms and Businesses",
   description: `Online notary rates for law firms and businesses: ${FIRM_RATE.price} per session at ${FIRM_RATE.minimum}, or monthly plans from ${PLANS[0].price}. One monthly invoice. ${SITE.name}, ${SITE.city}.`,
   alternates: { canonical: "/business-rates" },
 };
@@ -42,8 +42,9 @@ export default function Page() {
         lead={`Send us your clients and we handle the online signing. A flat firm rate or a monthly plan, with one invoice each month.`}
         image={IMG.laptopCall}
         primary="online"
+        showBook={false}
       >
-        <p style={{ marginTop: 16 }}><a className="btn btn-line" href="/stratton-collective-pricing-menu.pdf" download>Download the pricing menu (PDF)</a></p>
+        <p style={{ marginTop: 8 }}><a className="btn btn-ink" href="/stratton-collective-pricing-menu.pdf" download>Download the pricing menu (PDF)</a></p>
       </Hero>
 
       <section className="band">

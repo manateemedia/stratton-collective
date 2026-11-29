@@ -258,7 +258,7 @@ export function ThatEasy() {
 }
 
 // Page hero: text on paper, a large photo, and the seal pressed onto the photo's corner.
-export function Hero({ kicker, title, lead, image, primary = "mobile", children }) {
+export function Hero({ kicker, title, lead, image, primary = "mobile", showBook = true, children }) {
   return (
     <section className="hero">
       <div className="wrap hero-grid">
@@ -266,8 +266,8 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", children 
           {kicker && <p className="kicker">{kicker}</p>}
           <h1>{title}</h1>
           {lead && <p className="lead">{lead}</p>}
-          <BookButtons primary={primary} />
-          <a className="call-link" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
+          {showBook && <BookButtons primary={primary} />}
+          {showBook && <a className="call-link" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>}
           {children}
         </div>
         <div className="hero-media">
