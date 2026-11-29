@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     `# ${SITE.legalName}`,
     "",
-    `> Mobile and online notary based in Austin, Texas, run by Nicolette Stratton. A commissioned Texas notary public and online notary (Notary ID ${SITE.notaryId}, bonded and insured) and certified loan signing agent who travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across the Austin metro, and notarizes online by live video anywhere. Open 7 days, 8am to 8pm. Sister business of Stratton Collective in Gainesville, Florida.`,
+    `> Mobile and online notary based in Austin, Texas, run by Nicolette Stratton. A commissioned Texas notary public and online notary (Notary ID ${SITE.notaryId}, bonded and insured) and certified loan signing agent who travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across the Austin metro, and notarizes online by live video anywhere. Open 7 days, 8am to 8pm.`,
     "",
     `Phone (call or text): ${SITE.phone}`,
     `Email: ${SITE.email}`,

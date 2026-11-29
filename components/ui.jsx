@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE, PRICING, ADDONS, REVIEWS, REVIEWS_NOTE } from "@/lib/site";
+import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
 import { TOWNS } from "@/lib/towns";
 import { SERVICES } from "@/lib/services";
 import { PLACE_HUBS, HOSPITALS, JAILS } from "@/lib/places";
@@ -199,10 +199,10 @@ export function HomeHero() {
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href={SITE.bookMobile}>Book online</a>
           </div>
-          <a className="hero-rating" href={SITE.googleReviews}>
+          <p className="hero-rating">
             <span className="stars" aria-hidden>★★★★★</span>
-            <span><strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews in Gainesville, FL</span>
-          </a>
+            <span><strong>Texas commissioned</strong> notary, bonded and insured</span>
+          </p>
           <p className="hero-note">Open 7 days, 8am to 8pm. Emergency visits within the hour.</p>
         </div>
         <div className="needs-card">
@@ -359,15 +359,6 @@ export function Reviews({ count }) {
         <div className="reviews-head">
           <div>
             <h2>What clients say about Nicolette</h2>
-            <p className="muted small">{REVIEWS_NOTE}. Austin reviews coming soon.</p>
-            <div className="big-rating">
-              <span className="big-num">{SITE.rating}</span>
-              <span>
-                <span className="stars" aria-hidden>★★★★★</span>
-                <br />
-                <a href={SITE.googleReviews} target="_blank" rel="noopener">{SITE.reviewCount} Google reviews (Gainesville)</a>
-              </span>
-            </div>
           </div>
         </div>
         <ReviewCarousel reviews={list} googleUrl={SITE.googleReviews} />

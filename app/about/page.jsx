@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "About", path: "/about" }]} />
-      <Hero kicker="About us" title="An Austin notary who comes to you" lead="The ATX Notary is run by Nicolette Stratton, who also runs Stratton Collective, a 5-star mobile notary in Gainesville, Florida. Now she brings the same care to Austin families, hospital patients and real estate professionals." image={IMG.writingClose} />
+      <Hero kicker="About us" title="An Austin notary who comes to you" lead="The ATX Notary is run by Nicolette Stratton, an experienced mobile and online notary and certified loan signing agent. She brings patient, careful service to Austin families, hospital patients and real estate professionals." image={IMG.writingClose} />
       <Reviews count={3} />
       <Split image={IMG.brassSeal} title="Credentials">
         <ul>
