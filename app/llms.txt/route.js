@@ -1,3 +1,4 @@
+import { GUIDES } from "@/lib/guides";
 import { SITE, PRICING, ADDONS } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
 import { TOWNS } from "@/lib/towns";
@@ -42,6 +43,9 @@ export function GET() {
     `- [Jails and prisons](${u("/jail-notary-austin")}): $175 per visit`,
     ...JAILS.map((j) => `  - [${j.name}](${u("/" + j.slug)}), ${j.address}`),
     `- [Nursing homes, assisted living and hospice](${u("/nursing-home-notary-austin")})`,
+    "",
+    "## Guides (Texas notary rules explained)",
+    ...GUIDES.map((g) => `- [${g.title}](${u("/guides/" + g.slug)}): ${g.description}`),
     "",
     "## Towns served",
     ...TOWNS.map((t) => `- [Mobile notary in ${t.name}, TX](${u("/" + t.slug)})`),

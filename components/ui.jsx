@@ -67,6 +67,7 @@ export function Header() {
           <Link href="/places">Places</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/service-areas">Areas</Link>
+          <Link href="/guides">Guides</Link>
         </nav>
         <a className="nav-phone" href={SITE.phoneHref}>{SITE.phone}</a>
         <a className="btn btn-ink nav-cta" href={SITE.bookMobile}>Book a notary</a>
@@ -119,6 +120,7 @@ export function Footer() {
           <p className="footer-h">Company</p>
           <ul>
             <li><Link href="/about">About us</Link></li>
+            <li><Link href="/guides">Texas notary guides</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/business-rates">Law firm and business rates</Link></li>
             <li><Link href="/reviews">Reviews</Link></li>

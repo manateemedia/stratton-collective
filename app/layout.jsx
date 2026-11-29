@@ -12,7 +12,7 @@ export const metadata = {
   },
   description:
     "Same day mobile and online notary in Austin, TX. We come to your home, office or hospital room. Texas commissioned, bonded and insured. Call (352) 443-6272.",
-  openGraph: { siteName: SITE.name, type: "website", locale: "en_US", images: ["/atx-notary-logo-wide.png"] },
+  openGraph: { siteName: SITE.name, type: "website", locale: "en_US", images: ["/og.png"] },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
 };
