@@ -25,7 +25,7 @@ const PLAN_INCLUDES = [
 ];
 
 export const metadata = {
-  title: `Notary Rates for Law Firms and Businesses | ${SITE.name}`,
+  title: "Notary Rates for Law Firms and Businesses",
   description: `Online notary rates for law firms and businesses: ${FIRM_RATE.price} per session at ${FIRM_RATE.minimum}, or monthly plans from ${PLANS[0].price}. One monthly invoice. ${SITE.name}, ${SITE.city}.`,
   alternates: { canonical: "/business-rates" },
 };
