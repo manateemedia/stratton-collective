@@ -120,6 +120,7 @@ export function Footer() {
           <ul>
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/business-rates">Law firm and business rates</Link></li>
             <li><Link href="/reviews">Reviews</Link></li>
             <li><Link href="/faq">Questions</Link></li>
             <li><Link href="/what-is-a-notary-how-does-an-online-notary-work">How notarization works</Link></li>
