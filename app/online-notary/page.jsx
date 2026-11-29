@@ -1,6 +1,7 @@
 import { Hero, Split, Reviews, Steps, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import ConnectButton from "@/components/connect/ConnectButton";
 
 export const metadata = {
   title: "Online Notary Florida | Notarize by Video in Minutes",
@@ -22,7 +23,9 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Online Notary", path: "/online-notary" }]} />
-      <Hero primary="online" kicker="Remote online notarization" title="Get notarized online in minutes" lead="A live video session with a Florida commissioned online notary. Sign from home, work or anywhere in the world." image={IMG.videoCall} />
+      <Hero primary="online" kicker="Remote online notarization" title="Get notarized online in minutes" lead="A live video session with a Florida commissioned online notary. Sign from home, work or anywhere in the world." image={IMG.videoCall}>
+        <ConnectButton offlineHref={SITE.bookOnline} offlineLabel="Book an online notary time" className="hero-connect" />
+      </Hero>
       <Reviews />
       <section className="band">
         <div className="wrap">
