@@ -36,7 +36,7 @@ export async function POST(req) {
     return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
 
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.RESEND_API_KEY || process.env.resend_api_key;
   if (!key) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
 
   const rows = [
