@@ -66,6 +66,7 @@ export function Header() {
           <Link href="/services">Documents</Link>
           <Link href="/places">Places</Link>
           <Link href="/pricing">Pricing</Link>
+          <Link href="/florida-divorce-document-preparation">Divorce forms</Link>
           <Link href="/service-areas">Areas</Link>
           <Link href="/guides">Guides</Link>
         </nav>
