@@ -40,6 +40,7 @@ export function TeamForm() {
     const f = new FormData(e.currentTarget);
     const res = await post("/api/portal/team", {
       adminKey: f.get("adminKey"), name: f.get("name"), email: f.get("email"), bnEmail: f.get("bnEmail"), states: f.getAll("states"),
+      phone: f.get("phone"), towns: f.get("towns"),
     });
     const d = await res.json().catch(() => ({}));
     if (res.ok) setLink(d.setupLink); else setError(d.error || "Could not add the notary.");
@@ -52,6 +53,10 @@ export function TeamForm() {
       <label>Owner key<input name="adminKey" type="password" required autoComplete="off" /></label>
       <label>Notary name<input name="name" required maxLength={80} /></label>
       <label>Email they sign in with<input name="email" type="email" required /></label>
+      <label>Mobile phone<input name="phone" type="tel" /></label>
+      <label>Towns they cover for mobile signings (comma separated, or * for anywhere in the state)
+        <input name="towns" placeholder="Homosassa, Crystal River, Inverness" defaultValue="*" maxLength={1000} />
+      </label>
       <label>Their BlueNotary email (if different)<input name="bnEmail" type="email" /></label>
       <fieldset className="checks">
         <legend>Which clients can they take?</legend>

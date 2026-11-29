@@ -17,14 +17,16 @@ export async function POST(req) {
   const name = clean(body.name, 80);
   const email = clean(body.email, 254).toLowerCase();
   const bnEmail = clean(body.bnEmail, 254).toLowerCase() || null;
+  const towns = clean(body.towns, 1000) || "*";
+  const phone = clean(body.phone, 40) || null;
   const states = (Array.isArray(body.states) ? body.states : []).filter((s) => STATES.includes(s));
   if (!name || !isEmail(email) || !states.length) return json({ error: "Enter a name, an email and at least one state." }, 400);
   if (bnEmail && !isEmail(bnEmail)) return json({ error: "The BlueNotary email does not look right." }, 400);
   const token = newToken();
   await q(
-    `INSERT INTO notaries (name, email, bn_email, states, invite_token) VALUES ($1,$2,$3,$4,$5)
-     ON CONFLICT (email) DO UPDATE SET name = $1, bn_email = $3, states = $4, invite_token = $5, password_hash = NULL, online = FALSE`,
-    [name, email, bnEmail, states.join(","), token]
+    `INSERT INTO notaries (name, email, bn_email, states, invite_token, towns, phone) VALUES ($1,$2,$3,$4,$5,$6,$7)
+     ON CONFLICT (email) DO UPDATE SET name = $1, bn_email = $3, states = $4, invite_token = $5, towns = $6, phone = $7, password_hash = NULL, online = FALSE`,
+    [name, email, bnEmail, states.join(","), token, towns, phone]
   );
   return json({ ok: true, setupLink: `${new URL(req.url).origin}/notary-portal/setup?token=${token}` });
 }

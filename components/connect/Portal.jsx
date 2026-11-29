@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { JobsPanel } from "@/components/jobs/JobsUI";
 
 const post = (url, body) =>
   fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
@@ -103,6 +104,9 @@ export default function Portal({ initialName }) {
         <button className="btn btn-line" onClick={signOut}>Sign out</button>
       </div>
 
+      <JobsPanel />
+
+      <h2 className="portal-sub">Online notarizations</h2>
       {data?.testMode && <p className="portal-note">Test mode: BlueNotary is not connected yet, so sessions here are practice only.</p>}
       {lost && <p className="form-error" role="alert">Connection lost. Trying again…</p>}
 

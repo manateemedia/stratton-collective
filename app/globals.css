@@ -513,3 +513,12 @@ body:has(.portal-band) .sticky-book { display: none; }
 .link-btn { background: none; border: 0; padding: 4px; font: inherit; font-size: .9rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
 .hero-connect { margin-top: 22px; }
 body:has(.connect-band) .sticky-book { display: none; }
+
+/* Signing service: booking form and jobs */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+.connect-form .check-line { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.connect-form .check-line input { margin-top: 4px; }
+.book-total { font-size: 1.25rem; margin: 0; }
+.job-summary { white-space: pre-wrap; font-family: inherit; margin: 0; flex: 1 1 260px; }
+.jobs-panel { margin: 8px 0 32px; }
