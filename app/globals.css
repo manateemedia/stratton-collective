@@ -69,8 +69,8 @@ p { margin: 0 0 1em; }
 .sign-line a { font-family: var(--serif); font-style: italic; font-size: 1.1rem; text-decoration: none; color: var(--ink); }
 .hero-media { position: relative; }
 .hero-media .photo { width: 100%; aspect-ratio: 4 / 5; max-height: 600px; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(26,33,80,.45); }
-.hero-seal-link { position: absolute; left: -48px; bottom: -40px; }
-.hero-seal { color: var(--wax); background: rgba(255,255,255,.92); border-radius: 50%; transform: rotate(-12deg); mix-blend-mode: multiply; }
+.hero-seal-link { position: absolute; left: -48px; bottom: -40px; z-index: 3; }
+.hero-seal { display: block; color: var(--wax); background: #fff; border-radius: 50%; transform: rotate(-12deg); box-shadow: 0 0 0 6px #fff, 0 14px 30px -12px rgba(20,30,70,.45); }
 @media (max-width: 900px) { .hero-seal-link { left: auto; right: 12px; bottom: -36px; } .hero-seal { width: 118px; height: 118px; } }
 @media (prefers-reduced-motion: no-preference) {
   .hero-seal { animation: press .7s cubic-bezier(.2,.9,.3,1.2) .3s both; }
@@ -129,6 +129,8 @@ p { margin: 0 0 1em; }
 
 /* steps */
 .steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.steps-4 { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+@media (max-width: 1100px) { .steps-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 800px) { .steps { grid-template-columns: 1fr; gap: 22px; } }
 .steps li { border-top: 2px solid var(--ink); padding-top: 16px; }
 .step-n { font-family: var(--serif); font-size: 2.2rem; color: var(--seal); line-height: 1; display: block; margin-bottom: 8px; }
