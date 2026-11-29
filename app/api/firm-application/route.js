@@ -1,0 +1,59 @@
+import { SITE } from "@/lib/site";
+
+// Law firm account requests. Emails the details to us and a confirmation to the firm, via Resend.
+// Needs RESEND_API_KEY in Vercel (send-only key for mail.theatxnotary.com). Nothing is stored on our servers.
+const TO = "info@strattoncollective.org";
+const FROM_DOMAIN = "mail.theatxnotary.com";
+
+const clean = (v, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const list = (v) => (Array.isArray(v) ? v.map((x) => clean(x, 80)).filter(Boolean).slice(0, 20) : []);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function send(key, body) {
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return r.ok;
+}
+
+export async function POST(req) {
+  let d;
+  try { d = await req.json(); } catch { return Response.json({ ok: false, error: "bad_request" }, { status: 400 }); }
+  if (clean(d.company_website)) return Response.json({ ok: true }); // honeypot: pretend success for bots
+
+  const f = {
+    firm: clean(d.firm, 150), website: clean(d.website, 200), city: clean(d.city, 100), state: clean(d.state, 50),
+    attorneys: clean(d.attorneys, 30), practice: list(d.practice),
+    name: clean(d.name, 120), title: clean(d.title, 120), email: clean(d.email, 200), phone: clean(d.phone, 40), besttime: clean(d.besttime, 60),
+    docs: list(d.docs), signers: clean(d.signers, 30), witnesses: clean(d.witnesses, 30), clients: clean(d.clients, 60),
+    volume: clean(d.volume, 30), start: clean(d.start, 40), billing: clean(d.billing, 40), notes: clean(d.notes, 2000),
+  };
+  if (!f.firm || !f.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) || f.phone.length < 7 || !d.consent) {
+    return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
+  }
+
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
+
+  const rows = [
+    ["Site", `${SITE.name} (${SITE.url})`], ["Firm", f.firm], ["Website", f.website], ["Office", [f.city, f.state].filter(Boolean).join(", ")],
+    ["Attorneys", f.attorneys], ["Practice areas", f.practice.join(", ")], ["Contact", `${f.name}${f.title ? `, ${f.title}` : ""}`],
+    ["Email", f.email], ["Phone", f.phone], ["Best time to reach", f.besttime], ["Documents", f.docs.join(", ")],
+    ["Signers per document", f.signers], ["Witnesses needed", f.witnesses], ["Where clients are", f.clients],
+    ["Expected signings a month", f.volume], ["Want to start", f.start], ["Billing interest", f.billing], ["Notes", f.notes],
+  ].filter(([, v]) => v);
+  const html = `<h2>New firm account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: contact within 72 hours.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
+
+  const ok = await send(key, { from: `Firm signups <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email, subject: `New firm account request: ${f.firm} (${SITE.name})`, html, text });
+  if (!ok) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
+
+  await send(key, {
+    from: `${SITE.name} <hello@${FROM_DOMAIN}>`, to: [f.email], reply_to: TO,
+    subject: `We received your firm account request`,
+    text: `Hi ${f.name},\n\nThanks for creating a firm account with ${SITE.name} for ${f.firm}. Your account is under review, and we will contact you within 72 hours to finish setting it up.\n\nQuestions in the meantime? Call or text ${SITE.phone} or reply to this email.\n\n${SITE.name}\n${SITE.url}`,
+  });
+  return Response.json({ ok: true });
+}

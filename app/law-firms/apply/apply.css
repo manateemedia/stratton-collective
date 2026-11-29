@@ -1,0 +1,19 @@
+.fa-wrap { max-width: 860px; }
+.fa-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 14px; margin: 0 0 20px; background: #fff; }
+.fa-form legend { font-family: var(--serif); font-size: 1.35rem; color: var(--ink-deep); padding: 0 8px; }
+.fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 18px; margin-bottom: 10px; }
+.fa-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; color: var(--text); }
+.fa-form input:not([type=checkbox]), .fa-form select, .fa-form textarea { font: inherit; font-weight: 400; padding: 11px 12px; border: 1px solid #c9ccd8; border-radius: 8px; background: #fff; color: var(--text); min-height: 46px; }
+.fa-form input:focus, .fa-form select:focus, .fa-form textarea:focus { outline: 3px solid var(--brass); outline-offset: 1px; }
+.fa-full { margin-top: 6px; }
+.fa-q { font-weight: 700; margin: 6px 0 8px; }
+.fa-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.fa-form .fa-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--mist); }
+.fa-check input { width: 18px; height: 18px; accent-color: var(--ink); }
+.fa-form .fa-consent { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 500; margin: 6px 0 16px; }
+.fa-consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); flex: none; }
+.fa-submit { min-height: 54px; padding: 0 30px; font-size: 1.05rem; }
+.fa-submit[disabled] { opacity: .7; cursor: wait; }
+.fa-error { background: #fdecea; border: 1px solid #f3b8b1; color: #7a1d14; padding: 12px 14px; border-radius: 8px; }
+.fa-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fa-done { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 30px 26px; }
