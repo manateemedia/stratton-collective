@@ -39,7 +39,7 @@ export default function Page() {
         showBook={false}
       >
         <div className="cta-row" style={{ marginTop: 8 }}>
-          <a className="btn btn-ink" href={SETUP_HREF}>Set up your firm</a>
+          <Link className="btn btn-ink" href="/law-firms/apply">Create your firm account</Link>
           <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
         </div>
       </Hero>
@@ -82,9 +82,9 @@ export default function Page() {
       <section className="band tone-mist">
         <div className="wrap narrow">
           <h2>Ready to send your first client?</h2>
-          <p>Email or call us and we will set up your firm's portal, usually the same day.</p>
+          <p>Create your firm account in about 3 minutes. We review every account and contact you within 72 hours.</p>
           <div className="cta-row">
-            <a className="btn btn-ink" href={SETUP_HREF}>Set up your firm</a>
+            <Link className="btn btn-ink" href="/law-firms/apply">Create your firm account</Link>
             <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
           </div>
           <p className="disclaimer">A notary who is not an attorney cannot give legal advice or prepare legal documents. Your firm prepares the documents; we notarize them.</p>
