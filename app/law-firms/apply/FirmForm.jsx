@@ -17,6 +17,33 @@ function Checks({ name, options, value, onChange }) {
   );
 }
 
+function confetti() {
+  if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+  document.body.appendChild(c);
+  const ctx = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const colors = ["#a8352b", "#1f2a5c", "#e3be6a", "#6fa8dc", "#ffffff"];
+  const parts = Array.from({ length: 90 }, (_, i) => {
+    const left = i % 2 === 0;
+    return { x: left ? 0 : innerWidth, y: innerHeight * 0.75, vx: (left ? 1 : -1) * (4 + Math.random() * 7), vy: -(9 + Math.random() * 8),
+      w: 6 + Math.random() * 5, h: 8 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, color: colors[i % colors.length] };
+  });
+  const start = performance.now();
+  (function frame(t) {
+    const life = t - start;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.globalAlpha = Math.max(0, 1 - life / 1800);
+    for (const p of parts) {
+      p.vy += 0.35; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.cos(p.r * 2)); ctx.restore();
+    }
+    if (life < 1800) requestAnimationFrame(frame); else c.remove();
+  })(start);
+}
+
 export default function FirmForm({ phone, phoneHref, email, siteName }) {
   const [f, setF] = useState({ practice: [], docs: [], consent: false });
   const [state, setState] = useState("idle"); // idle | sending | done | error
@@ -28,7 +55,7 @@ export default function FirmForm({ phone, phoneHref, email, siteName }) {
     setState("sending");
     try {
       const r = await fetch("/api/firm-application", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
-      if (r.ok) { setState("done"); window.scrollTo({ top: 0, behavior: "smooth" }); } else setState("error");
+      if (r.ok) { setState("done"); confetti(); window.scrollTo({ top: 0, behavior: "smooth" }); } else setState("error");
     } catch { setState("error"); }
   }
 
