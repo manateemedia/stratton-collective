@@ -17,3 +17,7 @@
 .fa-error { background: #fdecea; border: 1px solid #f3b8b1; color: #7a1d14; padding: 12px 14px; border-radius: 8px; }
 .fa-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .fa-done { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 30px 26px; }
+
+/* after submit, show only the confirmation */
+.fa-wrap:has(.fa-done) .fa-intro { display: none; }
+.fa-wrap:has(.fa-done) .fa-done { margin-top: 0; }
