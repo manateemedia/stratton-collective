@@ -3,7 +3,7 @@ import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "About The ATX Notary | Austin Mobile Notary Nicolette Stratton",
+  title: "About Nicolette Stratton | Austin Mobile Notary",
   description: `The ATX Notary is an Austin mobile and online notary run by Nicolette Stratton. Texas Notary ID ${SITE.notaryId}, bonded and insured, certified loan signing agent.`,
   alternates: { canonical: "/about" },
 };
