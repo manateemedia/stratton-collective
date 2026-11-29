@@ -15,6 +15,7 @@ async function send(key, body) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  if (!r.ok) console.error("Resend send failed", r.status, (await r.text()).slice(0, 300));
   return r.ok;
 }
 
