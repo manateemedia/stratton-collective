@@ -14,7 +14,7 @@ export default function Page() {
       <Breadcrumbs items={[{ name: "Pricing", path: "/pricing" }]} />
       <Hero kicker="Pricing" title="Simple, upfront notary pricing" lead="You pay for how soon you need us. No surprise fees, and the price shows before you confirm." image={IMG.inkStamps} />
       <Pricing title="Mobile notary fees" />
-      <section className="band" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans.</p></div></section>
+      <section className="band" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans. <a href="/the-atx-notary-menu-of-services.pdf" download>Download the menu of services (PDF)</a>.</p></div></section>
       <Faq items={[
         ["Why does a mobile notary cost more than a bank?", "Texas law caps the notary fee itself, for example $10 for an acknowledgment. Mobile service is a separate fee that covers driving to you, your schedule, printing, witnesses and evening or weekend availability."],
         ["How much is online notarization?", "Online pricing shows when you book. It is often the most affordable option when you do not need us in person."],
