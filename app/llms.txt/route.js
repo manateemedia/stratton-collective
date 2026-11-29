@@ -28,6 +28,7 @@ export function GET() {
     `- [Mobile notary](${u("/mobile-notary")}): how in-person visits work, pricing`,
     `- [Online notary](${u("/online-notary")}): Texas online notarization by video`,
     `- [Pricing](${u("/pricing")})`,
+    `- [For law firms and attorneys](${u("/law-firms")}): firms upload documents and client contact info; we contact the client, the client joins online any time 8am to 8pm with no appointment, and completed documents go back to the firm portal and by email`,
     `- [Law firm and business rates](${u("/business-rates")}): online notary sessions $50, flat $35 per session at 10+ sessions a week, monthly plans from $750`,
     `- [Reviews](${u("/reviews")})`,
     `- [FAQ](${u("/faq")})`,

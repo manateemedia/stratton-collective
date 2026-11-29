@@ -44,7 +44,7 @@ export default function Page() {
         primary="online"
         showBook={false}
       >
-        <p style={{ marginTop: 8 }}><a className="btn btn-ink" href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a></p>
+        <p style={{ marginTop: 8 }}><a className="btn btn-ink" href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a> <Link className="btn btn-line" href="/law-firms">How it works for firms</Link></p>
       </Hero>
 
       <section className="band">
