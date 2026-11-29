@@ -419,7 +419,7 @@ export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
 
 export function Steps({ items }) {
   return (
-    <ol className="steps">
+    <ol className={`steps${items.length === 4 ? " steps-4" : ""}`}>
       {items.map(([t, d], i) => (
         <li key={t}>
           <span className="step-n" aria-hidden>{i + 1}</span>
