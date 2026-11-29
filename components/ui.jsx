@@ -121,6 +121,7 @@ export function Footer() {
           <ul>
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/business-rates">Law firm and business rates</Link></li>
             <li><Link href="/reviews">Reviews</Link></li>
             <li><Link href="/guides">Notary guides</Link></li>
             <li><Link href="/faq">Questions</Link></li>

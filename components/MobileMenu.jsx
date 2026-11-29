@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const SECTIONS = [
-  ["Book", [["Mobile notary", "/mobile-notary"], ["Online notary", "/online-notary"], ["Pricing", "/pricing"]]],
+  ["Book", [["Mobile notary", "/mobile-notary"], ["Online notary", "/online-notary"], ["Pricing", "/pricing"], ["Law firm rates", "/business-rates"]]],
   ["Documents", [["Power of attorney", "/power-of-attorney-in-florida"], ["Apostille", "/apostille"], ["Real estate and loan signings", "/real-estate"], ["Wills and estate", "/will-and-estate-notary"], ["Divorce documents", "/divorce-documents-notary"], ["All documents", "/services"]]],
   ["Places", [["Hospitals", "/hospital-notary-gainesville"], ["Nursing homes", "/nursing-home-notary-gainesville"], ["Jails and prisons", "/jail-notary-gainesville"], ["Your home or office", "/places"], ["Service areas", "/service-areas"]]],
   ["Learn", [["Guides", "/guides"], ["Reviews", "/reviews"], ["FAQ", "/faq"], ["About", "/about"], ["Contact", "/contact"]]],

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Hero, Pricing, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
 
@@ -13,11 +14,12 @@ export default function Page() {
       <Breadcrumbs items={[{ name: "Pricing", path: "/pricing" }]} />
       <Hero kicker="Pricing" title="Simple, upfront notary pricing" lead="You pay for how soon you need us. No surprise fees, and the price shows before you confirm." image={IMG.inkStamps} />
       <Pricing title="Mobile notary fees" />
+      <section className="band" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans.</p></div></section>
       <Faq items={[
         ["Why does a mobile notary cost more than a bank?", "Florida caps the notary fee at $10 per notarial act. Mobile service covers driving to you, your schedule, printing, witnesses and evening or weekend availability."],
         ["How much is online notarization?", "Online pricing shows when you book. It is often the most affordable option when you do not need us in person."],
         ["Do you charge per signature?", "The appointment covers the visit. Very large packages or many signers may cost more, and we will tell you before you book."],
-        ["What payment do you take?", "Card at booking. Ask us about invoicing for title companies and businesses."],
+        ["What payment do you take?", "Card at booking. Law firms and businesses can be invoiced monthly. See the law firm and business rates page for online session rates and monthly plans."],
       ]} />
       <CtaBand />
     </>
