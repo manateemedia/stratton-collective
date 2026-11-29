@@ -1,0 +1,187 @@
+import Link from "next/link";
+import { Hero, Split, Steps, Faq, Breadcrumbs, JsonLd } from "@/components/ui";
+import AccountForm from "@/components/AccountForm";
+import { IMG } from "@/lib/images";
+import { SITE } from "@/lib/site";
+import { INDUSTRIES, PRICING, STATE, industry, pdfFor, planName } from "@/lib/enterprise";
+
+// Shared pieces for the enterprise pages (law firms, construction, dealerships, title, lenders).
+
+export function industryMetadata(slug) {
+  const i = industry(slug);
+  return { title: i.metaTitle, description: i.metaDesc, alternates: { canonical: `/${i.slug}` } };
+}
+
+export function applyMetadata(slug) {
+  const i = industry(slug);
+  return {
+    title: `Create a ${i.Org} Account | Online Notary for ${i.nav}`,
+    description: `Create your ${i.label}'s account for online and mobile notarizations. Tell us about your ${i.org}, the documents you send and your expected volume. We contact every ${i.org} within 72 hours.`,
+    alternates: { canonical: `/${i.slug}/apply` },
+  };
+}
+
+export function EnterprisePricing({ slug, tone = "" }) {
+  const i = industry(slug);
+  return (
+    <section className={`band ${tone}`} id="pricing">
+      <div className="wrap">
+        <h2>Simple {i.org} pricing</h2>
+        <p className="muted narrow-p">Same pricing for every business account. Each online session covers {PRICING.covers}, with ID check, recording and digital seal included.</p>
+        <div className="ent-price">
+          <div className="ent-rate">
+            <p className="ent-kicker">High volume discount</p>
+            <p className="ent-rate-name">{i.rateName}</p>
+            <p className="ent-rate-num">{PRICING.rate}<span>per online session (regularly {PRICING.session})</span></p>
+            <ul>
+              <li>For {i.orgs} booking {PRICING.rateMin}</li>
+              <li>One flat rate for every repeat session</li>
+              <li>One monthly invoice for the {i.org}</li>
+              <li>Booking 7 days a week, 8am to 8pm</li>
+            </ul>
+          </div>
+          <div className="ent-plans">
+            {PRICING.plans.map((p) => (
+              <div key={p.key} className={`ent-plan${p.featured ? " is-featured" : ""}`}>
+                <p className="ent-kicker">{planName(i, p.key)}{p.featured ? " · most popular" : ""}</p>
+                <p className="ent-plan-price">{p.price}<span>/month</span></p>
+                <p><b>{p.sessions} sessions</b> · {p.pace}</p>
+                <p className="small">{p.each} per session · extra sessions {p.extra}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="small muted">Add-ons: {PRICING.addons.map(([n, v]) => `${n.toLowerCase()} ${v}`).join(", ")}. Mobile visits at our standard mobile rates. Unused plan sessions roll over one month.</p>
+        <div className="cta-row">
+          <a className="btn btn-line" href={pdfFor(i)} download>Download the {i.nav.toLowerCase()} pricing menu (PDF)</a>
+          <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Create your {i.org} account</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function IndustryPage({ slug }) {
+  const i = industry(slug);
+  return (
+    <>
+      <Breadcrumbs items={[{ name: "Enterprise", path: "/enterprise" }, { name: i.nav, path: `/${i.slug}` }]} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: `Notary services for ${i.nav.toLowerCase()}`, serviceType: "Remote online notarization and mobile notary", provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "Country", name: "United States" }, audience: { "@type": "BusinessAudience", name: i.nav } }} />
+      <Hero kicker={i.kicker} title={i.title} lead={i.lead} image={IMG[i.image]} showBook={false}>
+        <div className="cta-row" style={{ marginTop: 8 }}>
+          <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Create your {i.org} account</Link>
+          <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
+        </div>
+      </Hero>
+
+      <section className="band">
+        <div className="wrap">
+          <h2>How it works</h2>
+          <Steps items={i.steps} />
+        </div>
+      </section>
+
+      <Split image={IMG.laptopCall} title={`Easy for your ${i.people}`} tone="tone-mist">
+        <ul>{i.forPeople.map((x) => <li key={x}>{x}</li>)}</ul>
+      </Split>
+
+      <Split image={IMG.businessDoc} title={`Easy for your ${i.org}`} flip>
+        <ul>{i.forOrg.map((x) => <li key={x}>{x}</li>)}</ul>
+      </Split>
+
+      <section className="band tone-mist">
+        <div className="wrap">
+          <h2>Documents we notarize for {i.nav.toLowerCase()}</h2>
+          <ul className="ent-docs">{i.docsShown.map((d) => <li key={d}>{d}</li>)}</ul>
+          <p className="small muted">Something else? Tell us what you send and we will confirm.</p>
+        </div>
+      </section>
+
+      <EnterprisePricing slug={slug} />
+
+      <Faq items={i.faqs} title={`Questions ${i.nav.toLowerCase()} ask`} />
+
+      <section className="band tone-mist">
+        <div className="wrap narrow">
+          <h2>Ready to send your first {i.people === "signers" ? "signer" : i.people.slice(0, -1)}?</h2>
+          <p>Create your {i.org} account in about 3 minutes. We review every account and contact you within 72 hours.</p>
+          <div className="cta-row">
+            <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Create your {i.org} account</Link>
+            <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
+          </div>
+          <p className="disclaimer">A notary who is not an attorney cannot give legal advice or prepare legal documents. You prepare the documents; we notarize them. {STATE} commissioned notary, bonded and insured.</p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function ApplyPage({ slug }) {
+  const i = industry(slug);
+  return (
+    <>
+      <Breadcrumbs items={[{ name: i.nav, path: `/${i.slug}` }, { name: `Create a ${i.org} account`, path: `/${i.slug}/apply` }]} />
+      <section className="band">
+        <div className="wrap fa-wrap">
+          <div className="fa-intro">
+            <p className="kicker">For {i.nav.toLowerCase()}</p>
+            <h1>Create your {i.org} account</h1>
+            <p className="lead">Tell us about your {i.org} and the documents you send. It takes about 3 minutes. Every account is reviewed by our team, and we contact you within 72 hours to finish setup.</p>
+          </div>
+          <AccountForm slug={slug} phone={SITE.phone} phoneHref={SITE.phoneHref} email={SITE.email} siteName={SITE.name} />
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function EnterpriseHub() {
+  return (
+    <>
+      <Breadcrumbs items={[{ name: "Enterprise", path: "/enterprise" }]} />
+      <Hero
+        kicker="Enterprise accounts"
+        title="Your documents notarized. Your people taken care of."
+        lead="Upload documents and your signers' contact info. We reach out, handle every question and reminder, and they sign online any time from 8am to 8pm with no appointment, or we come to them. Completed documents come back to your portal and your inbox."
+        image={IMG.officeMeeting}
+        showBook={false}
+      >
+        <div className="cta-row" style={{ marginTop: 8 }}>
+          <a className="btn btn-ink" href="#industries">Find your industry</a>
+          <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
+        </div>
+      </Hero>
+      <section className="band" id="industries">
+        <div className="wrap">
+          <h2>Who we work with</h2>
+          <div className="ent-cards">
+            {INDUSTRIES.map((i) => (
+              <Link key={i.slug} href={`/${i.slug}`} className="ent-card">
+                <span className="ent-card-name">{i.nav}</span>
+                <span className="ent-card-blurb">{i.blurb}</span>
+                <span className="ent-card-go">See how it works →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="band tone-mist">
+        <div className="wrap">
+          <h2>How it works</h2>
+          <Steps items={[
+            ["You upload", "Add the documents and each signer's name, phone and email to your portal."],
+            ["We reach out", "We text and email each signer, tell them what to have ready, answer questions and send reminders."],
+            ["They sign", "Online any time from 8am to 8pm, 7 days a week, no appointment. Or we come to them."],
+            ["You get everything back", "Completed documents go back to your portal and are emailed to you."],
+          ]} />
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap narrow">
+          <h2>One simple price list</h2>
+          <p>{PRICING.session} per online session, {PRICING.rate} per session at {PRICING.rateMin}, or monthly plans from {PRICING.plans[0].price}. One invoice a month. Pick your industry above to see your pricing menu and create an account.</p>
+        </div>
+      </section>
+    </>
+  );
+}

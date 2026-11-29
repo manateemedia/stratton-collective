@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site";
+import { industry } from "@/lib/enterprise";
 
 // Law firm account requests. Emails the details to us and a confirmation to the firm, via Resend.
 // Needs RESEND_API_KEY in Vercel (send-only key for mail.theatxnotary.com). Nothing is stored on our servers.
@@ -25,6 +26,7 @@ export async function POST(req) {
   // Honeypot. Browser autofill can fill hidden fields, so we never drop a request: we only flag it.
   const maybeSpam = !!clean(d.zq_hp_field);
 
+  const ind = industry(clean(d.industry, 40)) || industry("law-firms");
   const f = {
     firm: clean(d.firm, 150), website: clean(d.website, 200), city: clean(d.city, 100), state: clean(d.state, 50),
     attorneys: clean(d.attorneys, 30), practice: list(d.practice),
@@ -40,22 +42,22 @@ export async function POST(req) {
   if (!key) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
 
   const rows = [
-    ["Site", `${SITE.name} (${SITE.url})`], ["Firm", f.firm], ["Website", f.website], ["Office", [f.city, f.state].filter(Boolean).join(", ")],
-    ["Attorneys", f.attorneys], ["Practice areas", f.practice.join(", ")], ["Contact", `${f.name}${f.title ? `, ${f.title}` : ""}`],
+    ["Site", `${SITE.name} (${SITE.url})`], ["Industry", ind.nav], [ind.Org, f.firm], ["Website", f.website], ["Office", [f.city, f.state].filter(Boolean).join(", ")],
+    [ind.form.sizeLabel, f.attorneys], [ind.form.areaLabel, f.practice.join(", ")], ["Contact", `${f.name}${f.title ? `, ${f.title}` : ""}`],
     ["Email", f.email], ["Phone", f.phone], ["Best time to reach", f.besttime], ["Documents", f.docs.join(", ")],
     ["Signers per document", f.signers], ["Witnesses needed", f.witnesses], ["Where clients are", f.clients],
     ["Expected signings a month", f.volume], ["Want to start", f.start], ["Billing interest", f.billing], ["Notes", f.notes],
   ].filter(([, v]) => v);
-  const html = `<h2>New firm account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: contact within 72 hours.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
+  const html = `<h2>New ${esc(ind.label)} account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: contact within 72 hours.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
-  const ok = await send(key, { from: `Firm signups <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New firm account request: ${f.firm} (${SITE.name})`, html, text });
+  const ok = await send(key, { from: `Account signups <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New ${ind.label} account: ${f.firm} (${SITE.name})`, html, text });
   if (!ok) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
 
   if (!maybeSpam) await send(key, {
     from: `${SITE.name} <hello@${FROM_DOMAIN}>`, to: [f.email], reply_to: TO,
-    subject: `We received your firm account request`,
-    text: `Hi ${f.name},\n\nThanks for creating a firm account with ${SITE.name} for ${f.firm}. Your account is under review, and we will contact you within 72 hours to finish setting it up.\n\nQuestions in the meantime? Call or text ${SITE.phone} or reply to this email.\n\n${SITE.name}\n${SITE.url}`,
+    subject: `We received your ${ind.label} account request`,
+    text: `Hi ${f.name},\n\nThanks for creating a ${ind.label} account with ${SITE.name} for ${f.firm}. Your account is under review, and we will contact you within 72 hours to finish setting it up.\n\nQuestions in the meantime? Call or text ${SITE.phone} or reply to this email.\n\n${SITE.name}\n${SITE.url}`,
   });
   return Response.json({ ok: true });
 }

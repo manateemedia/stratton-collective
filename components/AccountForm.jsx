@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
+import { industry } from "@/lib/enterprise";
+import "./account-form.css";
 
-const PRACTICE = ["Estate planning", "Real estate", "Family law", "Personal injury", "Business and corporate", "Immigration", "Litigation", "Bankruptcy", "Other"];
-const DOCS = ["Powers of attorney", "Affidavits", "Wills and trusts", "Settlement and release documents", "Deeds and real estate", "Healthcare directives", "Court filings", "Corporate documents", "Employment forms", "Other"];
 
 function Checks({ name, options, value, onChange }) {
   return (
@@ -44,7 +44,9 @@ function confetti() {
   })(start);
 }
 
-export default function FirmForm({ phone, phoneHref, email, siteName }) {
+export default function AccountForm({ slug = "law-firms", phone, phoneHref, email, siteName }) {
+  const cfg = industry(slug);
+  const F = cfg.form;
   const [f, setF] = useState({ practice: [], docs: [], consent: false });
   const [state, setState] = useState("idle"); // idle | sending | done | error
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }));
@@ -54,7 +56,7 @@ export default function FirmForm({ phone, phoneHref, email, siteName }) {
     e.preventDefault();
     setState("sending");
     try {
-      const r = await fetch("/api/firm-application", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+      const r = await fetch("/api/firm-application", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, industry: slug }) });
       if (r.ok) { setState("done"); confetti(); window.scrollTo({ top: 0, behavior: "smooth" }); } else setState("error");
     } catch { setState("error"); }
   }
@@ -64,38 +66,38 @@ export default function FirmForm({ phone, phoneHref, email, siteName }) {
       <div className="fa-done" role="status">
         <p className="kicker">Account created</p>
         <h1>Your account is under review</h1>
-        <p className="lead">Thanks{f.name ? `, ${f.name.split(" ")[0]}` : ""}. We have your details for {f.firm || "your firm"}. We will contact you within 72 hours to finish setting up your firm's account.</p>
+        <p className="lead">Thanks{f.name ? `, ${f.name.split(" ")[0]}` : ""}. We have your details for {f.firm || `your ${cfg.org}`}. We will contact you within 72 hours to finish setting up your {cfg.org}'s account.</p>
         <p>We also sent a confirmation to {f.email}. Need us sooner? Call or text <a href={phoneHref}>{phone}</a>.</p>
       </div>
     );
   }
 
-  const mailBody = encodeURIComponent(`Firm: ${f.firm || ""}\nContact: ${f.name || ""}\nEmail: ${f.email || ""}\nPhone: ${f.phone || ""}\nSignings a month: ${f.volume || ""}\nDocuments: ${(f.docs || []).join(", ")}\n${f.notes || ""}`);
+  const mailBody = encodeURIComponent(`${cfg.Org}: ${f.firm || ""}\nContact: ${f.name || ""}\nEmail: ${f.email || ""}\nPhone: ${f.phone || ""}\nSignings a month: ${f.volume || ""}\nDocuments: ${(f.docs || []).join(", ")}\n${f.notes || ""}`);
 
   return (
     <form className="fa-form" onSubmit={submit}>
       <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="new-password" className="fa-hp" aria-hidden="true" value={f.zq_hp_field || ""} onChange={(e) => set("zq_hp_field", e.target.value)} />
 
       <fieldset>
-        <legend>Your firm</legend>
+        <legend>Your {cfg.org}</legend>
         <div className="fa-grid">
-          <label>Firm name *<input required {...field("firm")} autoComplete="organization" /></label>
+          <label>{F.orgName} *<input required {...field("firm")} autoComplete="organization" /></label>
           <label>Website<input {...field("website")} placeholder="https://" inputMode="url" /></label>
           <label>Office city *<input required {...field("city")} autoComplete="address-level2" /></label>
           <label>State *<input required {...field("state")} autoComplete="address-level1" /></label>
-          <label>Number of attorneys
-            <select {...field("attorneys")}><option value="">Choose</option><option>Solo</option><option>2 to 5</option><option>6 to 20</option><option>21 or more</option></select>
+          <label>{F.sizeLabel}
+            <select {...field("attorneys")}><option value="">Choose</option>{F.sizeOptions.map((o) => <option key={o}>{o}</option>)}</select>
           </label>
         </div>
-        <p className="fa-q">Practice areas</p>
-        <Checks name="practice" options={PRACTICE} value={f.practice} onChange={set} />
+        <p className="fa-q">{F.areaLabel}</p>
+        <Checks name="practice" options={F.areas} value={f.practice} onChange={set} />
       </fieldset>
 
       <fieldset>
         <legend>Main contact</legend>
         <div className="fa-grid">
           <label>Full name *<input required {...field("name")} autoComplete="name" /></label>
-          <label>Title<input {...field("title")} placeholder="Attorney, paralegal, office manager" /></label>
+          <label>Title<input {...field("title")} placeholder={F.titleHint} /></label>
           <label>Email *<input required type="email" {...field("email")} autoComplete="email" /></label>
           <label>Phone *<input required type="tel" {...field("phone")} autoComplete="tel" /></label>
           <label>Best time to reach you<input {...field("besttime")} placeholder="Weekday mornings" /></label>
@@ -105,10 +107,10 @@ export default function FirmForm({ phone, phoneHref, email, siteName }) {
       <fieldset>
         <legend>Your notarizations</legend>
         <p className="fa-q">Documents you send for notarization</p>
-        <Checks name="docs" options={DOCS} value={f.docs} onChange={set} />
+        <Checks name="docs" options={F.docs} value={f.docs} onChange={set} />
         <div className="fa-grid">
-          <label>Expected signings a month *
-            <select required {...field("volume")}><option value="">Choose</option><option>1 to 5</option><option>6 to 20</option><option>21 to 45</option><option>46 to 90</option><option>More than 90</option></select>
+          <label>{F.volumeLabel} *
+            <select required {...field("volume")}><option value="">Choose</option>{F.volume.map((o) => <option key={o}>{o}</option>)}</select>
           </label>
           <label>Signers per document, usually
             <select {...field("signers")}><option value="">Choose</option><option>1</option><option>2</option><option>3 or more</option></select>
@@ -116,7 +118,7 @@ export default function FirmForm({ phone, phoneHref, email, siteName }) {
           <label>Witnesses needed
             <select {...field("witnesses")}><option value="">Choose</option><option>Never</option><option>Sometimes</option><option>Often</option></select>
           </label>
-          <label>Where your clients are
+          <label>{F.whereLabel}
             <select {...field("clients")}><option value="">Choose</option><option>Mostly in our state</option><option>Mix of in state and out of state</option><option>Mostly out of state or abroad</option></select>
           </label>
           <label>When you want to start
@@ -135,10 +137,10 @@ export default function FirmForm({ phone, phoneHref, email, siteName }) {
       </label>
 
       {state === "error" && (
-        <p className="fa-error" role="alert">Something went wrong sending your request. Please <a href={`mailto:${email}?subject=${encodeURIComponent("Firm account request")}&body=${mailBody}`}>email it to us</a> or call <a href={phoneHref}>{phone}</a>.</p>
+        <p className="fa-error" role="alert">Something went wrong sending your request. Please <a href={`mailto:${email}?subject=${encodeURIComponent(`${cfg.Org} account request`)}&body=${mailBody}`}>email it to us</a> or call <a href={phoneHref}>{phone}</a>.</p>
       )}
-      <button className="btn btn-ink fa-submit" type="submit" disabled={state === "sending"}>{state === "sending" ? "Creating your account..." : "Create firm account"}</button>
-      <p className="small muted">Accounts are reviewed by our team. We contact every firm within 72 hours.</p>
+      <button className="btn btn-ink fa-submit" type="submit" disabled={state === "sending"}>{state === "sending" ? "Creating your account..." : `Create ${cfg.org} account`}</button>
+      <p className="small muted">Accounts are reviewed by our team. We contact every {cfg.org} within 72 hours.</p>
     </form>
   );
 }

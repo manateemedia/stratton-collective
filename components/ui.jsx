@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
+import { INDUSTRIES } from "@/lib/enterprise";
 import { TOWNS } from "@/lib/towns";
 import { SERVICES } from "@/lib/services";
 import { PLACE_HUBS, HOSPITALS, JAILS } from "@/lib/places";
@@ -68,6 +69,15 @@ export function Header() {
           <Link href="/pricing">Pricing</Link>
           <Link href="/service-areas">Areas</Link>
           <Link href="/guides">Guides</Link>
+          <div className="nav-drop">
+            <Link href="/enterprise" className="nav-drop-btn" aria-haspopup="true">Enterprise</Link>
+            <div className="nav-drop-menu">
+              <div>
+                {INDUSTRIES.map((i) => <Link key={i.slug} href={`/${i.slug}`}>{i.nav}</Link>)}
+                <Link href="/enterprise" className="nav-drop-all">All enterprise accounts</Link>
+              </div>
+            </div>
+          </div>
         </nav>
         <a className="nav-phone" href={SITE.phoneHref}>{SITE.phone}</a>
         <a className="btn btn-ink nav-cta" href={SITE.bookMobile}>Book a notary</a>
@@ -121,6 +131,7 @@ export function Footer() {
           <ul>
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
             <li><Link href="/business-rates">Law firm and business rates</Link></li>
             <li><Link href="/reviews">Reviews</Link></li>
