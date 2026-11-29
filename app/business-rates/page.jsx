@@ -42,8 +42,9 @@ export default function Page() {
         lead={`Send us your clients and we handle the online signing. A flat firm rate or a monthly plan, with one invoice each month.`}
         image={IMG.laptopCall}
         primary="online"
+        showBook={false}
       >
-        <p style={{ marginTop: 16 }}><a className="btn btn-line" href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a></p>
+        <p style={{ marginTop: 8 }}><a className="btn btn-ink" href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a></p>
       </Hero>
 
       <section className="band">
