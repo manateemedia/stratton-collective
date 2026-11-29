@@ -58,7 +58,7 @@ export default function ReviewCarousel({ reviews, googleUrl }) {
               <span className="rc-avatar" style={{ background: COLORS[i % COLORS.length] }} aria-hidden="true">{r.name.trim()[0].toUpperCase()}</span>
               <div>
                 <p className="rc-name">{r.name}</p>
-                <p className="rc-when">{r.when} on <GoogleG /></p>
+                <p className="rc-when">Review on <GoogleG /></p>
               </div>
             </div>
             <div className="rc-stars" aria-label="5 out of 5 stars">★★★★★</div>
