@@ -43,7 +43,7 @@ export default function Page() {
         image={IMG.laptopCall}
         primary="online"
       >
-        <p style={{ marginTop: 16 }}><a className="btn btn-line" href="/stratton-collective-menu-of-services.pdf" download>Download the rate sheet (PDF)</a></p>
+        <p style={{ marginTop: 16 }}><a className="btn btn-line" href="/stratton-collective-pricing-menu.pdf" download>Download the pricing menu (PDF)</a></p>
       </Hero>
 
       <section className="band">
@@ -144,7 +144,7 @@ export default function Page() {
       ]} />
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap narrow">
-          <p className="muted">See all rates on the <Link href="/pricing">pricing page</Link>, or <a href="/stratton-collective-menu-of-services.pdf" download>download the menu of services and monthly plans (PDF)</a>.</p>
+          <p className="muted">See all rates on the <Link href="/pricing">pricing page</Link>, or <a href="/stratton-collective-pricing-menu.pdf" download>download the pricing menu and monthly plans (PDF)</a>.</p>
         </div>
       </section>
       <CtaBand title="Set up your firm account" sub={`Call or text ${SITE.phone}, or email ${SITE.email}. We will get your account set up quickly.`} />
