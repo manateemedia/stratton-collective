@@ -46,8 +46,8 @@ export default function Home() {
         </div>
       </Split>
 
-      <Split image={IMG.hospitalRoom} title="Hospital and bedside notary" tone="tone-mist">
-        <p>When someone you love is at Dell Seton, St. David's or Ascension Seton, we come to the bedside, often within the hour. Powers of attorney, medical powers of attorney, directives to physicians and HIPAA forms, handled calmly and kindly.</p>
+      <Split image={IMG.hospitalRoom} title="Hospital notary within 1 hour" tone="tone-mist">
+        <p>When someone you love is at Dell Seton, St. David's, Ascension Seton, Dell Children's or Heart Hospital of Austin, we can be at the bedside within 1 hour. Powers of attorney, medical powers of attorney, directives to physicians and HIPAA forms, handled calmly and kindly.</p>
         <div className="cta-row">
           <Link className="btn btn-ink" href="/dell-seton-medical-center-notary">Dell Seton notary</Link>
           <Link className="btn btn-line" href="/hospital-notary-austin">All hospitals we visit</Link>
