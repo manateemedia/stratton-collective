@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const SECTIONS = [
-  ["Book", [["Mobile notary", "/mobile-notary"], ["Online notary", "/online-notary"], ["Pricing", "/pricing"], ["Law firm rates", "/business-rates"]]],
+  ["Book", [["Mobile notary", "/mobile-notary"], ["Online notary", "/online-notary"], ["Pricing", "/pricing"], ["Law firm rates", "/business-rates"], ["Pricing menu (PDF)", "/stratton-collective-pricing-menu.pdf"]]],
   ["Documents", [["Power of attorney", "/power-of-attorney-in-florida"], ["Apostille", "/apostille"], ["Real estate and loan signings", "/real-estate"], ["Wills and estate", "/will-and-estate-notary"], ["Divorce documents", "/divorce-documents-notary"], ["All documents", "/services"]]],
   ["Places", [["Hospitals", "/hospital-notary-gainesville"], ["Nursing homes", "/nursing-home-notary-gainesville"], ["Jails and prisons", "/jail-notary-gainesville"], ["Your home or office", "/places"], ["Service areas", "/service-areas"]]],
   ["Learn", [["Guides", "/guides"], ["Reviews", "/reviews"], ["FAQ", "/faq"], ["About", "/about"], ["Contact", "/contact"]]],
@@ -38,10 +38,12 @@ export default function MobileMenu({ phone, phoneHref, bookHref }) {
 
   return (
     <>
-      <button className="burger" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
+      <button className="burger" aria-label="Open menu" title="Menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
         <span /><span /><span />
       </button>
       {open && (
+        <>
+        <button className="mmenu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
         <div id="mobile-menu" className="mmenu" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mmenu-top">
             <span className="mmenu-title">Menu</span>
@@ -64,6 +66,7 @@ export default function MobileMenu({ phone, phoneHref, bookHref }) {
             </div>
           </div>
         </div>
+        </>
       )}
     </>
   );
