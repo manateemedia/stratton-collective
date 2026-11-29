@@ -42,7 +42,9 @@ export default function Page() {
         lead={`Send us your clients and we handle the online signing. A flat firm rate or a monthly plan, with one invoice each month.`}
         image={IMG.laptopCall}
         primary="online"
-      />
+      >
+        <p style={{ marginTop: 16 }}><a className="btn btn-line" href="/stratton-collective-menu-of-services.pdf" download>Download the rate sheet (PDF)</a></p>
+      </Hero>
 
       <section className="band">
         <div className="wrap price-wrap">
@@ -142,7 +144,7 @@ export default function Page() {
       ]} />
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap narrow">
-          <p className="muted">See all rates on the <Link href="/pricing">pricing page</Link>.</p>
+          <p className="muted">See all rates on the <Link href="/pricing">pricing page</Link>, or <a href="/stratton-collective-menu-of-services.pdf" download>download the menu of services and monthly plans (PDF)</a>.</p>
         </div>
       </section>
       <CtaBand title="Set up your firm account" sub={`Call or text ${SITE.phone}, or email ${SITE.email}. We will get your account set up quickly.`} />
