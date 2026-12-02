@@ -12,7 +12,7 @@ export default function SaveInfo({ phone, phoneHref }) {
     e.preventDefault();
     setState("sending");
     try {
-      const r = await fetch("/api/save-info", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, ms: Date.now() - t0.current }) });
+      const r = await fetch("/api/save-info", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, s: new URLSearchParams(window.location.search).get("s") || "", ms: Date.now() - t0.current }) });
       setState(r.ok ? "done" : "error");
     } catch { setState("error"); }
   }

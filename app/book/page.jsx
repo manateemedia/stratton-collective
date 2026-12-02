@@ -37,7 +37,7 @@ export default function Page() {
             <a className="bk-btn bk-btn-call" href={SITE.phoneHref}>Call {SITE.phone}</a>
             <a className="bk-btn bk-btn-text" href={SITE.smsHref}>Text us</a>
           </div>
-          <p className="bk-later"><a href="#save">Not ready yet? Save us for later</a></p>
+          <p className="bk-later"><a href="#save">Not ready to notarize yet? Save us for later</a></p>
           <ul className="bk-chips">
             <li>Open 7 days, 8am to 8pm</li>
             <li>From $75, we come to you</li>
@@ -54,7 +54,7 @@ export default function Page() {
 
       <section className="wrap bk-book" id="save">
         <h2 className="bk-h2">Save us for later</h2>
-        <p className="bk-sub">Don&apos;t need a notary today? We&apos;ll email you our info and prices, plus a contact card for your phone.</p>
+        <p className="bk-sub">Not ready to notarize yet? We&apos;ll email you our info and prices, plus a contact card for your phone.</p>
         <SaveInfo phone={SITE.phone} phoneHref={SITE.phoneHref} />
       </section>
 

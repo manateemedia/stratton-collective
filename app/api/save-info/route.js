@@ -6,6 +6,8 @@ import { vcard } from "@/lib/vcard";
 const TO = "info@strattoncollective.org";
 const FROM_DOMAIN = "mail.theatxnotary.com";
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+// Each sticker design has its own QR link (/book?s=sunset|howdy|weird) so we know which one they scanned.
+const STICKERS = { sunset: "Keep Austin Notarized", howdy: "Howdy, Y'all Need a Notary?", weird: "Weirdly Fast Notary" };
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 async function send(key, body) {
@@ -25,6 +27,7 @@ export async function POST(req) {
   const name = clean(d.name, 80);
   const phone = clean(d.phone, 40);
   const need = clean(d.need, 300);
+  const sticker = STICKERS[clean(d.s, 20)] ? clean(d.s, 20) : "";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Response.json({ ok: false, error: "email" }, { status: 400 });
   const maybeSpam = !!clean(d.zq_hp_field) || (typeof d.ms === "number" && d.ms < 1500);
 
@@ -37,6 +40,7 @@ export async function POST(req) {
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">
 <p>${hi}</p>
 <p>Thanks for scanning our sticker! Here is everything you need for whenever you need a notary. We also attached a contact card so you can save us in your phone.</p>
+<p><img src="${SITE.url}/stickers/${sticker || "all"}.png" alt="${sticker ? esc(STICKERS[sticker]) + " sticker" : "The ATX Notary stickers"}" width="${sticker ? 260 : 520}" style="max-width:100%;height:auto;border:0;display:block"></p>
 <p>${btn(`${SITE.url}/book`, "Book a time", "#2a1240", "#ffc23d")}${btn(SITE.phoneHref, `Call ${esc(SITE.phone)}`, "#fff3e0", "#2a1240")}${btn(SITE.smsHref, "Text us", "#3ee0c5", "#2a1240")}</p>
 <p><b>${esc(SITE.name)}</b><br>Mobile notary (we come to you) and online notary by video<br>Austin and nearby, open 7 days, 8am to 8pm<br>Phone and text: ${esc(SITE.phone)}<br>${esc(SITE.url)}</p>
 <p><b>Mobile notary prices</b></p><ul>${prices}</ul>
@@ -57,7 +61,7 @@ export async function POST(req) {
     attachments: [{ filename: "the-atx-notary.vcf", content: Buffer.from(vcard()).toString("base64") }],
   });
 
-  const rows = [["Email", email], ["Name", name], ["Phone", phone], ["Needs", need], ["Came from", "QR sticker page (/book), Save for later"]]
+  const rows = [["Email", email], ["Name", name], ["Phone", phone], ["Needs", need], ["Sticker scanned", sticker ? STICKERS[sticker] : "Unknown (older sticker or typed the link)"], ["Came from", "QR sticker page (/book), Save for later"]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   await send(key, {
     from: `Sticker leads <signups@${FROM_DOMAIN}>`,
