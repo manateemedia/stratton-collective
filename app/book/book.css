@@ -32,7 +32,8 @@
 @media (max-width: 640px) { .bk-btn { flex: 1 1 100%; } .bk-cal { height: 760px; } }
 
 /* save for later */
-.bk-later { margin: 14px 0 0; font-weight: 700; }
+.bk-later { margin: 6px 0 26px; font-weight: 700; line-height: 1.5; }
+.bk-later a { display: inline-block; padding: 6px 0; }
 .bk-later a { color: #2a1240; text-decoration: underline; text-underline-offset: 3px; }
 .bk-save { background: #fff3e0; border: 3px solid #2a1240; box-shadow: 4px 4px 0 #2a1240; border-radius: 18px; padding: 20px; max-width: 760px; }
 .bk-save-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-bottom: 14px; }
