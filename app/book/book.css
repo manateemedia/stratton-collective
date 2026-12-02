@@ -30,3 +30,18 @@
 .bk-hand { font-family: "Caveat Brush", cursive; font-size: 1.8rem; color: #ff5f8f; margin-bottom: 6px; }
 .bk-more { font-weight: 800; }
 @media (max-width: 640px) { .bk-btn { flex: 1 1 100%; } .bk-cal { height: 760px; } }
+
+/* save for later */
+.bk-later { margin: 14px 0 0; font-weight: 700; }
+.bk-later a { color: #2a1240; text-decoration: underline; text-underline-offset: 3px; }
+.bk-save { background: #fff3e0; border: 3px solid #2a1240; box-shadow: 4px 4px 0 #2a1240; border-radius: 18px; padding: 20px; max-width: 760px; }
+.bk-save-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-bottom: 14px; }
+@media (max-width: 640px) { .bk-save-grid { grid-template-columns: 1fr; } }
+.bk-save label { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; color: #2a1240; }
+.bk-save input { font: inherit; padding: 11px 12px; border: 2px solid #2a1240; border-radius: 10px; background: #fff; }
+.bk-save .bk-ctas { margin: 0 0 8px; }
+.bk-save button { cursor: pointer; font: inherit; font-weight: 800; }
+.bk-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.bk-save-err { color: #b3261e; font-weight: 700; }
+.bk-save-done { background: #e6fbf6; border: 3px solid #2a1240; box-shadow: 4px 4px 0 #2a1240; border-radius: 18px; padding: 20px; max-width: 760px; }
+.bk-save-h { font-family: "Shrikhand", serif; font-size: 1.6rem; color: #2a1240; margin: 0 0 6px; }
