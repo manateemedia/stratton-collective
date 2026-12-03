@@ -36,12 +36,14 @@ export async function POST(req) {
 
   const hi = name ? `Hi ${esc(name.split(" ")[0])},` : "Hi there,";
   const prices = (PRICING || []).map((p) => `<li><b>${esc(p.name)}</b> (${esc(p.when)}): ${esc(p.price)}</li>`).join("");
-  const btn = (href, label, bg, fg) => `<a href="${href}" style="display:inline-block;margin:4px 6px 4px 0;padding:12px 18px;border-radius:999px;background:${bg};color:${fg};font-weight:700;text-decoration:none">${label}</a>`;
+  // Buttons in a 2x2 grid: booking on top, call and text below. Tables keep them aligned in every mail app.
+  const cell = (href, label, solid) => `<td width="50%" style="padding:5px;vertical-align:top"><a href="${href}" style="display:block;padding:14px 8px;border-radius:12px;border:2px solid #262f6b;background:${solid ? "#262f6b" : "#ffffff"};color:${solid ? "#ffffff" : "#262f6b"};font-weight:700;font-size:15px;line-height:1.25;text-align:center;text-decoration:none">${label}</a></td>`;
+  const buttons = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;max-width:520px;margin:6px 0 10px -5px"><tr>${cell(SITE.bookMobile, "Book a mobile notary", true)}${cell(SITE.bookOnline, "Book an online notary", true)}</tr><tr>${cell(SITE.phoneHref, `Call ${esc(SITE.phone)}`, false)}${cell(SITE.smsHref, "Text us", false)}</tr></table>`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">
 <p>${hi}</p>
 <p>Thanks for scanning our sticker! Here is everything you need for whenever you need a notary. We also attached a contact card so you can save us in your phone.</p>
 ${sticker ? `<p><img src="${SITE.url}/stickers/${sticker}.png" alt="${esc(STICKERS[sticker])} sticker" width="260" style="max-width:100%;height:auto;border:0;display:block"></p>` : `<p style="margin:18px 0 6px"><b>Which sticker did you find?</b></p><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>${Object.entries(STICKERS).map(([k, label]) => `<td style="padding:0 8px 0 0;vertical-align:top"><img src="${SITE.url}/stickers/${k}.png" alt="${esc(label)} sticker" width="150" style="width:150px;max-width:100%;height:auto;border:0;display:block"></td>`).join("")}</tr></table>`}
-<p>${btn(`${SITE.url}/book`, "Book a time", "#2a1240", "#ffc23d")}${btn(SITE.phoneHref, `Call ${esc(SITE.phone)}`, "#fff3e0", "#2a1240")}${btn(SITE.smsHref, "Text us", "#3ee0c5", "#2a1240")}</p>
+${buttons}
 <p><b>${esc(SITE.name)}</b><br>Mobile notary (we come to you) and online notary by video<br>Austin and nearby, open 7 days, 8am to 8pm<br>Phone and text: ${esc(SITE.phone)}<br>${esc(SITE.url)}</p>
 <p><b>Mobile notary prices</b></p><ul>${prices}</ul>
 <p><b>Online notary:</b> $50 per session (1 signer, up to 2 stamps), from anywhere with your phone or computer.</p>
