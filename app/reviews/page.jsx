@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Reviews | The Homosassa Notary, Homosassa Mobile Notary",
-  description: "Read what clients say about The Homosassa Notary, mobile and online notary in Homosassa, FL.",
+  description: `Read what clients say about ${SITE.name}, mobile and online notary in ${SITE.city}, ${SITE.region}.`,
   alternates: { canonical: "/reviews" },
 };
 
@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Reviews", path: "/reviews" }]} />
-      <Hero kicker="Reviews" title="What clients say about The Homosassa Notary" lead="Clients say our notaries are quick, kind and easy to work with. Here is what a few of them wrote." image={IMG.handshakeDocs} />
+      <Hero kicker="Reviews" title={`What clients say about ${SITE.name}`} lead="Clients say our notaries are quick, kind and easy to work with. Here is what a few of them wrote." image={IMG.handshakeDocs} />
       <Reviews />
       <section className="band">
         <div className="wrap narrow">

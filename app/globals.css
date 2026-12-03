@@ -523,3 +523,10 @@ body.menu-open .to-top { display: none; }
 .springs-manatee { position: absolute; right: 4%; bottom: 70px; width: 300px; fill: var(--ink); opacity: .13; }
 .springs-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 60px; fill: #fff; }
 @media (max-width: 760px) { .springs-manatee { width: 170px; right: -20px; bottom: 60px; } }
+
+
+/* Enterprise hub: photo on each industry card */
+.ent-card { padding: 0 0 22px; overflow: hidden; }
+.ent-card > span:not(.ent-card-photo) { padding: 0 22px; }
+.ent-card-photo { display: block; margin-bottom: 8px; }
+.ent-card-photo .photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
