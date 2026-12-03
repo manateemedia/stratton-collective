@@ -378,7 +378,7 @@ export function Reviews({ count }) {
       <div className="wrap">
         <div className="reviews-head">
           <div>
-            <h2>What clients say on Google</h2>
+            <h2>What clients say about {SITE.name}</h2>
             <div className="big-rating">
               <span className="big-num">{SITE.rating}</span>
               <span>

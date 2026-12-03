@@ -509,3 +509,10 @@ body.menu-open .to-top { display: none; }
 .ent-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgba(20,30,70,.4); }
 .ent-card-name { font-family: var(--serif); font-size: 1.4rem; color: var(--ink-deep); }
 .ent-card-go { margin-top: auto; color: var(--seal); font-weight: 700; }
+
+
+/* Enterprise hub: photo on each industry card */
+.ent-card { padding: 0 0 22px; overflow: hidden; }
+.ent-card > span:not(.ent-card-photo) { padding: 0 22px; }
+.ent-card-photo { display: block; margin-bottom: 8px; }
+.ent-card-photo .photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
