@@ -51,7 +51,7 @@ export async function POST(req) {
   const html = `<h2>New ${esc(ind.label)} account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: contact within 72 hours.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
-  const ok = await send(key, { from: `Account signups <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New ${ind.label} account: ${f.firm} (${SITE.name})`, html, text });
+  const ok = await send(key, { from: `Account signups <signups@${FROM_DOMAIN}>`, to: [TO, ...(SITE.leadCopyTo || [])], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New ${ind.label} account: ${f.firm} (${SITE.name})`, html, text });
   if (!ok) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
 
   if (!maybeSpam) await send(key, {
