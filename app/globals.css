@@ -515,3 +515,12 @@ body.menu-open .to-top { display: none; }
 .ent-card > span:not(.ent-card-photo) { padding: 0 22px; }
 .ent-card-photo { display: block; margin-bottom: 8px; }
 .ent-card-photo .photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+
+
+/* Apostille services */
+.ap-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0 12px; }
+.ap-price { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.ap-price-name { font-weight: 700; color: var(--ink-deep); margin: 0 0 6px; }
+.ap-price-num { font-family: var(--serif); font-size: 1.7rem; color: var(--seal); margin: 0 0 6px; }
+.ap-guide-card { padding: 22px; }
+.ap-guide-card > span { padding: 0 !important; }
