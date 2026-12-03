@@ -12,7 +12,7 @@ export const metadata = {
   },
   description:
     "Same day mobile and online notary in Homosassa, FL. We come to your home, office or hospital room. Florida commissioned, bonded and insured. Call (352) 443-6272.",
-  openGraph: { siteName: SITE.name, type: "website", locale: "en_US", images: ["/og.png"] },
+  openGraph: { siteName: SITE.name, type: "website", locale: "en_US", images: ["/og.png?v=homosassa"] },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
 };
