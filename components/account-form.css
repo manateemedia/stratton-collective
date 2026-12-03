@@ -1,22 +1,45 @@
-.fa-wrap { max-width: 860px; }
-.fa-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 14px; margin: 0 0 20px; background: #fff; }
-.fa-form legend { font-family: var(--serif); font-size: 1.35rem; color: var(--ink-deep); padding: 0 8px; }
-.fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 18px; margin-bottom: 10px; }
-.fa-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; color: var(--text); }
-.fa-form input:not([type=checkbox]), .fa-form select, .fa-form textarea { font: inherit; font-weight: 400; padding: 11px 12px; border: 1px solid #c9ccd8; border-radius: 8px; background: #fff; color: var(--text); min-height: 46px; }
-.fa-form input:focus, .fa-form select:focus, .fa-form textarea:focus { outline: 3px solid var(--brass); outline-offset: 1px; }
-.fa-full { margin-top: 6px; }
-.fa-q { font-weight: 700; margin: 6px 0 8px; }
-.fa-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.fa-form .fa-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--mist); }
-.fa-check input { width: 18px; height: 18px; accent-color: var(--ink); }
-.fa-form .fa-consent { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 500; margin: 6px 0 16px; }
-.fa-consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); flex: none; }
-.fa-submit { min-height: 54px; padding: 0 30px; font-size: 1.05rem; }
-.fa-submit[disabled] { opacity: .7; cursor: wait; }
-.fa-error { background: #fdecea; border: 1px solid #f3b8b1; color: #7a1d14; padding: 12px 14px; border-radius: 8px; }
+/* Shared by the enterprise account forms and the apostille quote form. */
+.fa-wrap { max-width: 900px; }
+.fa-intro { margin-bottom: 26px; }
+.fa-form { counter-reset: fa-step; background: linear-gradient(180deg, var(--mist) 0%, #fff 100%); border-radius: 22px; padding: 22px; border: 1px solid var(--line); }
+@media (max-width: 640px) { .fa-form { padding: 12px; border-radius: 16px; } }
+
+/* Each section is a numbered card */
+.fa-form fieldset { counter-increment: fa-step; position: relative; border: 0; border-radius: 16px; padding: 64px 24px 20px; margin: 0 0 18px; background: #fff; box-shadow: 0 1px 0 var(--line), 0 14px 30px -24px rgba(16,40,70,.45); border-top: 4px solid var(--seal); }
+@media (max-width: 640px) { .fa-form fieldset { padding: 60px 16px 16px; } }
+.fa-form legend { position: absolute; top: 18px; left: 24px; display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 1.35rem; color: var(--ink-deep); padding: 0; }
+@media (max-width: 640px) { .fa-form legend { left: 16px; font-size: 1.2rem; } }
+.fa-form legend::before { content: counter(fa-step); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--seal); color: #fff; font-family: var(--sans); font-size: .95rem; font-weight: 800; }
+
+.fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 18px; margin: 4px 0 10px; }
+.fa-form label { display: flex; flex-direction: column; gap: 7px; font-weight: 700; font-size: .88rem; letter-spacing: .01em; color: var(--ink-deep); }
+.fa-form input:not([type=checkbox]), .fa-form select, .fa-form textarea { font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 14px; border: 1.5px solid #d9dde8; border-radius: 10px; background: #f8f9fc; color: var(--text); min-height: 48px; transition: border-color .15s, background .15s, box-shadow .15s; }
+.fa-form select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235d6275' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.fa-form input:not([type=checkbox]):hover, .fa-form select:hover, .fa-form textarea:hover { border-color: #b9bfd0; }
+.fa-form input:focus, .fa-form select:focus, .fa-form textarea:focus { outline: none; border-color: var(--seal); background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--seal) 18%, transparent); }
+.fa-full { margin-top: 8px; }
+.fa-q { font-weight: 800; color: var(--ink-deep); margin: 0 0 10px; font-size: .95rem; }
+
+/* Checkbox chips: tap to select, filled when chosen */
+.fa-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.fa-form .fa-check { position: relative; flex-direction: row; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; color: var(--text); border: 1.5px solid #dfe2ec; border-radius: 12px; padding: 12px 14px; cursor: pointer; background: #fff; transition: border-color .15s, background .15s, transform .1s; }
+.fa-form .fa-check:hover { border-color: var(--seal); transform: translateY(-1px); }
+.fa-check input { position: absolute; opacity: 0; pointer-events: none; }
+.fa-check span { display: flex; align-items: center; gap: 10px; }
+.fa-check span::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid #c3c8d6; background: #fff; transition: all .15s; }
+.fa-form .fa-check:has(input:checked) { border-color: var(--seal); background: color-mix(in srgb, var(--seal) 9%, #fff); color: var(--ink-deep); }
+.fa-check:has(input:checked) span::before { background: var(--seal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center no-repeat; border-color: var(--seal); }
+.fa-check:has(input:focus-visible) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--seal) 22%, transparent); }
+
+.fa-form .fa-consent { flex-direction: row; align-items: flex-start; gap: 12px; font-weight: 500; font-size: .95rem; color: var(--text); margin: 4px 4px 18px; }
+.fa-consent input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--seal); flex: none; }
+.fa-submit, .fa-form > button[type=submit] { min-height: 56px; padding: 0 34px; font-size: 1.08rem; border-radius: 12px; }
+@media (max-width: 640px) { .fa-submit, .fa-form > button[type=submit] { width: 100%; } }
+.fa-submit[disabled], .fa-form > button[disabled] { opacity: .6; cursor: not-allowed; }
+.fa-error { background: #fdecea; border: 1px solid #f3b8b1; color: #7a1d14; padding: 12px 14px; border-radius: 10px; }
 .fa-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.fa-done { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 30px 26px; }
+.fa-done { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--seal); border-radius: 16px; padding: 30px 26px; }
+.fa-note { display: flex; gap: 10px; align-items: flex-start; background: var(--mist); border-radius: 10px; padding: 12px 14px; font-size: .9rem; color: var(--muted); margin: 6px 0 0; }
 
 /* after submit, show only the confirmation */
 .fa-wrap:has(.fa-done) .fa-intro { display: none; }
