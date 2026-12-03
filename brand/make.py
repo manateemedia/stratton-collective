@@ -38,14 +38,23 @@ def manatee(body, detail, water, oy=0):
     return f'''<circle cx="100" cy="100" r="59" fill="#e2f4f1"/>
   <image href="{MASCOT}" x="{b['x']}" y="{b['y']}" width="{b['w']}" height="{b['h']}"/>'''
 
-def seal(color, body=None, water=None, detail="#ffffff", ox=0, oy=0, fill=None):
+def seal(color, body=None, water=None, detail="#ffffff", ox=0, oy=0, fill=None, simple=False):
     body = body or color
     water = water or color
     bg = f'<circle cx="100" cy="100" r="96" fill="{fill}"/>' if fill else ""
+    if simple:
+        # Simple seal (Dec 3): name on the top arc only, one star at the bottom, no "HOMOSASSA, FLORIDA".
+        return f'''<g transform="translate({ox},{oy})">{bg}
+  <defs><path id="s{ox}" d="M26,100 a74,74 0 1,1 148,0"/></defs>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="{color}" stroke-width="3"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="{color}" stroke-width="1.5"/>
+  <text font-size="14.5" fill="{color}" font-family="Public Sans, Arial, sans-serif" font-weight="700" letter-spacing="2.2" text-anchor="middle"><textPath xlink:href="#s{ox}" startOffset="50%">THE HOMOSASSA NOTARY</textPath></text>
+  <text x="100" y="184" font-size="14" fill="{color}" text-anchor="middle" font-family="Public Sans, Arial, sans-serif">✦</text>
+  {manatee(body, detail, water)}
+</g>'''
     return f'''<g transform="translate({ox},{oy})">{bg}
   <defs><path id="r{ox}" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
   <circle cx="100" cy="100" r="96" fill="none" stroke="{color}" stroke-width="3"/>
-  <circle cx="100" cy="100" r="88" fill="none" stroke="{color}" stroke-width="1" stroke-dasharray="2 3"/>
   <circle cx="100" cy="100" r="60" fill="none" stroke="{color}" stroke-width="1.5"/>
   <text font-size="13.2" fill="{color}" font-family="Public Sans, Arial, sans-serif" font-weight="700"><textPath xlink:href="#r{ox}" textLength="458" lengthAdjust="spacing">THE HOMOSASSA NOTARY ✦ HOMOSASSA, FLORIDA ✦ </textPath></text>
   {manatee(body, detail, water)}
@@ -69,6 +78,19 @@ open("brand/square.svg", "w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" 
 </svg>''')
 # Favicon: manatee on a teal disc
 open("app/icon.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="{TEAL}"/><g transform="translate(-30,-28) scale(1.3)"><path d="{MANATEE_BODY}" fill="#ffffff"/><path d="{FLIPPER}" fill="#ffffff"/><circle cx="67" cy="92" r="2.4" fill="{TEAL}"/></g></svg>')
-# PNGs:
+# Simple versions (no "HOMOSASSA, FLORIDA" on the ring), Dec 3.
+open("public/logo-seal-simple.svg", "w").write(
+    f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="600" height="600">{FONTS}{seal(INK, INK, TEAL, simple=True)}</svg>')
+open("public/logo-seal-simple-white.svg", "w").write(
+    f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="600" height="600">{FONTS}{seal("#ffffff", "#ffffff", "#8fd8d2", INK, simple=True)}</svg>')
+open("public/logo-simple.svg", "w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 880 200" width="1760" height="400">{FONTS}{seal(INK, INK, TEAL, simple=True)}
+  <text x="226" y="104" font-family="Libre Caslon Text, Georgia, serif" font-size="56" fill="{INK}" letter-spacing="1">The Homosassa Notary</text>
+  <text x="230" y="144" font-family="Libre Caslon Text, Georgia, serif" font-style="italic" font-size="24" fill="{TEAL}">{TAG}</text>
+</svg>''')
+open("public/logo-simple-white.svg", "w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 880 200" width="1760" height="400"><rect width="880" height="200" fill="{INK}"/>{FONTS}{seal("#ffffff", "#ffffff", "#8fd8d2", INK, simple=True)}
+  <text x="226" y="104" font-family="Libre Caslon Text, Georgia, serif" font-size="56" fill="#ffffff" letter-spacing="1">The Homosassa Notary</text>
+  <text x="230" y="144" font-family="Libre Caslon Text, Georgia, serif" font-style="italic" font-size="24" fill="#a9e3de">{TAG}</text>
+</svg>''')
+# PNGs: render with Chrome (rsvg drops the ring text):
 # rsvg-convert -w 720 brand/square.svg -o public/homosassa-notary-logo-square.png
 # rsvg-convert -w 1760 public/logo.svg -b white -o public/homosassa-notary-logo-wide.png

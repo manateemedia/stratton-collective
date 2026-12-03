@@ -40,7 +40,6 @@ export function Seal({ size = 168, className = "" }) {
         <path id="sealRing" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
       </defs>
       <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="3" />
-      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
       <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <text fontSize="13.2" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
         <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
