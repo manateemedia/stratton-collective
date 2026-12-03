@@ -13,21 +13,24 @@ MANATEE_BODY = ("M57,91 C59,86 64,84 70,84 C80,79 94,77 107,79 C119,81 127,87 13
 FLIPPER = "M79,110 C76,119 80,126 87,124 C90,119 89,113 87,110 Z"
 BACK_FLIPPER = "M114,113 C114,119 118,122 122,120 C122,117 121,114 119,112 Z"
 
+# Centers the manatee (bbox x 51-170, y 77-126) on the seal's middle and shrinks it to sit inside the inner ring.
+FIT = "translate(100,96) scale(.78) translate(-110.5,-101)"
+WAVES = ("M70,132 q7.5,-5 15,0 t15,0 t15,0 t15,0",
+         "M77.5,141 q7.5,-5 15,0 t15,0 t15,0")
+
 def manatee(body, detail, water, oy=0):
-    return f'''<g transform="translate(0,{oy})">
+    return f'''<g transform="{FIT}">
   <path d="{BACK_FLIPPER}" fill="{body}" opacity=".85"/>
   <path d="{MANATEE_BODY}" fill="{body}"/>
   <path d="{FLIPPER}" fill="{body}"/>
-  <path d="M66,86 C74,83 80,83 84,85" fill="none" stroke="{detail}" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
-  <path d="M90,82 C100,80 112,81 120,85" fill="none" stroke="{detail}" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>
-  <circle cx="67" cy="92" r="1.9" fill="{detail}"/>
-  <path d="M60,97 C62,100 62,103 60,106" fill="none" stroke="{detail}" stroke-width="1" opacity=".6"/><circle cx="55.5" cy="99" r=".9" fill="{detail}"/><circle cx="57" cy="102" r=".9" fill="{detail}"/><circle cx="54.5" cy="102.5" r=".9" fill="{detail}"/>
-  <circle cx="60" cy="74" r="3.2" fill="none" stroke="{water}" stroke-width="1.6"/>
-  <circle cx="54" cy="65" r="2.1" fill="none" stroke="{water}" stroke-width="1.4"/>
-  <circle cx="61" cy="58" r="1.4" fill="none" stroke="{water}" stroke-width="1.2"/>
-  <path d="M60,134 q7,-5 14,0 t14,0 t14,0 t14,0 t14,0" fill="none" stroke="{water}" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M70,143 q7,-5 14,0 t14,0 t14,0 t14,0" fill="none" stroke="{water}" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-</g>'''
+  <path d="M66,86 C74,83 80,83 84,85" fill="none" stroke="{detail}" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+  <path d="M90,82 C100,80 112,81 120,85" fill="none" stroke="{detail}" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
+  <circle cx="67" cy="92" r="2.2" fill="{detail}"/>
+  <path d="M60,97 C62,100 62,103 60,106" fill="none" stroke="{detail}" stroke-width="1.1" opacity=".6"/>
+  <circle cx="55.5" cy="99" r="1" fill="{detail}"/><circle cx="57" cy="102" r="1" fill="{detail}"/><circle cx="54.5" cy="102.5" r="1" fill="{detail}"/>
+</g>
+  <path d="{WAVES[0]}" fill="none" stroke="{water}" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="{WAVES[1]}" fill="none" stroke="{water}" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>'''
 
 def seal(color, body=None, water=None, detail="#ffffff", ox=0, oy=0, fill=None):
     body = body or color
@@ -39,7 +42,7 @@ def seal(color, body=None, water=None, detail="#ffffff", ox=0, oy=0, fill=None):
   <circle cx="100" cy="100" r="88" fill="none" stroke="{color}" stroke-width="1" stroke-dasharray="2 3"/>
   <circle cx="100" cy="100" r="60" fill="none" stroke="{color}" stroke-width="1.5"/>
   <text font-size="13.2" fill="{color}" font-family="Public Sans, Arial, sans-serif" font-weight="700"><textPath xlink:href="#r{ox}" textLength="458" lengthAdjust="spacing">THE HOMOSASSA NOTARY ✦ HOMOSASSA, FLORIDA ✦ </textPath></text>
-  {manatee(body, detail, water, oy=-4)}
+  {manatee(body, detail, water)}
 </g>'''
 
 TAG = "Mobile &amp; online notary on Florida&#8217;s Nature Coast"

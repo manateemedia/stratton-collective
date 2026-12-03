@@ -45,16 +45,14 @@ export function Seal({ size = 168, className = "" }) {
       <text fontSize="13.2" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
         <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
       </text>
-      <g transform="translate(0,-4)">
+      <g transform="translate(100,96) scale(.78) translate(-110.5,-101)">
         <path d="M114,113 C114,119 118,122 122,120 C122,117 121,114 119,112 Z" fill="currentColor" opacity=".85" />
         <path d={MANATEE} fill="currentColor" />
         <path d={MANATEE_FLIPPER} fill="currentColor" />
-        <circle cx="67" cy="92" r="1.9" fill="var(--paper)" />
-        <circle cx="60" cy="74" r="3.2" fill="none" stroke="var(--spring)" strokeWidth="1.6" />
-        <circle cx="54" cy="65" r="2.1" fill="none" stroke="var(--spring)" strokeWidth="1.4" />
-        <path d="M60,134 q7,-5 14,0 t14,0 t14,0 t14,0 t14,0" fill="none" stroke="var(--spring)" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M70,143 q7,-5 14,0 t14,0 t14,0 t14,0" fill="none" stroke="var(--spring)" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+        <circle cx="67" cy="92" r="2.2" fill="var(--paper)" />
       </g>
+      <path d="M70,132 q7.5,-5 15,0 t15,0 t15,0 t15,0" fill="none" stroke="var(--spring)" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M77.5,141 q7.5,-5 15,0 t15,0 t15,0" fill="none" stroke="var(--spring)" strokeWidth="2.2" strokeLinecap="round" opacity=".6" />
     </svg>
   );
 }
