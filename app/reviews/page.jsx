@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Reviews | The ATX Notary, Austin Mobile Notary",
-  description: "Read what clients say about Nicolette Stratton, the mobile and online notary behind The ATX Notary in Austin, TX.",
+  description: "Read what clients say about The ATX Notary, mobile and online notary in Austin, TX.",
   alternates: { canonical: "/reviews" },
 };
 
@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Reviews", path: "/reviews" }]} />
-      <Hero kicker="Reviews" title="What clients say about Nicolette" lead="Clients say Nicolette is quick, kind and easy to work with. Here is what a few of them wrote." image={IMG.handshakeDocs} />
+      <Hero kicker="Reviews" title="What clients say about The ATX Notary" lead="Clients say our notaries are quick, kind and easy to work with. Here is what a few of them wrote." image={IMG.handshakeDocs} />
       <Reviews />
       <section className="band">
         <div className="wrap narrow">

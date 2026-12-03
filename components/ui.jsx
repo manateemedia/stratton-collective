@@ -373,7 +373,7 @@ export function Reviews({ count }) {
       <div className="wrap">
         <div className="reviews-head">
           <div>
-            <h2>What clients say about Nicolette</h2>
+            <h2>What clients say about The ATX Notary</h2>
           </div>
         </div>
         <ReviewCarousel reviews={list} googleUrl={SITE.googleReviews} />
