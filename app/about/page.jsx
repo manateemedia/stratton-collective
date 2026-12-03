@@ -28,8 +28,7 @@ export default function Page() {
       </Split>
       <Split image={IMG.handshakeDocs} title="Part of Stratton Collective">
         <p>The Homosassa Notary is part of Stratton Collective, the Florida mobile and online notary company founded by {SITE.owner}. Stratton Collective handles booking, payments and scheduling, so you get one easy way to book and a local notary at your door.</p>
-        <p>The reviews on this site are from Stratton Collective clients. Homosassa reviews are on their way.</p>
-      </Split>
+              </Split>
       <Reviews count={3} />
       <CtaBand />
     </>
