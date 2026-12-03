@@ -65,7 +65,6 @@ export function Header() {
           <Link href="/mobile-notary">Mobile</Link>
           <Link href="/online-notary">Online</Link>
           <Link href="/services">Documents</Link>
-          <Link href="/apostille-services">Apostille</Link>
           <Link href="/places">Places</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/service-areas">Areas</Link>
@@ -111,8 +110,6 @@ export function Footer() {
             {SERVICES.map((s) => (
               <li key={s.slug}><Link href={`/${s.slug}`}>{s.short}</Link></li>
             ))}
-            <li><Link href="/apostille-services">Apostille services (all states)</Link></li>
-            <li><Link href="/apostille-quote">Apostille quote</Link></li>
           </ul>
         </div>
         <div>
@@ -195,7 +192,7 @@ const NEEDS = [
   ["Home sale or deed", "/deed-notary-austin", IMG.houseKeys],
   ["Will or trust", "/will-and-estate-notary-austin", IMG.lastWill],
   ["Medical power of attorney", "/medical-power-of-attorney-notary-austin", IMG.reviewingDocs],
-  ["Apostille for overseas", "/apostille-services", IMG.passport],
+  ["Apostille for overseas", "/apostille-austin", IMG.passport],
   ["Jail or prison visit", "/jail-notary-austin", IMG.courthouse],
   ["Something else", "/contact", IMG.paperStack],
 ];
