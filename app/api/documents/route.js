@@ -1,13 +1,14 @@
 import { SITE } from "@/lib/site";
+import { docLink } from "@/lib/docLink";
 
-// "Send us your documents": the files are already in Vercel Blob (uploaded from the browser).
+// "Send us your documents": the files are already in the private Vercel Blob store (uploaded from the browser).
 // This emails the office and the head notary the client's details plus a link to each file,
 // and sends the client a short confirmation. Uses the same Resend key as the other forms.
 const TO = "info@strattoncollective.org";
 const FROM_DOMAIN = "mail.theatxnotary.com";
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const BLOB = /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/client-documents\//i;
+const PATH = /^client-documents\/[A-Za-z0-9._-]{1,200}$/;
 const mb = (n) => (n ? `${(n / 1024 / 1024).toFixed(1)} MB` : "");
 
 async function send(key, body) {
@@ -33,8 +34,9 @@ export async function POST(req) {
   const later = !!d.later;
   const files = (Array.isArray(d.files) ? d.files : [])
     .slice(0, 15)
-    .map((f) => ({ url: clean(f?.url, 500), name: clean(f?.name, 160), size: Number(f?.size) || 0 }))
-    .filter((f) => BLOB.test(f.url));
+    .map((f) => ({ pathname: clean(f?.pathname, 240), name: clean(f?.name, 160), size: Number(f?.size) || 0 }))
+    .filter((f) => PATH.test(f.pathname))
+    .map((f) => ({ ...f, url: docLink(f.pathname) }));
 
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Response.json({ ok: false, error: "fields" }, { status: 400 });
   if (!files.length && !later) return Response.json({ ok: false, error: "files" }, { status: 400 });
@@ -55,7 +57,7 @@ export async function POST(req) {
     to: [TO, ...(SITE.leadCopyTo || [])],
     reply_to: email,
     subject: `${maybeSpam ? "[Possible spam] " : ""}Documents from ${name}${kind ? ` (${kind})` : ""}${files.length ? `: ${files.length} file${files.length > 1 ? "s" : ""}` : ": sending later"}`,
-    html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>New documents from the ${esc(SITE.name)} website. Reply to reach the client.</p><table>${rows}</table><h3 style="margin:18px 0 6px">Documents</h3>${list}<p style="color:#666;font-size:12px">Links open the file. Anyone with a link can open it, so don't forward these emails outside the team.</p></div>`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>New documents from the ${esc(SITE.name)} website. Reply to reach the client.</p><table>${rows}</table><h3 style="margin:18px 0 6px">Documents</h3>${list}<p style="color:#666;font-size:12px">Files are stored privately. These links open them for 60 days; don't forward this email outside the team.</p></div>`,
   });
 
   if (ok && !maybeSpam) {

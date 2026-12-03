@@ -1,6 +1,6 @@
 import { handleUpload } from "@vercel/blob/client";
 
-// Gives the browser a short-lived permission to upload one document straight to Vercel Blob
+// Gives the browser a short-lived permission to upload one document straight to a private Vercel Blob store
 // (files skip our server, so large scans work). Needs BLOB_READ_WRITE_TOKEN, which Vercel adds
 // when a Blob store is connected to this project.
 const TYPES = [
@@ -21,7 +21,6 @@ export async function POST(request) {
         if (!pathname.startsWith("client-documents/")) throw new Error("bad path");
         return { allowedContentTypes: TYPES, maximumSizeInBytes: 30 * 1024 * 1024, addRandomSuffix: true };
       },
-      onUploadCompleted: async () => {},
     });
     return Response.json(json);
   } catch (e) {

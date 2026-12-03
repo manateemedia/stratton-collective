@@ -35,11 +35,11 @@ export default function DocumentUpload({ kind: initialKind = "" }) {
       const done = [];
       for (const [i, file] of files.entries()) {
         const blob = await upload(`client-documents/${safe(file.name)}`, file, {
-          access: "public",
+          access: "private",
           handleUploadUrl: "/api/upload-token",
           onUploadProgress: (p) => setProgress((o) => ({ ...o, [i]: Math.round(p.percentage) })),
         });
-        done.push({ url: blob.url, name: file.name, size: file.size });
+        done.push({ pathname: blob.pathname, name: file.name, size: file.size });
       }
       const r = await fetch("/api/documents", {
         method: "POST",
