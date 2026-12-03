@@ -56,7 +56,7 @@ export async function POST(req) {
     from: `${SITE.name} <hello@${FROM_DOMAIN}>`,
     to: [email],
     reply_to: TO,
-    subject: `Saved for later: ${SITE.name} info and prices`,
+    subject: `${SITE.name} info`,
     html,
     attachments: [{ filename: "the-atx-notary.vcf", content: Buffer.from(vcard()).toString("base64") }],
   });
