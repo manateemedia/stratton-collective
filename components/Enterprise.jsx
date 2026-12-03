@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Hero, Split, Steps, Faq, Breadcrumbs, JsonLd } from "@/components/ui";
+import { Hero, Split, Steps, Faq, Breadcrumbs, JsonLd, Photo } from "@/components/ui";
 import AccountForm from "@/components/AccountForm";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
-import { INDUSTRIES, PRICING, STATE, industry, pdfFor, planName } from "@/lib/enterprise";
+import { INDUSTRIES, PRICING, STATE, GENERIC, industry, pdfFor, planName } from "@/lib/enterprise";
 
-// Shared pieces for the enterprise pages (law firms, construction, dealerships, title, lenders).
+// Shared pieces for the enterprise pages (one config per industry in lib/enterprise.js).
 
 export function industryMetadata(slug) {
   const i = industry(slug);
@@ -23,12 +23,12 @@ export function applyMetadata(slug) {
   };
 }
 
-export function EnterprisePricing({ slug, tone = "" }) {
-  const i = industry(slug);
+export function EnterprisePricing({ slug, tone = "", hub = false }) {
+  const i = hub ? GENERIC : industry(slug);
   return (
     <section className={`band ${tone}`} id="pricing">
       <div className="wrap">
-        <h2>Simple {i.org} pricing</h2>
+        <h2>{hub ? "One simple price list" : `Simple ${i.org} pricing`}</h2>
         <p className="muted narrow-p">Same pricing for every business account. Each online session covers {PRICING.covers}, with ID check, recording and digital seal included.</p>
         <div className="ent-price">
           <div className="ent-rate">
@@ -55,8 +55,10 @@ export function EnterprisePricing({ slug, tone = "" }) {
         </div>
         <p className="small muted">Add-ons: {PRICING.addons.map(([n, v]) => `${n.toLowerCase()} ${v}`).join(", ")}. Mobile visits at our standard mobile rates. Unused plan sessions roll over one month.</p>
         <div className="cta-row">
-          <a className="btn btn-line" href={pdfFor(i)} download>Download the {i.nav.toLowerCase()} pricing menu (PDF)</a>
-          <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Create your {i.org} account</Link>
+          <a className="btn btn-line" href={pdfFor(i)} download>{hub ? "Download the pricing menu (PDF)" : `Download the ${i.nav.toLowerCase()} pricing menu (PDF)`}</a>
+          {hub
+            ? <a className="btn btn-ink" href="#industries">Find your industry and create an account</a>
+            : <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Create your {i.org} account</Link>}
         </div>
       </div>
     </section>
@@ -156,9 +158,11 @@ export function EnterpriseHub() {
       <section className="band" id="industries">
         <div className="wrap">
           <h2>Who we work with</h2>
+          <p className="muted section-lead">Any business that needs documents signed and notarized. Pick yours to see how it works and what it costs.</p>
           <div className="ent-cards">
             {INDUSTRIES.map((i) => (
               <Link key={i.slug} href={`/${i.slug}`} className="ent-card">
+                <span className="ent-card-photo"><Photo image={IMG[i.image]} ratio={0.56} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" /></span>
                 <span className="ent-card-name">{i.nav}</span>
                 <span className="ent-card-blurb">{i.blurb}</span>
                 <span className="ent-card-go">See how it works →</span>
@@ -178,12 +182,13 @@ export function EnterpriseHub() {
           ]} />
         </div>
       </section>
-      <section className="band">
-        <div className="wrap narrow">
-          <h2>One simple price list</h2>
-          <p>{PRICING.session} per online session, {PRICING.rate} per session at {PRICING.rateMin}, or monthly plans from {PRICING.plans[0].price}. One invoice a month. Pick your industry above to see your pricing menu and create an account.</p>
-        </div>
-      </section>
+      <Split image={IMG.laptopCall} title="Your people sign from anywhere" tone="">
+        <p>Clients, borrowers, owners, patients and employees join a secure video call from a phone or laptop any time from 8am to 8pm, 7 days a week. No appointment, no trip across town.</p>
+      </Split>
+      <Split image={IMG.twoWomenSigning} title="Or we come to them" flip tone="tone-mist">
+        <p>Need paper originals, witnesses or a bedside signing? A mobile notary meets your signer at home, at the office, on a job site or in a hospital room.</p>
+      </Split>
+      <EnterprisePricing hub />
     </>
   );
 }
