@@ -5,7 +5,7 @@ import { docLink } from "@/lib/docLink";
 // This emails the office and the head notary the client's details plus a link to each file,
 // and sends the client a short confirmation. Uses the same Resend key as the other forms.
 const TO = "info@strattoncollective.org";
-const FROM_DOMAIN = "mail.theatxnotary.com";
+const FROM_DOMAIN = "mail.thehomosassanotary.com";
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const PATH = /^client-documents\/[A-Za-z0-9._-]{1,200}$/;

@@ -2,9 +2,9 @@ import { SITE } from "@/lib/site";
 import { industry } from "@/lib/enterprise";
 
 // Law firm account requests. Emails the details to us and a confirmation to the firm, via Resend.
-// Needs RESEND_API_KEY in Vercel (send-only key for mail.theatxnotary.com). Nothing is stored on our servers.
+// Needs RESEND_API_KEY in Vercel (send-only key for mail.thehomosassanotary.com). Nothing is stored on our servers.
 const TO = "info@strattoncollective.org";
-const FROM_DOMAIN = "mail.theatxnotary.com";
+const FROM_DOMAIN = "mail.thehomosassanotary.com";
 
 const clean = (v, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const list = (v) => (Array.isArray(v) ? v.map((x) => clean(x, 80)).filter(Boolean).slice(0, 20) : []);

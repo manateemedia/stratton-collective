@@ -5,7 +5,7 @@ import { infoEmail, STICKERS } from "@/lib/infoEmail";
 // "Save for later" on the QR sticker page: emails the visitor our info (with a contact card)
 // and tells us a new sticker lead came in. Uses the same Resend key as the firm sign-ups.
 const TO = "info@strattoncollective.org";
-const FROM_DOMAIN = "mail.theatxnotary.com";
+const FROM_DOMAIN = "mail.thehomosassanotary.com";
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
