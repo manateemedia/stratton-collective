@@ -46,7 +46,7 @@ export function Seal({ size = 168, className = "" }) {
         <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
       </text>
       <circle cx="100" cy="100" r="59" fill="#e2f4f1" />
-      <image href="/manatee-notary.png" x="57.95" y="53.27" width="91.13" height="92.52" />
+      <image href="/manatee-notary.png" x="58.14" y="53.43" width="91.14" height="92.53" />
     </svg>
   );
 }

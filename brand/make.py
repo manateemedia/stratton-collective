@@ -32,7 +32,7 @@ import base64
 # Manatee Media mascot (Nicolette's earlier logo) holding a notary stamp. Raster: public/manatee-notary.png (590x599).
 # Placement comes from the smallest circle around the drawing, so the whole manatee (tail included) sits inside the inner ring.
 MASCOT = "data:image/png;base64," + base64.b64encode(open("public/manatee-notary.png", "rb").read()).decode()
-MASCOT_BOX = dict(x=57.95, y=53.27, w=91.13, h=92.52)
+MASCOT_BOX = dict(x=58.14, y=53.43, w=91.14, h=92.53)
 def manatee(body, detail, water, oy=0):
     b = MASCOT_BOX
     return f'''<circle cx="100" cy="100" r="59" fill="#e2f4f1"/>
