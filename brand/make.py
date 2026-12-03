@@ -13,24 +13,23 @@ MANATEE_BODY = ("M57,91 C59,86 64,84 70,84 C80,79 94,77 107,79 C119,81 127,87 13
 FLIPPER = "M79,110 C76,119 80,126 87,124 C90,119 89,113 87,110 Z"
 BACK_FLIPPER = "M114,113 C114,119 118,122 122,120 C122,117 121,114 119,112 Z"
 
-# Centers the manatee (bbox x 51-170, y 77-126) on the seal's middle and shrinks it to sit inside the inner ring.
-FIT = "translate(100,96) scale(.78) translate(-110.5,-101)"
-WAVES = ("M70,132 q7.5,-5 15,0 t15,0 t15,0 t15,0",
-         "M77.5,141 q7.5,-5 15,0 t15,0 t15,0")
+# Cute manatee in a spring-water disc, centered in the seal (Dec 2 redesign: no bubbles, no waves).
+def cute(body="#8aa7bd", belly="#c9d9e4", ink=INK, cheek="#f3a5a5", water="#e2f4f1"):
+    return f'''<circle cx="100" cy="100" r="59" fill="{water}"/>
+<g transform="translate(100,101) scale(.8) translate(-105,-102)" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M78,120 C73,128 77,137 86,135 C91,131 91,124 89,120 Z" fill="{body}" stroke="{ink}" stroke-width="2.6"/>
+  <path d="M58,80 C72,65 99,65 119,76 C129,82 134,90 138,96 C142,93 146,89 153,89 C163,89 171,95 171,103 C171,111 163,117 153,117 C146,117 142,112 137,108 C130,120 114,129 94,129 C78,129 64,124 56,117 C49,117 41,112 40,104 C39,96 45,90 52,89 C54,86 56,83 58,80 Z" fill="{body}" stroke="{ink}" stroke-width="2.6"/>
+  <path d="M64,118 C80,126 108,127 128,114 C117,124 103,129 90,129 C78,128 70,124 64,118 Z" fill="{belly}"/>
+  <ellipse cx="50" cy="104" rx="9.5" ry="8.5" fill="{belly}"/>
+  <circle cx="67" cy="91" r="4.2" fill="{ink}"/><circle cx="68.5" cy="89.5" r="1.4" fill="#fff"/>
+  <ellipse cx="66" cy="103" rx="5.5" ry="3.4" fill="{cheek}" opacity=".85"/>
+  <circle cx="45" cy="101" r="1.1" fill="{ink}"/><circle cx="49.5" cy="99.5" r="1.1" fill="{ink}"/><circle cx="54" cy="101" r="1.1" fill="{ink}"/>
+  <path d="M45,108.5 Q49.5,112.5 54,108.5" fill="none" stroke="{ink}" stroke-width="2"/>
+  <path d="M96,80 C104,79 112,80 118,83" fill="none" stroke="#ffffff" stroke-width="2.2" opacity=".5"/>
+</g>'''
 
 def manatee(body, detail, water, oy=0):
-    return f'''<g transform="{FIT}">
-  <path d="{BACK_FLIPPER}" fill="{body}" opacity=".85"/>
-  <path d="{MANATEE_BODY}" fill="{body}"/>
-  <path d="{FLIPPER}" fill="{body}"/>
-  <path d="M66,86 C74,83 80,83 84,85" fill="none" stroke="{detail}" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
-  <path d="M90,82 C100,80 112,81 120,85" fill="none" stroke="{detail}" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
-  <circle cx="67" cy="92" r="2.2" fill="{detail}"/>
-  <path d="M60,97 C62,100 62,103 60,106" fill="none" stroke="{detail}" stroke-width="1.1" opacity=".6"/>
-  <circle cx="55.5" cy="99" r="1" fill="{detail}"/><circle cx="57" cy="102" r="1" fill="{detail}"/><circle cx="54.5" cy="102.5" r="1" fill="{detail}"/>
-</g>
-  <path d="{WAVES[0]}" fill="none" stroke="{water}" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="{WAVES[1]}" fill="none" stroke="{water}" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>'''
+    return cute()
 
 def seal(color, body=None, water=None, detail="#ffffff", ox=0, oy=0, fill=None):
     body = body or color

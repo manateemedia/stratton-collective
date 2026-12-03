@@ -45,14 +45,18 @@ export function Seal({ size = 168, className = "" }) {
       <text fontSize="13.2" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
         <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
       </text>
-      <g transform="translate(100,96) scale(.78) translate(-110.5,-101)">
-        <path d="M114,113 C114,119 118,122 122,120 C122,117 121,114 119,112 Z" fill="currentColor" opacity=".85" />
-        <path d={MANATEE} fill="currentColor" />
-        <path d={MANATEE_FLIPPER} fill="currentColor" />
-        <circle cx="67" cy="92" r="2.2" fill="var(--paper)" />
+      <circle cx="100" cy="100" r="59" fill="#e2f4f1"/>
+      <g transform="translate(100,101) scale(.8) translate(-105,-102)" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M78,120 C73,128 77,137 86,135 C91,131 91,124 89,120 Z" fill="#8aa7bd" stroke="#1d3a5f" strokeWidth="2.6"/>
+        <path d="M58,80 C72,65 99,65 119,76 C129,82 134,90 138,96 C142,93 146,89 153,89 C163,89 171,95 171,103 C171,111 163,117 153,117 C146,117 142,112 137,108 C130,120 114,129 94,129 C78,129 64,124 56,117 C49,117 41,112 40,104 C39,96 45,90 52,89 C54,86 56,83 58,80 Z" fill="#8aa7bd" stroke="#1d3a5f" strokeWidth="2.6"/>
+        <path d="M64,118 C80,126 108,127 128,114 C117,124 103,129 90,129 C78,128 70,124 64,118 Z" fill="#c9d9e4"/>
+        <ellipse cx="50" cy="104" rx="9.5" ry="8.5" fill="#c9d9e4"/>
+        <circle cx="67" cy="91" r="4.2" fill="#1d3a5f"/><circle cx="68.5" cy="89.5" r="1.4" fill="#fff"/>
+        <ellipse cx="66" cy="103" rx="5.5" ry="3.4" fill="#f3a5a5" opacity=".85"/>
+        <circle cx="45" cy="101" r="1.1" fill="#1d3a5f"/><circle cx="49.5" cy="99.5" r="1.1" fill="#1d3a5f"/><circle cx="54" cy="101" r="1.1" fill="#1d3a5f"/>
+        <path d="M45,108.5 Q49.5,112.5 54,108.5" fill="none" stroke="#1d3a5f" strokeWidth="2"/>
+        <path d="M96,80 C104,79 112,80 118,83" fill="none" stroke="#ffffff" strokeWidth="2.2" opacity=".5"/>
       </g>
-      <path d="M70,132 q7.5,-5 15,0 t15,0 t15,0 t15,0" fill="none" stroke="var(--spring)" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M77.5,141 q7.5,-5 15,0 t15,0 t15,0" fill="none" stroke="var(--spring)" strokeWidth="2.2" strokeLinecap="round" opacity=".6" />
     </svg>
   );
 }
