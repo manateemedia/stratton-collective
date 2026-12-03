@@ -29,23 +29,23 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = serviceBySlug(slug);
-  if (s) return { title: { absolute: `${s.title} | The ATX Notary` }, description: s.description, alternates: { canonical: `/${s.slug}` } };
+  if (s) return { title: { absolute: `${s.title} | The Homosassa Notary` }, description: s.description, alternates: { canonical: `/${s.slug}` } };
   const ev = everydayBySlug(slug);
-  if (ev) return { title: { absolute: `${ev.title} | The ATX Notary` }, description: ev.description, alternates: { canonical: `/${ev.slug}` } };
+  if (ev) return { title: { absolute: `${ev.title} | The Homosassa Notary` }, description: ev.description, alternates: { canonical: `/${ev.slug}` } };
   const pl = placeBySlug(slug);
   if (pl) {
     const hosp = isHospital(pl);
     return {
-      title: { absolute: hosp ? `${pl.seoTitle} | The ATX Notary` : `${pl.short} Notary | $175 Inmate Notary Visits | The ATX Notary` },
-      description: hosp ? `Need a notary at ${pl.name}? We come to the patient's bedside at ${pl.address}${pl.withinHour ? ", within 1 hour" : ", often the same day"}. Powers of attorney, medical powers of attorney, wills. Witnesses available. Call ${SITE.phone}.` : `${pl.intro} ${pl.address}. Call ${SITE.phone}.`.slice(0, 300),
+      title: { absolute: hosp ? `${pl.seoTitle} | The Homosassa Notary` : `${pl.short} Notary | $175 Inmate Notary Visits | The Homosassa Notary` },
+      description: hosp ? `Need a notary at ${pl.name}? We come to the patient's bedside at ${pl.address}${pl.withinHour ? ", within 1 hour" : ", often the same day"}. Powers of attorney, healthcare surrogates, wills. Witnesses brought along. Call ${SITE.phone}.` : `${pl.intro} ${pl.address}. Call ${SITE.phone}.`.slice(0, 300),
       alternates: { canonical: `/${pl.slug}` },
     };
   }
   const t = townBySlug(slug);
   if (t)
     return {
-      title: `Mobile Notary ${t.name}, TX | Same Day Service`,
-      description: `Mobile notary in ${t.name}, TX and ${t.county}. We come to your home, office or hospital, 7 days a week. Online notary too. Texas commissioned, bonded and insured. Call ${SITE.phone}.`,
+      title: `Mobile Notary ${t.name}, FL | Same Day Service`,
+      description: `Mobile notary in ${t.name}, FL and ${t.county}. We come to your home, office or hospital, 7 days a week. Online notary too. Florida commissioned, bonded and insured. Call ${SITE.phone}.`,
       alternates: { canonical: `/${t.slug}` },
     };
   return {};
@@ -69,7 +69,7 @@ function ServicePage({ s }) {
   return (
     <>
       <Breadcrumbs items={[{ name: "Documents", path: "/services" }, { name: s.short, path: `/${s.slug}` }]} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: s.short, name: s.h1, description: s.description, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: "Austin, TX" } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: s.short, name: s.h1, description: s.description, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: "Homosassa, FL" } }} />
       <Hero kicker={s.short} title={s.h1} lead={s.lead} image={s.hero} />
       <Reviews count={3} />
       <Split image={s.side} title={first[0]}>
@@ -100,13 +100,13 @@ function TownPage({ t }) {
     [`Do you really come to ${t.name}?`, `Yes. We travel to homes, offices, hospitals and senior living in ${t.name} and across ${t.county}. Travel cost depends on distance and shows before you book.`],
     [`Can I get a same day notary in ${t.name}?`, "Most days, yes. Call or text for the fastest answer, or book online and we will confirm within the hour."],
     [`Is there a notary open on weekends near ${t.name}?`, "Yes. We work 7 days a week, 8am to 8pm."],
-    ["Is there an online option?", "Yes. Texas online notarization by live video is available 7 days a week from anywhere."],
+    ["Is there an online option?", "Yes. Florida online notarization by live video is available 7 days a week from anywhere."],
   ];
   return (
     <>
-      <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: `${t.name}, TX`, path: `/${t.slug}` }]} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${t.name}, TX`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${t.name}, TX` } }} />
-      <Hero kicker={`${t.name}, ${t.county}`} title={`Mobile notary in ${t.name}, Texas`} lead={t.intro} image={hero} />
+      <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: `${t.name}, FL`, path: `/${t.slug}` }]} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${t.name}, FL`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${t.name}, FL` } }} />
+      <Hero kicker={`${t.name}, ${t.county}`} title={`Mobile notary in ${t.name}, Florida`} lead={t.intro} image={hero} />
       <Reviews count={3} />
       <Split image={side} title={`How we help people in ${t.name}`}>
         {t.focus.map(([h, d]) => (
@@ -125,13 +125,13 @@ function TownPage({ t }) {
 
 function PlacePage({ p }) {
   const hosp = isHospital(p);
-  const hub = hosp ? { name: "Hospitals", path: "/hospital-notary-austin" } : { name: "Jails and prisons", path: "/jail-notary-austin" };
+  const hub = hosp ? { name: "Hospitals", path: "/hospital-notary-homosassa" } : { name: "Jails and prisons", path: "/jail-notary-homosassa" };
   const others = (hosp ? HOSPITALS : JAILS).filter((x) => x.slug !== p.slug);
   const faqs = hosp
     ? [
         [`Is there a notary inside ${p.name}?`, `Some hospitals have staff notaries, but their hours are limited and many are not allowed to notarize personal documents like powers of attorney or wills for patients. A mobile notary comes to the bedside at ${p.name} on your schedule, including evenings and weekends.`],
-        [`How fast can a notary get to ${p.short}?`, p.withinHour ? `Within 1 hour. ${p.short} is minutes from us, so for requests between 8am and 8pm we can be in the patient's room within the hour. Call or text for the fastest response.` : p.city === "Austin" ? "Often within the hour for emergencies and the same day for most requests. Call or text for the quickest answer." : "Visits outside Austin are scheduled ahead. Call and we will tell you the soonest time."],
-        ["Do you bring witnesses?", "Yes, when a document needs them, such as a will. A Texas medical power of attorney can be signed before a notary instead of two witnesses. Witnesses are $30 each."],
+        [`How fast can a notary get to ${p.short}?`, p.withinHour ? `Within 1 hour. ${p.short} is minutes from us, so for requests between 8am and 8pm we can be in the patient's room within the hour. Call or text for the fastest response.` : p.city === "Homosassa" ? "Often within the hour for emergencies and the same day for most requests. Call or text for the quickest answer." : "Visits outside Homosassa are scheduled ahead. Call and we will tell you the soonest time."],
+        ["Do you bring witnesses?", "Yes, when a document needs them, such as a will. Florida powers of attorney and healthcare surrogate forms also need two witnesses. Witnesses are $30 each."],
         ["What if the patient is not alert?", "We can only notarize when the signer understands what they are signing. We will come back when they are more alert."],
         ["What does the patient need?", "A government photo ID (ask the nurse if it is in hospital property) and the unsigned document. Email it to us and we print it."],
       ]
@@ -154,12 +154,12 @@ function PlacePage({ p }) {
         <section className="band">
           <div className="wrap narrow prose">
             <h2>Looking for a notary at {p.short}?</h2>
-            <p>Families search for a {p.aliases?.[0]?.toLowerCase() || "hospital notary"} when a loved one is admitted and paperwork can't wait. The ATX Notary is a mobile notary based in Austin. We come to {p.name} at {p.address}, check in at the front desk, and meet the patient in their room, a family lounge or wherever the care team allows.</p>
+            <p>Families search for a {p.aliases?.[0]?.toLowerCase() || "hospital notary"} when a loved one is admitted and paperwork can't wait. The Homosassa Notary is a mobile notary based in Homosassa. We come to {p.name} at {p.address}, check in at the front desk, and meet the patient in their room, a family lounge or wherever the care team allows.</p>
             <p>{p.withinHour ? <>We can be at {p.short} within 1 hour of your call.</> : <>Most visits to {p.short} happen the same day, and we often arrive within the hour for urgent signings.</>} We bring witnesses when the document needs them, print documents you email us, and can include family members who are out of town by video.</p>
             <h3>What families sign at {p.short}</h3>
             <ul>
               <li>Durable power of attorney so someone can handle bills, banking and property</li>
-              <li>Medical power of attorney and directive to physicians</li>
+              <li>Healthcare surrogate designation and living will</li>
               <li>HIPAA authorization so doctors can talk to family</li>
               <li>Will and self-proving affidavit</li>
               <li>Vehicle titles, deeds and other paperwork that can't wait for discharge</li>
@@ -175,7 +175,7 @@ function PlacePage({ p }) {
       {p.facilities && (
         <section className="band tone-mist">
           <div className="wrap">
-            <h2>Facilities near Austin</h2>
+            <h2>Facilities near Homosassa</h2>
             <FacilityList items={p.facilities} />
           </div>
         </section>
@@ -205,7 +205,7 @@ function PlacePage({ p }) {
 
 function EverydayPage({ e }) {
   const faqs = [
-    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat within 20 miles of downtown Austin. Witnesses are $30 each."],
+    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat within 20 miles of Homosassa. Witnesses are $30 each."],
     ["How soon can you meet me?", "Most days, the same day. Call or text for the fastest answer, or book online and we confirm within the hour."],
     ["What do I need to bring?", "A current government photo ID for every signer and your documents, unsigned."],
   ];

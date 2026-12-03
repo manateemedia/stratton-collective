@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 
 // Landing page for law firms and attorneys. Same file on both sites; SITE.region picks FL or TX wording.
 const TX = SITE.region === "TX";
-const STATE = TX ? "Texas" : "Florida";
+const STATE = TX ? "Florida" : "Florida";
 const KEEP_YEARS = TX ? "five" : "ten";
 const SETUP_HREF = `mailto:${SITE.email}?subject=${encodeURIComponent("Set up our firm for online notarizations")}&body=${encodeURIComponent("Firm name:\nContact name:\nPhone:\nAbout how many client signings a month:\n")}`;
 

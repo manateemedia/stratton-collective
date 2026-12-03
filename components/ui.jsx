@@ -29,23 +29,32 @@ export function Photo({ image, ratio = 0.66, sizes = "(max-width: 900px) 100vw, 
   );
 }
 
-// The ATX Notary mark: a round stamp with a Texas star. Decorative logo only, not an official notary seal.
-export const STAR = "M100,62 L108.9,89.3 L137.6,89.3 L114.4,106.2 L123.3,133.5 L100,116.6 L76.7,133.5 L85.6,106.2 L62.4,89.3 L91.1,89.3 Z";
+// The Homosassa Notary mark: a round stamp with a manatee over spring water. Decorative logo only, not an official notary seal.
+export const MANATEE = "M57,91 C59,86 64,84 70,84 C80,79 94,77 107,79 C119,81 127,87 134,93 C137,95 139,95 142,93 C147,89 153,86 159,86 C167,86 170,95 166,102 C162,109 151,108 142,103 C135,109 123,115 106,116 C90,117 76,114 68,110 C64,109 61,108 58,107 C53,106 51,101 52,97 C53,94 55,92 57,91 Z";
+export const MANATEE_FLIPPER = "M79,110 C76,119 80,126 87,124 C90,119 89,113 87,110 Z";
 export function Seal({ size = 168, className = "" }) {
-  const ring = "THE ATX NOTARY ✦ AUSTIN, TEXAS ✦ ";
+  const ring = "THE HOMOSASSA NOTARY \u2726 HOMOSASSA, FLORIDA \u2726 ";
   return (
-    <svg className={`seal ${className}`} width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="The ATX Notary logo">
+    <svg className={`seal ${className}`} width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="The Homosassa Notary logo">
       <defs>
         <path id="sealRing" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
       </defs>
       <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="3" />
       <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
-      <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text fontSize="15" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
+      <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text fontSize="13.2" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
         <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
       </text>
-      <path d={STAR} transform="translate(0,-18)" fill="currentColor" />
-      <text x="100" y="149" textAnchor="middle" fontFamily="var(--serif)" fontSize="26" fontWeight="700" letterSpacing="3" fill="currentColor">ATX</text>
+      <g transform="translate(0,-4)">
+        <path d="M114,113 C114,119 118,122 122,120 C122,117 121,114 119,112 Z" fill="currentColor" opacity=".85" />
+        <path d={MANATEE} fill="currentColor" />
+        <path d={MANATEE_FLIPPER} fill="currentColor" />
+        <circle cx="67" cy="92" r="1.9" fill="var(--paper)" />
+        <circle cx="60" cy="74" r="3.2" fill="none" stroke="var(--spring)" strokeWidth="1.6" />
+        <circle cx="54" cy="65" r="2.1" fill="none" stroke="var(--spring)" strokeWidth="1.4" />
+        <path d="M60,134 q7,-5 14,0 t14,0 t14,0 t14,0 t14,0" fill="none" stroke="var(--spring)" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M70,143 q7,-5 14,0 t14,0 t14,0 t14,0" fill="none" stroke="var(--spring)" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+      </g>
     </svg>
   );
 }
@@ -54,11 +63,11 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap nav">
-        <Link href="/" className="brand" aria-label="The ATX Notary home">
+        <Link href="/" className="brand" aria-label="The Homosassa Notary home">
           <Seal size={44} className="brand-seal" />
           <span className="brand-text">
-            The ATX Notary
-            <small>Mobile and online notary, Austin TX</small>
+            The Homosassa Notary
+            <small>Mobile and online notary, Homosassa FL</small>
           </span>
         </Link>
         <nav className="links" aria-label="Main">
@@ -93,8 +102,8 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div>
           <Seal size={96} className="footer-seal" />
-          <p className="footer-name">The ATX Notary</p>
-          <p>Mobile and online notary in Austin, Texas, by Nicolette Stratton. Texas notary public and online notary, bonded and insured. Certified loan signing agent.</p>
+          <p className="footer-name">The Homosassa Notary</p>
+          <p>Mobile and online notary in Homosassa, Florida. Part of Stratton Collective. Florida commissioned notaries, bonded and insured.</p>
           <p className="small">{SITE.commissionText}</p>
           <p>
             <a href={SITE.phoneHref}>{SITE.phone}</a> (call or text)
@@ -130,7 +139,7 @@ export function Footer() {
           <p className="footer-h">Company</p>
           <ul>
             <li><Link href="/about">About us</Link></li>
-            <li><Link href="/guides">Texas notary guides</Link></li>
+            <li><Link href="/guides">Florida notary guides</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
@@ -143,7 +152,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-legal">
-        <p>© {new Date().getFullYear()} The ATX Notary by Stratton Collective, Austin, Texas. I am not an attorney licensed to practice law in Texas and may not give legal advice or accept fees for legal advice.</p>
+        <p>© {new Date().getFullYear()} The Homosassa Notary by Stratton Collective, Homosassa, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
   );
@@ -177,7 +186,7 @@ export function Icon({ name, size = 18 }) {
 export function PhoneIcon() { return <Icon name="phone" size={18} />; }
 
 export function Facts({ light = false }) {
-  const items = [["clock", "7 days, 8am to 8pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Texas commissioned, bonded"]];
+  const items = [["clock", "7 days, 8am to 8pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Florida commissioned, bonded"]];
   return (
     <ul className={`facts ${light ? "facts-light" : ""}`}>
       {items.map(([i, t]) => <li key={t}><Icon name={i} size={17} />{t}</li>)}
@@ -186,14 +195,14 @@ export function Facts({ light = false }) {
 }
 
 const NEEDS = [
-  ["Power of attorney", "/power-of-attorney-notary-austin", IMG.holdingHands],
-  ["Someone is in the hospital", "/hospital-notary-austin", IMG.hospitalRoom],
-  ["Nursing home or hospice", "/nursing-home-notary-austin", IMG.seniorCouple],
-  ["Home sale or deed", "/deed-notary-austin", IMG.houseKeys],
-  ["Will or trust", "/will-and-estate-notary-austin", IMG.lastWill],
-  ["Medical power of attorney", "/medical-power-of-attorney-notary-austin", IMG.reviewingDocs],
-  ["Apostille for overseas", "/apostille-austin", IMG.passport],
-  ["Jail or prison visit", "/jail-notary-austin", IMG.courthouse],
+  ["Power of attorney", "/power-of-attorney-in-florida", IMG.holdingHands],
+  ["Someone is in the hospital", "/hospital-notary-homosassa", IMG.hospitalRoom],
+  ["Nursing home or hospice", "/nursing-home-notary-homosassa", IMG.seniorCouple],
+  ["Home sale or deed", "/quit-claim-deed-notary", IMG.houseKeys],
+  ["Will or trust", "/will-and-estate-notary", IMG.lastWill],
+  ["Healthcare surrogate or living will", "/healthcare-documents-notary", IMG.reviewingDocs],
+  ["Apostille for overseas", "/apostille", IMG.passport],
+  ["Jail or prison visit", "/jail-notary-homosassa", IMG.courthouse],
   ["Something else", "/contact", IMG.paperStack],
 ];
 
@@ -209,14 +218,14 @@ export function HomeHero() {
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
           <h1>Need a notary today? We come to you.</h1>
-          <p className="lead">Home, office, hospital bed or jail, anywhere in the Austin area. Or sign online in minutes.</p>
+          <p className="lead">Home, office, hospital bed or jail, anywhere in Citrus County. Or sign online in minutes.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href={SITE.bookMobile}>Book online</a>
           </div>
           <p className="hero-rating">
             <span className="stars" aria-hidden>★★★★★</span>
-            <span><strong>Texas commissioned</strong> notary, bonded and insured</span>
+            <span><strong>Florida commissioned</strong> notary, bonded and insured</span>
           </p>
           <p className="hero-note">Open 7 days, 8am to 8pm. Emergency visits within the hour.</p>
         </div>
@@ -244,7 +253,7 @@ export function HomeHero() {
 export function ThatEasy() {
   const cards = [
     { kind: "In person", title: "We come to you", image: IMG.stampOnDoc, steps: ["Pick a day and time", "Give us the address", "Tell us what you're signing"], promise: "One of our notaries shows up with the stamp, a printer and witnesses if you need them.", href: SITE.bookMobile, cta: "Book a mobile notary" },
-    { kind: "Online", title: "Sign from anywhere", image: IMG.videoCall, steps: ["Pick a time", "Upload your PDF", "Open the video link"], promise: "A Texas online notary is waiting on the call at your time. Done in minutes.", href: SITE.bookOnline, cta: "Book an online notary" },
+    { kind: "Online", title: "Sign from anywhere", image: IMG.videoCall, steps: ["Pick a time", "Upload your PDF", "Open the video link"], promise: "A Florida online notary is waiting on the call at your time. Done in minutes.", href: SITE.bookOnline, cta: "Book an online notary" },
   ];
   return (
     <section className="easy">
@@ -283,7 +292,7 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", showBook 
         </div>
         <div className="hero-media">
           <Photo image={image} ratio={1.25} priority sizes="(max-width: 900px) 100vw, 46vw" />
-          <a href="/about" className="hero-seal-link" aria-label="About The ATX Notary">
+          <a href="/about" className="hero-seal-link" aria-label="About The Homosassa Notary">
             <Seal size={150} className="hero-seal" />
           </a>
         </div>
@@ -312,7 +321,7 @@ export function DocTiles({ title = "What are you signing?", limit }) {
     <section className="band">
       <div className="wrap">
         <h2>{title}</h2>
-        <p className="muted section-lead">Pick your document for what Texas requires, what to bring and how fast we can come.</p>
+        <p className="muted section-lead">Pick your document for what Florida requires, what to bring and how fast we can come.</p>
         <div className="tiles">
           {list.map((s) => (
             <Link key={s.slug} href={`/${s.slug}`} className="tile">
@@ -373,7 +382,7 @@ export function Reviews({ count }) {
       <div className="wrap">
         <div className="reviews-head">
           <div>
-            <h2>What clients say about Nicolette</h2>
+            <h2>What clients say about Stratton Collective</h2>
           </div>
         </div>
         <ReviewCarousel reviews={list} googleUrl={SITE.googleReviews} />
@@ -406,7 +415,7 @@ export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
           <ul>
             {ADDONS.map((a) => <li key={a}>{a}</li>)}
           </ul>
-          <p className="small muted">Same day and emergency rates apply within 20 miles of downtown Austin. Texas law sets the maximum notary fee for each notarial act (for example, $10 for an acknowledgment, plus up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
+          <p className="small muted">Same day and emergency rates apply within 20 miles of Homosassa. Florida law sets the maximum notary fee for each notarial act ($10 per act, up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
           <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
         </div>
       </div>
@@ -491,7 +500,7 @@ export function AreaLinks({ current }) {
       <div className="wrap split">
         <div className="split-media"><Photo image={IMG.paynesPrairie} ratio={0.62} /></div>
         <div className="split-copy">
-          <h2>Mobile notary across the Austin area</h2>
+          <h2>Mobile notary across Citrus County</h2>
           <p>We drive to you in all of these towns, and online notarization works from anywhere.</p>
           <div className="chips">
             {TOWNS.filter((t) => t.slug !== current).map((t) => (

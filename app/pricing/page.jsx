@@ -3,8 +3,8 @@ import { Hero, Pricing, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
 
 export const metadata = {
-  title: "Mobile Notary Prices Austin | From $75, Same Day $200",
-  description: "Clear mobile notary pricing in Austin: from $75 scheduled, $125 next day, $200 same day, $275 within the hour. Witnesses $30. Free printing up to 20 pages.",
+  title: "Mobile Notary Prices Homosassa | From $75, Same Day $200",
+  description: "Clear mobile notary pricing in Homosassa: from $75 scheduled, $125 next day, $200 same day, $275 within the hour. Witnesses $30. Free printing up to 20 pages.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -14,9 +14,9 @@ export default function Page() {
       <Breadcrumbs items={[{ name: "Pricing", path: "/pricing" }]} />
       <Hero kicker="Pricing" title="Simple, upfront notary pricing" lead="You pay for how soon you need us. No surprise fees, and the price shows before you confirm." image={IMG.inkStamps} />
       <Pricing title="Mobile notary fees" />
-      <section className="band" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans. <a href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a>.</p></div></section>
+      <section className="band" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans. <a href="/stratton-collective-pricing-menu.pdf" download>Download the pricing menu (PDF)</a>.</p></div></section>
       <Faq items={[
-        ["Why does a mobile notary cost more than a bank?", "Texas law caps the notary fee itself, for example $10 for an acknowledgment. Mobile service is a separate fee that covers driving to you, your schedule, printing, witnesses and evening or weekend availability."],
+        ["Why does a mobile notary cost more than a bank?", "Florida law caps the notary fee itself at $10 per notarial act. Mobile service is a separate fee that covers driving to you, your schedule, printing, witnesses and evening or weekend availability."],
         ["How much is online notarization?", "Online pricing shows when you book. It is often the most affordable option when you do not need us in person."],
         ["Do you charge per signature?", "The appointment covers the visit. Very large packages or many signers may cost more, and we will tell you before you book."],
         ["What payment do you take?", "Card at booking. Law firms and businesses can be invoiced monthly. See the law firm and business rates page for online session rates and monthly plans."],

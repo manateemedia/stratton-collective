@@ -1,14 +1,16 @@
 /* Stratton Collective
-   Palette from the notary's desk: stamp ink, bond paper, brass embosser, wax seal red. */
+   Palette from the notary's desk: stamp ink, bond paper, brass embosser, springs turquoise, manatee gray. */
 :root {
-  --ink: #262f6b;        /* notary stamp ink */
-  --ink-deep: #1a2150;
+  --ink: #1d3a5f;        /* deep spring-water navy */
+  --ink-deep: #142a46;
   --paper: #ffffff;
-  --mist: #f2f3f8;       /* cool bond paper */
+  --mist: #eef6f5;       /* spring mist */
+  --spring: #1f8f8a;     /* Homosassa springs turquoise */
+  --sand: #f4ead8;
   --brass: #a9813a;      /* embosser */
-  --wax: #a3342c;        /* wax seal red */
-  --seal: #a8352b;
-  --seal-dark: #8c2a22;
+  --wax: #1f8f8a;        /* springs turquoise */
+  --seal: #1f8f8a;
+  --seal-dark: #16716d;
   --text: #1e2133;
   --muted: #5d6275;
   --line: #dfe1ea;
@@ -68,9 +70,9 @@ p { margin: 0 0 1em; }
 .sign-x { font-size: 1.1rem; color: var(--text); line-height: 1; }
 .sign-line a { font-family: var(--serif); font-style: italic; font-size: 1.1rem; text-decoration: none; color: var(--ink); }
 .hero-media { position: relative; }
-.hero-media .photo { width: 100%; aspect-ratio: 4 / 5; max-height: 600px; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(26,33,80,.45); }
+.hero-media .photo { width: 100%; aspect-ratio: 4 / 5; max-height: 600px; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(16,52,72,.45); }
 .hero-seal-link { position: absolute; left: -48px; bottom: -40px; z-index: 3; }
-.hero-seal { display: block; color: var(--wax); background: #fff; border-radius: 50%; transform: rotate(-12deg); box-shadow: 0 0 0 6px #fff, 0 14px 30px -12px rgba(20,30,70,.45); }
+.hero-seal { display: block; color: var(--wax); background: #fff; border-radius: 50%; transform: rotate(-12deg); box-shadow: 0 0 0 6px #fff, 0 14px 30px -12px rgba(14,48,66,.45); }
 @media (max-width: 900px) { .hero-seal-link { left: auto; right: 12px; bottom: -36px; } .hero-seal { width: 118px; height: 118px; } }
 @media (prefers-reduced-motion: no-preference) {
   .hero-seal { animation: press .7s cubic-bezier(.2,.9,.3,1.2) .3s both; }
@@ -118,7 +120,7 @@ p { margin: 0 0 1em; }
 .price-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
 @media (max-width: 900px) { .price-wrap { grid-template-columns: 1fr; gap: 28px; } }
 .price-photo { width: 100%; aspect-ratio: 5/3; object-fit: cover; border-radius: 4px; margin-top: 20px; }
-.fee-sheet { background: #fff; border: 1px solid var(--line); padding: 30px 30px 26px; border-radius: 4px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(26,33,80,.35); }
+.fee-sheet { background: #fff; border: 1px solid var(--line); padding: 30px 30px 26px; border-radius: 4px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(16,52,72,.35); }
 .fee-title { font-family: var(--serif); font-size: 1.3rem; color: var(--ink-deep); border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 4px; }
 .fee-sheet table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
 .fee-sheet th, .fee-sheet td { padding: 14px 0; border-bottom: 1px dashed var(--line); text-align: left; vertical-align: baseline; }
@@ -148,7 +150,7 @@ p { margin: 0 0 1em; }
 .cta-band { position: relative; color: #fff; overflow: hidden; }
 .cta-bg { position: absolute; inset: 0; }
 .cta-bg .photo { width: 100%; height: 100%; object-fit: cover; }
-.cta-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,33,80,.95) 30%, rgba(26,33,80,.6)); }
+.cta-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,52,72,.95) 30%, rgba(16,52,72,.6)); }
 .cta-inner { position: relative; padding: 84px 22px; }
 .cta-inner h2 { color: #fff; }
 .cta-inner p { max-width: 32em; color: #dfe3f3; margin-bottom: 26px; }
@@ -205,7 +207,7 @@ p { margin: 0 0 1em; }
 
 /* calls to action */
 .btn svg { margin-right: 8px; }
-.btn-call { background: var(--seal); color: #fff; font-size: 1.08rem; min-height: 56px; padding: 0 26px; box-shadow: 0 10px 24px -10px rgba(158,47,38,.7); }
+.btn-call { background: var(--seal); color: #fff; font-size: 1.08rem; min-height: 56px; padding: 0 26px; box-shadow: 0 10px 24px -10px rgba(31,143,138,.6); }
 .btn-call:hover { background: var(--seal-dark); }
 .call-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
 .call-link:hover { text-decoration: underline; }
@@ -219,7 +221,7 @@ p { margin: 0 0 1em; }
 .home-hero { position: relative; color: #fff; overflow: hidden; }
 .home-hero-bg { position: absolute; inset: 0; }
 .home-hero-bg .photo { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
-.home-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(20,25,64,.96) 0%, rgba(20,25,64,.88) 42%, rgba(20,25,64,.55) 100%); }
+.home-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(12,46,64,.96) 0%, rgba(12,46,64,.88) 42%, rgba(12,46,64,.55) 100%); }
 .home-hero-in { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
 @media (max-width: 960px) { .home-hero-in { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; gap: 32px; } }
 .home-hero h1 { color: #fff; font-size: clamp(2.3rem, 5.2vw, 4rem); margin: 18px 0 18px; }
@@ -472,7 +474,7 @@ body.menu-open .to-top { display: none; }
 .links .nav-drop-btn { font-weight: 600; color: var(--ink); }
 .nav-drop-btn::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); }
 .nav-drop-menu { display: none; position: absolute; top: 100%; left: -18px; padding-top: 14px; z-index: 60; }
-.nav-drop-menu > div { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(20,30,70,.35); padding: 10px; min-width: 250px; display: grid; }
+.nav-drop-menu > div { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(14,48,66,.35); padding: 10px; min-width: 250px; display: grid; }
 .links .nav-drop-menu a { padding: 9px 12px; border-radius: 8px; font-weight: 500; }
 .links .nav-drop-menu a:hover { background: var(--mist); text-decoration: none; }
 .links .nav-drop-menu a.nav-drop-all { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 11px; color: var(--ink); font-weight: 600; border-radius: 0 0 8px 8px; }
@@ -506,6 +508,18 @@ body.menu-open .to-top { display: none; }
 @media (max-width: 1000px) { .ent-cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .ent-cards { grid-template-columns: 1fr; } }
 .ent-card { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: #fff; text-decoration: none; color: var(--text); transition: transform .15s, box-shadow .15s; }
-.ent-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgba(20,30,70,.4); }
+.ent-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgba(14,48,66,.4); }
 .ent-card-name { font-family: var(--serif); font-size: 1.4rem; color: var(--ink-deep); }
 .ent-card-go { margin-top: auto; color: var(--seal); font-weight: 700; }
+
+/* Homosassa springs band (home page) */
+.springs-band { position: relative; overflow: hidden; background: linear-gradient(180deg, #e6f6f3 0%, #bfe9e3 55%, #8fd6cd 100%); padding: 64px 0 92px; }
+.springs-in { position: relative; z-index: 1; max-width: 760px; }
+.springs-kicker { color: var(--spring); font-weight: 700; margin-bottom: 6px; }
+.springs-band h2 { color: var(--ink); }
+.springs-band p { color: #24434f; }
+.springs-towns { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.springs-towns li { background: rgba(255,255,255,.75); border: 1px solid rgba(29,58,95,.15); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .92rem; color: var(--ink); }
+.springs-manatee { position: absolute; right: 4%; bottom: 70px; width: 300px; fill: var(--ink); opacity: .13; }
+.springs-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 60px; fill: #fff; }
+@media (max-width: 760px) { .springs-manatee { width: 170px; right: -20px; bottom: 60px; } }

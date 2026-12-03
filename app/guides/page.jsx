@@ -5,8 +5,8 @@ import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "Texas Notary Guides | Plain-English Answers from an Austin Notary",
-  description: "Free guides on Texas notary rules: ID requirements, powers of attorney, wills, medical directives, transfer on death deeds, online notarization and more, from an Austin mobile notary.",
+  title: "Florida Notary Guides | Plain-English Answers from a Homosassa Notary",
+  description: "Free guides on Florida notary rules: ID requirements, powers of attorney, wills, healthcare surrogates, quit claim deeds, VIN verification, online notarization and more, from a Homosassa mobile notary.",
   alternates: { canonical: "/guides" },
 };
 
@@ -15,8 +15,8 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Guides", path: "/guides" }]} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Texas notary guides", url: `${SITE.url}/guides`, hasPart: GUIDES.map((g) => ({ "@type": "Article", headline: g.title, url: `${SITE.url}/guides/${g.slug}` })) }} />
-      <Hero kicker="Guides" title="Texas notary questions, answered" lead="Plain-English guides from an Austin mobile notary. Know exactly what Texas requires before your appointment." image={IMG.fountainPen} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Florida notary guides", url: `${SITE.url}/guides`, hasPart: GUIDES.map((g) => ({ "@type": "Article", headline: g.title, url: `${SITE.url}/guides/${g.slug}` })) }} />
+      <Hero kicker="Guides" title="Florida notary questions, answered" lead="Plain-English guides from a Homosassa mobile notary. Know exactly what Florida requires before your appointment." image={IMG.fountainPen} />
       {cats.map((c) => (
         <section className="band guide-cat" key={c}>
           <div className="wrap">

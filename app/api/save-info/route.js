@@ -41,16 +41,16 @@ export async function POST(req) {
     reply_to: TO,
     subject: `${SITE.name} info`,
     html,
-    attachments: [{ filename: "the-atx-notary.vcf", content: Buffer.from(vcard()).toString("base64") }],
+    attachments: [{ filename: "the-homosassa-notary.vcf", content: Buffer.from(vcard()).toString("base64") }],
   });
 
   const rows = [["Email", email], ["Name", name], ["Phone", phone], ["Needs", need], ["Sticker scanned", sticker ? STICKERS[sticker] : "Unknown (older sticker or typed the link)"], ["Came from", "QR sticker page (/book), Save for later"]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   await send(key, {
-    from: `Sticker leads <signups@${FROM_DOMAIN}>`,
+    from: `Homosassa leads <signups@${FROM_DOMAIN}>`,
     to: [TO],
     reply_to: email,
-    subject: `${maybeSpam ? "[Possible spam] " : ""}New sticker lead: ${name || email}${need ? ` (${need.slice(0, 40)})` : ""}`,
+    subject: `${maybeSpam ? "[Possible spam] " : ""}New Homosassa lead: ${name || email}${need ? ` (${need.slice(0, 40)})` : ""}`,
     html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>Someone scanned a sticker and saved your info for later. ${maybeSpam ? "This one looks like a bot, so no email went to them." : "They were emailed your info and contact card."} Reply to reach them, or call or text if they left a number.</p><table>${rows}</table></div>`,
   });
 
