@@ -1,3 +1,8 @@
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource/hanken-grotesk/400.css";
+import "@fontsource/hanken-grotesk/600.css";
+import "@fontsource/hanken-grotesk/700.css";
+import "../apostille-services/apostille.css";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui";
 import ApostilleQuoteForm from "@/components/ApostilleQuoteForm";
@@ -12,9 +17,9 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <>
+    <div className="apx">
       <Breadcrumbs items={[{ name: "Apostille services", path: "/apostille-services" }, { name: "Get a quote", path: "/apostille-quote" }]} />
-      <section className="band">
+      <section className="apx-quote">
         <div className="wrap fa-wrap">
           <div className="fa-intro">
             <p className="kicker">Apostille quote</p>
@@ -25,6 +30,6 @@ export default function Page() {
           <ApostilleQuoteForm phone={SITE.phone} phoneHref={SITE.phoneHref} email={SITE.email} siteName={SITE.name} />
         </div>
       </section>
-    </>
+    </div>
   );
 }
