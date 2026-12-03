@@ -28,8 +28,15 @@ def cute(body="#8aa7bd", belly="#c9d9e4", ink=INK, cheek="#f3a5a5", water="#e2f4
   <path d="M96,80 C104,79 112,80 118,83" fill="none" stroke="#ffffff" stroke-width="2.2" opacity=".5"/>
 </g>'''
 
+import base64
+# Manatee Media mascot (Nicolette's earlier logo) holding a notary stamp. Raster: public/manatee-notary.png (590x599).
+# Placement comes from the smallest circle around the drawing, so the whole manatee (tail included) sits inside the inner ring.
+MASCOT = "data:image/png;base64," + base64.b64encode(open("public/manatee-notary.png", "rb").read()).decode()
+MASCOT_BOX = dict(x=57.95, y=53.27, w=91.13, h=92.52)
 def manatee(body, detail, water, oy=0):
-    return cute()
+    b = MASCOT_BOX
+    return f'''<circle cx="100" cy="100" r="59" fill="#e2f4f1"/>
+  <image href="{MASCOT}" x="{b['x']}" y="{b['y']}" width="{b['w']}" height="{b['h']}"/>'''
 
 def seal(color, body=None, water=None, detail="#ffffff", ox=0, oy=0, fill=None):
     body = body or color
