@@ -6,9 +6,12 @@ import { SITE } from "@/lib/site";
 import { HOSPITALS } from "@/lib/places";
 import BookingPicker from "./BookingPicker";
 import SaveInfo from "./SaveInfo";
+import HuntForm from "./HuntForm";
+import { huntOpen } from "@/lib/hunt";
 
 // Landing page for the QR stickers. Point every printed QR code here, never straight at Calendly,
 // so booking links can change without reprinting. Kept out of the sitemap and search results.
+export const revalidate = 3600;
 export const metadata = {
   title: "Book a Notary in Austin | Keep Austin Notarized",
   description: "Book a mobile notary who comes to you, or an online notary by video. Austin, 7 days, 8am to 8pm.",
@@ -77,6 +80,12 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      {huntOpen() && (
+        <section className="wrap hunt-wrap" id="win">
+          <HuntForm />
+        </section>
+      )}
 
       <section className="wrap bk-foot">
         <p className="bk-hand">thanks for scanning!</p>

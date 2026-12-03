@@ -46,3 +46,17 @@
 .bk-save-err { color: #b3261e; font-weight: 700; }
 .bk-save-done { background: #e6fbf6; border: 3px solid #2a1240; box-shadow: 4px 4px 0 #2a1240; border-radius: 18px; padding: 20px; max-width: 760px; }
 .bk-save-h { font-family: "Shrikhand", serif; font-size: 1.6rem; color: #2a1240; margin: 0 0 6px; }
+
+/* Sticker Hunt: quiet optional card near the bottom */
+.hunt-wrap { padding-top: 8px; padding-bottom: 8px; }
+.hunt-card { max-width: 760px; margin: 0 auto; border: 2px dashed #2a1240; border-radius: 16px; padding: 14px 16px; background: #fffaf1; }
+.hunt-open { all: unset; cursor: pointer; display: flex; gap: 10px; align-items: center; font-weight: 700; color: #2a1240; width: 100%; }
+.hunt-open:hover, .hunt-open:focus-visible { text-decoration: underline; }
+.hunt-h { font-family: "Shrikhand", serif; font-size: 1.4rem; color: #2a1240; margin: 0 0 4px; }
+.hunt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 12px 0; }
+@media (max-width: 640px) { .hunt-grid { grid-template-columns: 1fr; } }
+.hunt-form label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; color: #2a1240; }
+.hunt-form input:not([type=checkbox]), .hunt-form select { font: inherit; padding: 10px 11px; border: 2px solid #2a1240; border-radius: 10px; background: #fff; }
+.hunt-form .hunt-check { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 6px 0; }
+.hunt-form button { margin-top: 8px; cursor: pointer; font: inherit; font-weight: 800; }
+.hunt-share { font-weight: 700; word-break: break-all; background: #fff; border-radius: 10px; padding: 10px; }
