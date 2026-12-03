@@ -204,9 +204,9 @@ const NEEDS = [
 export function HomeHero() {
   return (
     <section className="home-hero">
-      <div className="home-hero-bg"><Photo image={IMG.twoWomenSigning} ratio={0.5} priority sizes="100vw" /></div>
+      <div className="home-hero-bg"><Photo image={IMG.manateesSpring} ratio={0.5} priority sizes="100vw" /></div>
       <div className="hh-photo">
-        <Photo image={IMG.twoWomenSigning} ratio={0.62} priority sizes="100vw" />
+        <Photo image={IMG.manateesSpring} ratio={0.62} priority sizes="100vw" />
         <span className="hh-seal"><Seal size={104} /></span>
       </div>
       <div className="wrap home-hero-in">
