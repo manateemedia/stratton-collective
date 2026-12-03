@@ -11,7 +11,7 @@
 @media (max-width: 640px) { .fa-form legend { left: 16px; font-size: 1.2rem; } }
 .fa-form legend::before { content: counter(fa-step); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--seal); color: #fff; font-family: var(--sans); font-size: .95rem; font-weight: 800; }
 
-.fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 18px; margin: 4px 0 10px; align-items: end; }
+.fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 18px; margin: 4px 0 10px; }
 .fa-form label { display: flex; flex-direction: column; gap: 7px; font-weight: 700; font-size: .88rem; letter-spacing: .01em; color: var(--ink-deep); }
 .fa-form input:not([type=checkbox]), .fa-form select, .fa-form textarea { font: inherit; font-size: 1rem; font-weight: 400; padding: 12px 14px; border: 1.5px solid #d9dde8; border-radius: 10px; background: #f8f9fc; color: var(--text); min-height: 48px; transition: border-color .15s, background .15s, box-shadow .15s; }
 .fa-form select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235d6275' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
