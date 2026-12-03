@@ -525,3 +525,45 @@ body.menu-open .to-top { display: none; }
 .ap-price-num { font-family: var(--serif); font-size: 1.7rem; color: var(--seal); margin: 0 0 6px; }
 .ap-guide-card { padding: 22px; }
 .ap-guide-card > span { padding: 0 !important; }
+
+/* Apostille guides: visual blocks */
+.ap-glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 18px 0 8px; }
+@media (max-width: 700px) { .ap-glance { grid-template-columns: repeat(2, 1fr); } }
+.ap-glance > div { background: #fff; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.ap-glance span { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--seal); }
+.ap-glance b { font-family: var(--serif); font-weight: 400; font-size: 1.08rem; color: var(--ink-deep); line-height: 1.3; }
+.prose .ap-list { list-style: none; padding: 0; }
+.prose .ap-list li { position: relative; padding-left: 30px; margin: 0 0 10px; }
+.prose .ap-list li::before { content: ""; position: absolute; left: 0; top: .35em; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--seal) 14%, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center no-repeat; }
+.ap-flow { margin: 26px 0; padding: 20px; background: var(--ink-deep); border-radius: 16px; color: #fff; }
+.ap-flow figcaption { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e3be6a; margin-bottom: 12px; }
+.ap-flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: none; }
+@media (max-width: 760px) { .ap-flow ol { grid-template-columns: 1fr 1fr; } }
+.ap-flow li { position: relative; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; color: #fff; }
+.ap-flow li b { font-size: .98rem; line-height: 1.3; }
+.ap-flow li small { color: rgba(255,255,255,.75); font-size: .85rem; line-height: 1.4; }
+.ap-flow-n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--seal); color: #fff; font-weight: 800; font-size: .9rem; }
+@media (min-width: 761px) { .ap-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: #e3be6a; font-weight: 800; z-index: 1; } }
+.ap-table-wrap { overflow-x: auto; margin: 22px 0; border-radius: 14px; border: 1px solid var(--line); }
+.ap-table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 520px; }
+.ap-table th, .ap-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ap-table thead th { background: var(--mist); color: var(--ink-deep); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+.ap-table tbody th { color: var(--ink-deep); font-weight: 700; background: #fff; }
+.ap-table tbody tr:last-child th, .ap-table tbody tr:last-child td { border-bottom: 0; }
+.ap-inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 24px 0; padding: 18px 20px; border-radius: 14px; background: color-mix(in srgb, var(--seal) 9%, #fff); border: 1px solid color-mix(in srgb, var(--seal) 30%, #fff); }
+.ap-inline-cta div { display: flex; flex-direction: column; gap: 2px; }
+.ap-inline-cta b { color: var(--ink-deep); font-size: 1.05rem; }
+.ap-inline-cta span { color: var(--muted); font-size: .92rem; }
+.ap-checklist { margin: 28px 0 18px; padding: 20px 22px; border-radius: 14px; background: var(--mist); border: 1px solid var(--line); }
+.ap-box-h { font-family: var(--serif); font-size: 1.25rem; color: var(--ink-deep); margin: 0 0 10px; }
+.ap-checklist ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ap-checklist li { position: relative; padding-left: 32px; color: #3b4055; }
+.ap-checklist li::before { content: ""; position: absolute; left: 0; top: .1em; width: 22px; height: 22px; border-radius: 6px; background: var(--seal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center no-repeat; }
+.ap-callout { margin: 18px 0; padding: 16px 18px 16px 56px; border-radius: 14px; position: relative; }
+.ap-callout b { display: block; color: var(--ink-deep); margin-bottom: 4px; }
+.ap-callout p { margin: 0; color: #3b4055; }
+.ap-callout::before { position: absolute; left: 16px; top: 15px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; }
+.ap-tip { background: #fff8e8; border: 1px solid #f1dca8; }
+.ap-tip::before { content: "★"; background: #c9962f; }
+.ap-warn { background: #fdf0ee; border: 1px solid #f2c6bf; }
+.ap-warn::before { content: "!"; background: #b4442f; }

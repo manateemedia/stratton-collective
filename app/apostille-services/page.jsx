@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Hero, Split, Steps, Faq, Breadcrumbs, JsonLd } from "@/components/ui";
+import { Hero, Split, Steps, Faq, Breadcrumbs, JsonLd, Photo } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { HOME, PRICES, PRICE_RANGE, STEPS, HUB_FAQS, APOSTILLE_GUIDES } from "@/lib/apostille";
@@ -80,7 +80,8 @@ export default function Page() {
           <h2>Apostille guides</h2>
           <div className="ent-cards">
             {APOSTILLE_GUIDES.map((g) => (
-              <Link key={g.slug} href={`/apostille-services/${g.slug}`} className="ent-card ap-guide-card">
+              <Link key={g.slug} href={`/apostille-services/${g.slug}`} className="ent-card">
+                <span className="ent-card-photo"><Photo image={g.image} ratio={0.56} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" /></span>
                 <span className="ent-card-name">{g.title}</span>
                 <span className="ent-card-blurb">{g.description}</span>
                 <span className="ent-card-go">Read the guide →</span>

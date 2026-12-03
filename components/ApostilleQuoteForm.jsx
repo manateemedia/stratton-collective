@@ -104,7 +104,7 @@ export default function ApostilleQuoteForm({ phone, phoneHref, email, siteName }
           </label>
         </div>
         <label className="fa-full">Anything else? (names on the documents, which county or school issued them, questions)<textarea rows={4} {...field("notes")} /></label>
-        <p className="small muted">Please don't upload documents here. After we reply, we'll tell you how to send copies or originals securely.</p>
+        <p className="fa-note">Please don't upload documents here. After we reply, we'll tell you how to send copies or originals securely.</p>
       </fieldset>
 
       <label className="fa-consent">
@@ -115,7 +115,7 @@ export default function ApostilleQuoteForm({ phone, phoneHref, email, siteName }
       {state === "error" && (
         <p className="fa-error" role="alert">Something went wrong sending your request. Please <a href={`mailto:${email}?subject=${encodeURIComponent("Apostille quote request")}&body=${mailBody}`}>email it to us</a> or call <a href={phoneHref}>{phone}</a>.</p>
       )}
-      <button className="btn btn-ink" type="submit" disabled={state === "sending" || f.docTypes.length === 0}>{state === "sending" ? "Sending..." : "Get my quote"}</button>
+      <button className="btn btn-ink fa-submit" type="submit" disabled={state === "sending" || f.docTypes.length === 0}>{state === "sending" ? "Sending..." : "Get my quote"}</button>
       {f.docTypes.length === 0 && <p className="small muted">Pick at least one document type above.</p>}
     </form>
   );
