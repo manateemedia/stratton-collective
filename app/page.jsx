@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: { absolute: "Mobile Notary Gainesville FL | Same Day, 7 Days | Stratton Collective" },
   description:
-    "Gainesville's 5-star mobile notary, with 104 Google reviews. We come to your home, office or hospital room the same day, or notarize online by video. Call (352) 443-6272.",
+    "Gainesville's 5-star mobile notary, with 106 Google reviews. We come to your home, office or hospital room the same day, or notarize online by video. Call (352) 443-6272.",
   alternates: { canonical: "/" },
 };
 
