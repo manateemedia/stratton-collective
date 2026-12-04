@@ -3,8 +3,8 @@ import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "About Nicolette Stratton | Austin Mobile Notary",
-  description: `The ATX Notary is an Austin mobile and online notary run by Nicolette Stratton. Texas Notary ID ${SITE.notaryId}, bonded and insured, certified loan signing agent.`,
+  title: "About The ATX Notary | Austin Mobile Notary",
+  description: `The ATX Notary is an Austin mobile and online notary. Texas Notary ID ${SITE.notaryId}, bonded and insured, certified loan signing agent.`,
   alternates: { canonical: "/about" },
 };
 
@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "About", path: "/about" }]} />
-      <Hero kicker="About us" title="An Austin notary who comes to you" lead="The ATX Notary is run by Nicolette Stratton, an experienced mobile and online notary and certified loan signing agent. She brings patient, careful service to Austin families, hospital patients and real estate professionals." image={IMG.writingClose} />
+      <Hero kicker="About us" title="An Austin notary who comes to you" lead="The ATX Notary is an experienced Austin mobile and online notary and certified loan signing agent. We bring patient, careful service to Austin families, hospital patients and real estate professionals." image={IMG.writingClose} />
       <Reviews count={3} />
       <Split image={IMG.brassSeal} title="Credentials">
         <ul>
@@ -26,7 +26,7 @@ export default function Page() {
         <p className="small muted">You can confirm any Texas notary's commission with the Texas Secretary of State.</p>
       </Split>
       <Split image={IMG.officeMeeting} title="Local to Austin" flip tone="tone-mist">
-        <p>Nicolette lives in Austin. She knows the hospitals, the title companies and how long it really takes to get across town on I-35 and MoPac. That is why we can usually be there the same day.</p>
+        <p>We live in Austin. We know the hospitals, the title companies and how long it really takes to get across town on I-35 and MoPac. That is why we can usually be there the same day.</p>
       </Split>
       <CtaBand />
     </>

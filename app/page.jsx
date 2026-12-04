@@ -64,7 +64,7 @@ export default function Home() {
       <Split image={IMG.officeMeeting} title="Licensed, bonded and insured" flip tone="tone-mist">
         <p>{SITE.commissionText}</p>
         <p>You can confirm any Texas notary's commission on the Texas Secretary of State's notary search.</p>
-        <Link className="btn btn-line" href="/about">About Nicolette</Link>
+        <Link className="btn btn-line" href="/about">About us</Link>
       </Split>
 
       <AreaLinks />

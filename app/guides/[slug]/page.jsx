@@ -40,14 +40,14 @@ export default async function Page({ params }) {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
         image: img(g.image, 1200, 630), datePublished: GUIDE_DATE, dateModified: GUIDE_DATE,
-        author: { "@type": "Person", name: "Nicolette Stratton", jobTitle: "Texas Notary Public", url: `${SITE.url}/about` },
+        author: { "@id": `${SITE.url}/#business` },
         publisher: { "@id": `${SITE.url}/#business` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}`,
       }} />
       <Hero kicker={g.category} title={g.title} lead={g.description} image={g.image} />
       <article className="band">
         <div className="wrap guide-layout">
           <div className="prose guide-body">
-            <p className="byline">By Nicolette Stratton, Texas notary public · Updated November 2026</p>
+            <p className="byline">By The ATX Notary, Texas notary public · Updated November 2026</p>
             {g.sections.map((s) => (
               <section key={s.h}>
                 <h2>{s.h}</h2>

@@ -94,7 +94,7 @@ export function Footer() {
         <div>
           <Seal size={96} className="footer-seal" />
           <p className="footer-name">The ATX Notary</p>
-          <p>Mobile and online notary in Austin, Texas, by Nicolette Stratton. Texas notary public and online notary, bonded and insured. Certified loan signing agent.</p>
+          <p>Mobile and online notary in Austin, Texas. Texas notary public and online notary, bonded and insured. Certified loan signing agent.</p>
           <p className="small">{SITE.commissionText}</p>
           <p>
             <a href={SITE.phoneHref}>{SITE.phone}</a> (call or text)
@@ -143,7 +143,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-legal">
-        <p>© {new Date().getFullYear()} The ATX Notary by Stratton Collective, Austin, Texas. I am not an attorney licensed to practice law in Texas and may not give legal advice or accept fees for legal advice.</p>
+        <p>© {new Date().getFullYear()} The ATX Notary, Austin, Texas. I am not an attorney licensed to practice law in Texas and may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
   );
