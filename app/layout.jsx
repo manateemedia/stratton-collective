@@ -30,6 +30,7 @@ const business = {
   email: SITE.email,
   priceRange: "$75-$275",
   image: `${SITE.url}/og.png`,
+  logo: `${SITE.url}/stratton-collective-logo.png`,
   address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postalCode, addressCountry: "US" },
   geo: { "@type": "GeoCoordinates", latitude: 29.6516, longitude: -82.3248 },
   openingHours: SITE.hoursSchema,

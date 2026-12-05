@@ -55,7 +55,7 @@ export function Header() {
     <header className="header">
       <div className="wrap nav">
         <Link href="/" className="brand" aria-label="Stratton Collective home">
-          <Seal size={44} className="brand-seal" />
+          <img src="/stratton-collective-logo.png" width={54} height={54} alt="" className="brand-logo" />
           <span className="brand-text">
             Stratton Collective
             <small>Mobile and online notary, Gainesville FL</small>
@@ -92,7 +92,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <Seal size={96} className="footer-seal" />
+          <img src="/stratton-collective-logo.png" width={128} height={127} alt="Stratton Collective logo" className="footer-logo" loading="lazy" />
           <p className="footer-name">Stratton Collective</p>
           <p>Mobile and online notary in Gainesville, Florida. Commissioned Florida notary, remote online notary and certified loan signing agent.</p>
           <p>
