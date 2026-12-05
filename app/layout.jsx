@@ -11,7 +11,7 @@ export const metadata = {
     template: "%s | Stratton Collective",
   },
   description:
-    "Same day mobile and online notary in Gainesville, FL. We come to your home, office or hospital room. 5.0 stars from 106 Google reviews. Call (352) 443-6272.",
+    "Same day mobile and online notary in Gainesville, FL. We come to your home, office or hospital room. 5.0 stars from 111 Google reviews. Call (352) 443-6272.",
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
