@@ -12,6 +12,7 @@ export const metadata = {
   },
   description:
     "Same day mobile and online notary in Gainesville, FL. We come to your home, office or hospital room. 5.0 stars from 111 Google reviews. Call (352) 443-6272.",
+  applicationName: SITE.name,
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
@@ -50,6 +51,16 @@ const business = {
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 };
 
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  name: SITE.name,
+  alternateName: [SITE.legalName, "strattoncollective.org"].filter((n) => n && n !== SITE.name),
+  url: `${SITE.url}/`,
+  publisher: { "@id": `${SITE.url}/#business` },
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -70,6 +81,7 @@ export default function RootLayout({ children }) {
         <StickyBook />
         <BackToTop />
         <JsonLd data={business} />
+        <JsonLd data={website} />
       </body>
     </html>
   );
