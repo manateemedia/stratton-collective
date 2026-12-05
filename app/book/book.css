@@ -53,19 +53,25 @@
 
 
 /* sticker variants (?s=postcard, ?s=manatee); default is the Manatee Zone look */
-.bk-postcard { background: linear-gradient(180deg, #ff8a5b 0%, #ffb55c 34%, #ffd98a 58%, #2bb3a8 58.5%, #1f8f8a 100%); }
-.bk-sunball { position: absolute; width: 220px; height: 220px; border-radius: 50%; background: #fff1b8; right: 10%; top: 40px; opacity: .9; }
+.bk-postcard { background: linear-gradient(180deg, #5b2a86 0%, #c2447a 22%, #ff6b4a 42%, #ffa24a 52%, #ffd27a 58%, #2bb3a8 58.3%, #1f8f8a 100%); }
+.bk-sunball { position: absolute; width: 300px; height: 300px; border-radius: 50%; right: 8%; bottom: calc(42% - 150px);
+  background: linear-gradient(180deg, #fff27a 0%, #ffc845 35%, #ff8a3c 70%, #ff5a4e 100%);
+  box-shadow: 0 0 60px 20px rgba(255,190,90,.55);
+  clip-path: inset(0 0 50% 0);
+  -webkit-mask: linear-gradient(180deg, #000 0 30%, transparent 30% 33%, #000 33% 38%, transparent 38% 41%, #000 41% 44.5%, transparent 44.5% 47%, #000 47%);
+          mask: linear-gradient(180deg, #000 0 30%, transparent 30% 33%, #000 33% 38%, transparent 38% 41%, #000 41% 44.5%, transparent 44.5% 47%, #000 47%); }
+.bk-glint { position: absolute; height: 5px; border-radius: 5px; background: linear-gradient(90deg, transparent, #ffb15a, transparent); opacity: .85; }
 .bk-palm { position: absolute; fill: #0e3b4a; stroke: #0e3b4a; stroke-width: 3; height: auto; opacity: .85; }
-.bk-postcard .bk-kicker { color: #7b2d5b; text-shadow: none; }
+.bk-postcard .bk-kicker { color: #fff3c4; text-shadow: 2px 2px 0 #5b2a86; }
 .bk-postcard .bk-h1 { color: #ffe066; -webkit-text-stroke: 2px #0e3b4a; text-shadow: 5px 5px 0 #0e3b4a; transform: rotate(-3deg); transform-origin: left; margin-top: 10px; }
 .bk-postcard .bk-lead { color: #0e3b4a; }
 .bk-heyman { background: radial-gradient(120% 90% at 20% 0%, #8fe3da 0%, #2fb8ad 45%, #137a86 100%); }
 .bk-heyman .bk-h1 { color: #ffe066; }
 .bk-heyman .bk-lead { color: #f4fbf9; }
 .bk-heyman .bk-later a { color: #f4fbf9; }
-.bk-mascot { position: absolute; right: 5%; top: 24px; width: 200px; height: auto; }
+.bk-mascot { position: absolute; right: 4%; top: 14px; width: 330px; height: auto; }
 .bk-bubble { position: absolute; border: 2px solid rgba(255,255,255,.75); border-radius: 50%; }
-@media (max-width: 760px) { .bk-mascot { width: 110px; top: 12px; right: 3%; } .bk-sunball { width: 120px; height: 120px; } .bk-palm { display: none; } }
+@media (max-width: 760px) { .bk-mascot { width: 150px; top: 6px; right: 1%; } .bk-sunball { width: 150px; height: 150px; right: -28px; top: 14px; bottom: auto; clip-path: none; opacity: .95; } .bk-palm { display: none; } .bk-glint { display: none; } }
 
 /* Sticker Hunt */
 .hunt-wrap { padding-top: 8px; padding-bottom: 8px; }

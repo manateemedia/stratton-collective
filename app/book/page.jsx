@@ -45,7 +45,7 @@ export default async function Page({ searchParams }) {
       <section className={`bk-hero ${h.cls}`}>
         <div className="bk-sun" aria-hidden="true" />
         {s === "zone" && <div className="bk-sign" aria-hidden="true"><b>MANATEE ZONE</b><span>NO WAKE · NO WAIT</span></div>}
-        {s === "postcard" && <><div className="bk-sunball" aria-hidden="true" /><Palm style={{ right: "4%", bottom: 0, width: 120 }} /><Palm style={{ right: "18%", bottom: 0, width: 80, transform: "scaleX(-1)" }} /></>}
+        {s === "postcard" && <><div className="bk-sunball" aria-hidden="true" />{[[60, 6, 200], [63, 9, 150], [66, 12, 100]].map(([t, r, w], i) => <span key={i} className="bk-glint" aria-hidden="true" style={{ top: `${t}%`, right: `calc(8% + ${150 - w / 2}px)`, width: w }} />)}<Palm style={{ right: "4%", bottom: 0, width: 120 }} /><Palm style={{ right: "18%", bottom: 0, width: 80, transform: "scaleX(-1)" }} /></>}
         {s === "manatee" && <><img className="bk-mascot" src="/manatee-notary.png" alt="" aria-hidden="true" />{[[14, 30, 18], [22, 70, 12], [9, 110, 10], [30, 40, 8]].map(([r, t, d], i) => <span key={i} className="bk-bubble" style={{ right: `${r}%`, top: t, width: d, height: d }} />)}</>}
         {s !== "postcard" && <><Manatee style={{ right: s === "manatee" ? "36%" : "8%", bottom: 34, width: s === "manatee" ? 90 : 150 }} /><Manatee style={{ right: "30%", bottom: 12, width: 80, transform: "scaleX(-1)" }} /></>}
         <div className="wrap bk-hero-in">
