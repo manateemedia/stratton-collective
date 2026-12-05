@@ -44,7 +44,7 @@ export default function Page() {
         primary="online"
         showBook={false}
       >
-        <p style={{ marginTop: 8 }}><a className="btn btn-ink" href="/stratton-collective-pricing-menu.pdf" download>Download the pricing menu (PDF)</a> <Link className="btn btn-line" href="/law-firms">How it works for firms</Link></p>
+        <p style={{ marginTop: 8 }}><a className="btn btn-ink" href="/the-homosassa-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a> <Link className="btn btn-line" href="/law-firms">How it works for firms</Link></p>
       </Hero>
 
       <section className="band">
@@ -145,7 +145,7 @@ export default function Page() {
       ]} />
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap narrow">
-          <p className="muted">See all rates on the <Link href="/pricing">pricing page</Link>, or <a href="/stratton-collective-pricing-menu.pdf" download>download the pricing menu and monthly plans (PDF)</a>.</p>
+          <p className="muted">See all rates on the <Link href="/pricing">pricing page</Link>, or <a href="/the-homosassa-notary-pricing-menu.pdf" download>download the pricing menu and monthly plans (PDF)</a>.</p>
         </div>
       </section>
       <CtaBand title="Set up your firm account" sub={`Call or text ${SITE.phone}, or email ${SITE.email}. We will get your account set up quickly.`} />
