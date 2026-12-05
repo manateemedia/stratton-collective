@@ -80,3 +80,7 @@
 .hunt-form .hunt-check { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 6px 0; }
 .hunt-form button { margin-top: 8px; cursor: pointer; font: inherit; font-weight: 800; }
 .hunt-share { font-weight: 700; word-break: break-all; background: #fff; border-radius: 10px; padding: 10px; }
+
+/* Manatee Zone heading: sign orange, so it is not all white */
+.bk-zone .bk-h1 { color: #ff9a3c; -webkit-text-stroke: 2px #0e3b4a; text-shadow: 5px 5px 0 #0e3b4a; margin-top: 8px; }
+.bk-zone .bk-kicker { color: #ffe066; }

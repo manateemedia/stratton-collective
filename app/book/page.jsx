@@ -31,7 +31,7 @@ const Palm = ({ style }) => <svg viewBox="0 0 60 90" className="bk-palm" style={
 
 const HERO = {
   postcard: { cls: "bk-postcard", kicker: "Greetings from", h1: "Homosassa", lead: "Old Florida charm, no-wait notary. We come to your home, dock or hospital room anywhere in Citrus County, or meet you on video in minutes." },
-  zone: { cls: "", kicker: "Manatee zone:", h1: "No Wait Notary", lead: "Mobile and online notary in Homosassa and all of Citrus County. We come to your home, dock or hospital room, or meet you on video in minutes." },
+  zone: { cls: "bk-zone", kicker: "Manatee zone:", h1: "No Wait Notary", lead: "Mobile and online notary in Homosassa and all of Citrus County. We come to your home, dock or hospital room, or meet you on video in minutes." },
   manatee: { cls: "bk-heyman", kicker: "Hey Manatee!", h1: "Need a notary?", lead: "Slow swimmers, fast notaries. We come to y'all anywhere in Citrus County, or meet you on video in minutes." },
 };
 
