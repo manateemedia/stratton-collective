@@ -6,11 +6,15 @@ import { SITE } from "@/lib/site";
 import { HOSPITALS } from "@/lib/places";
 import BookingPicker from "./BookingPicker";
 import SaveInfo from "./SaveInfo";
+import HuntForm from "./HuntForm";
+import { huntOpen } from "@/lib/hunt";
+import { STICKERS } from "@/lib/infoEmail";
 import { MANATEE, MANATEE_FLIPPER } from "@/components/ui";
 
 // Landing page for the QR stickers. Point every printed QR code here, never straight at Calendly,
 // so booking links can change without reprinting. Kept out of the sitemap and search results.
-export const revalidate = 3600;
+// Each sticker's QR code adds ?s=postcard, ?s=zone or ?s=manatee; the hero changes to match the sticker,
+// and the code rides along to the Save for later and Sticker Hunt forms so we know which design was scanned.
 export const metadata = {
   title: "Book a Notary in Homosassa | The No Wait Notary",
   description: "Book a mobile notary who comes to you, or an online notary by video. Homosassa, 7 days, 8am to 8pm.",
@@ -22,19 +26,32 @@ const Manatee = ({ style }) => (
   <svg viewBox="50 76 122 52" className="bk-manatee" style={style} aria-hidden="true"><path d={MANATEE} /><path d={MANATEE_FLIPPER} /></svg>
 );
 
-export default function Page() {
+const PALM = "M31,88 C33,60 34,40 30,22 M30,22 C20,12 8,14 2,22 C12,18 22,20 30,24Z M30,22 C40,10 52,12 58,20 C48,17 38,19 30,24Z M30,22 C24,6 14,2 6,4 C16,8 24,14 30,24Z M30,22 C36,6 46,2 54,6 C44,8 36,14 30,24Z M30,22 C22,28 18,38 18,46 C22,36 26,30 31,25Z M30,22 C38,28 44,36 44,46 C40,36 35,30 30,25Z";
+const Palm = ({ style }) => <svg viewBox="0 0 60 90" className="bk-palm" style={style} aria-hidden="true"><path d={PALM} /></svg>;
+
+const HERO = {
+  postcard: { cls: "bk-postcard", kicker: "Greetings from", h1: "Homosassa", lead: "Old Florida charm, no-wait notary. We come to your home, dock or hospital room anywhere in Citrus County, or meet you on video in minutes." },
+  zone: { cls: "", kicker: "Manatee zone:", h1: "No Wait Notary", lead: "Mobile and online notary in Homosassa and all of Citrus County. We come to your home, dock or hospital room, or meet you on video in minutes." },
+  manatee: { cls: "bk-heyman", kicker: "Hey Manatee!", h1: "Need a notary?", lead: "Slow swimmers, fast notaries. We come to y'all anywhere in Citrus County, or meet you on video in minutes." },
+};
+
+export default async function Page({ searchParams }) {
+  const sp = (await searchParams) || {};
+  const s = STICKERS[sp.s] ? sp.s : "zone";
+  const h = HERO[s];
   const fast = HOSPITALS.filter((h) => h.withinHour).map((h) => h.short);
   return (
     <div className="bk">
-      <section className="bk-hero">
+      <section className={`bk-hero ${h.cls}`}>
         <div className="bk-sun" aria-hidden="true" />
-        <div className="bk-sign" aria-hidden="true"><b>NOTARY ZONE</b><span>NO WAKE · NO WAIT</span></div>
-        <Manatee style={{ right: "8%", bottom: 34, width: 150 }} />
-        <Manatee style={{ right: "30%", bottom: 12, width: 80, transform: "scaleX(-1)" }} />
+        {s === "zone" && <div className="bk-sign" aria-hidden="true"><b>MANATEE ZONE</b><span>NO WAKE · NO WAIT</span></div>}
+        {s === "postcard" && <><div className="bk-sunball" aria-hidden="true" /><Palm style={{ right: "4%", bottom: 0, width: 120 }} /><Palm style={{ right: "18%", bottom: 0, width: 80, transform: "scaleX(-1)" }} /></>}
+        {s === "manatee" && <><img className="bk-mascot" src="/manatee-notary.png" alt="" aria-hidden="true" />{[[14, 30, 18], [22, 70, 12], [9, 110, 10], [30, 40, 8]].map(([r, t, d], i) => <span key={i} className="bk-bubble" style={{ right: `${r}%`, top: t, width: d, height: d }} />)}</>}
+        {s !== "postcard" && <><Manatee style={{ right: s === "manatee" ? "36%" : "8%", bottom: 34, width: s === "manatee" ? 90 : 150 }} /><Manatee style={{ right: "30%", bottom: 12, width: 80, transform: "scaleX(-1)" }} /></>}
         <div className="wrap bk-hero-in">
-          <p className="bk-kicker">Manatee zone:</p>
-          <h1 className="bk-h1">No Wait Notary</h1>
-          <p className="bk-lead">Mobile and online notary in Homosassa and all of Citrus County. We come to your home, dock or hospital room, or meet you on video in minutes.</p>
+          <p className="bk-kicker">{h.kicker}</p>
+          <h1 className="bk-h1">{h.h1}</h1>
+          <p className="bk-lead">{h.lead}</p>
           <div className="bk-ctas">
             <a className="bk-btn bk-btn-main" href="#book">Book a time</a>
             <a className="bk-btn bk-btn-call" href={SITE.phoneHref}>Call {SITE.phone}</a>
@@ -82,6 +99,12 @@ export default function Page() {
         </div>
       </section>
 
+
+      {huntOpen() && (
+        <section className="wrap hunt-wrap" id="win">
+          <HuntForm />
+        </section>
+      )}
 
       <section className="wrap bk-foot">
         <p className="bk-hand">thanks for scanning! 🌊</p>
