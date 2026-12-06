@@ -7,6 +7,7 @@ import { HOSPITALS } from "@/lib/places";
 import BookingPicker from "./BookingPicker";
 import SaveInfo from "./SaveInfo";
 import HuntForm from "./HuntForm";
+import ReviewStrip, { StarBar } from "./ReviewStrip";
 import { huntOpen } from "@/lib/hunt";
 import { STICKERS } from "@/lib/infoEmail";
 import { MANATEE, MANATEE_FLIPPER } from "@/components/ui";
@@ -49,6 +50,7 @@ export default async function Page({ searchParams }) {
         {s === "manatee" && <><img className="bk-mascot" src="/manatee-notary.png" alt="" aria-hidden="true" />{[[14, 30, 18], [22, 70, 12], [9, 110, 10], [30, 40, 8]].map(([r, t, d], i) => <span key={i} className="bk-bubble" style={{ right: `${r}%`, top: t, width: d, height: d }} />)}</>}
         {s !== "postcard" && <><Manatee style={{ right: s === "manatee" ? "36%" : "8%", bottom: 34, width: s === "manatee" ? 90 : 150 }} /><Manatee style={{ right: "30%", bottom: 12, width: 80, transform: "scaleX(-1)" }} /></>}
         <div className="wrap bk-hero-in">
+          <StarBar />
           <p className="bk-kicker">{h.kicker}</p>
           <h1 className="bk-h1">{h.h1}</h1>
           <p className="bk-lead">{h.lead}</p>
@@ -66,6 +68,8 @@ export default async function Page({ searchParams }) {
           </ul>
         </div>
       </section>
+
+      <ReviewStrip />
 
       <section className="wrap bk-book" id="book">
         <h2 className="bk-h2">Pick a time</h2>
