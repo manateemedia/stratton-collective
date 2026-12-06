@@ -2,7 +2,7 @@ import { SITE, REVIEWS } from "@/lib/site";
 
 // Short review cards right under the sticker page hero. Shared Google reviews (one company, every brand).
 // Longer reviews that don't open with Nicolette's name (her pick, Dec 5).
-const PICK = ["S. R.", "Pam Thompson", "W&B Villa Construction, LLC", "Chris", "Sonia Shisgal", "Glen Grafwallner"];
+const PICK = ["Eric Chianese", "S. R.", "Pam Thompson", "W&B Villa Construction, LLC", "Chris", "Sonia Shisgal", "Glen Grafwallner"];
 const short = (t) => {
   const s = t.replace(/[….]+$/, "").trim();
   if (s.length <= 240) return s + (t.trim().endsWith("…") ? "…" : "");
