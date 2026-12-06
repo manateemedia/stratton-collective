@@ -60,3 +60,36 @@
 .hunt-form .hunt-check { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 6px 0; }
 .hunt-form button { margin-top: 8px; cursor: pointer; font: inherit; font-weight: 800; }
 .hunt-share { font-weight: 700; word-break: break-all; background: #fff; border-radius: 10px; padding: 10px; }
+
+/* Howdy sticker: parchment, rope border, western type */
+.bk-howdy { background: #f6e6c8; color: #4a2a1a; box-shadow: inset 0 0 0 10px #f6e6c8, inset 0 0 0 13px #8b5a35; }
+.bk-howdy::after { content: ""; position: absolute; inset: 18px; border: 3px dashed #8b5a35; border-radius: 18px; pointer-events: none; opacity: .55; }
+.bk-howdy .bk-kicker { font-family: "Caveat Brush", cursive; color: #b8382b; text-shadow: none; font-size: 2.1rem; transform: none; }
+.bk-howdy .bk-h1 { font-family: "Rye", serif; color: #4a2a1a; text-shadow: 3px 3px 0 #e8c88f; font-size: clamp(2.6rem, 10vw, 4.6rem); line-height: 1.05; margin: 4px 0 14px; max-width: 12ch; }
+.bk-howdy .bk-lead { color: #4a2a1a; }
+.bk-howdy .bk-btn { border-color: #4a2a1a; box-shadow: 3px 3px 0 #4a2a1a; }
+.bk-howdy .bk-btn-main { background: #b8382b; color: #fff6e3; }
+.bk-howdy .bk-btn-call { background: #fff6e3; color: #4a2a1a; }
+.bk-howdy .bk-btn-text { background: #e8b04a; color: #4a2a1a; }
+.bk-howdy .bk-later a { color: #4a2a1a; }
+.bk-howdy .bk-chips li { background: #b8382b; color: #fff6e3; }
+.bk-hat { position: absolute; right: 6%; top: 34px; width: 210px; height: auto; transform: rotate(8deg); }
+.bk-star { position: absolute; color: #b8382b; line-height: 1; }
+@media (max-width: 640px) { .bk-hat { width: 96px; right: 4%; top: 22px; } .bk-howdy .bk-h1 { max-width: 9ch; } }
+
+/* Weirdly Fast sticker: Congress Avenue dusk, moon and bats */
+.bk-weird { background: linear-gradient(170deg, #4b2580 0%, #8e3a8c 45%, #e0607a 80%, #f3895b 100%); color: #fff; }
+.bk-moon { position: absolute; right: 6%; top: 30px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff8cf, #f6e48a 70%); box-shadow: 0 0 60px rgba(255,240,170,.55); }
+.bk-weird .bk-bat { fill: #1c0d33; z-index: 1; }
+.bk-weird .bk-kicker { font-family: "Bagel Fat One", sans-serif; color: #d4ff3a; text-shadow: 3px 3px 0 #1c0d33; font-size: clamp(2rem, 7vw, 3rem); transform: none; text-transform: uppercase; line-height: 1; }
+.bk-weird .bk-h1 { font-family: "Bagel Fat One", sans-serif; color: #d4ff3a; text-shadow: 4px 4px 0 #1c0d33; text-transform: uppercase; margin: 0 0 12px; }
+.bk-weird .bk-lead { color: #fff; }
+.bk-weird .bk-btn { border-color: #1c0d33; box-shadow: 3px 3px 0 #1c0d33; }
+.bk-weird .bk-btn-main { background: #d4ff3a; color: #1c0d33; }
+.bk-weird .bk-btn-call { background: #fff; color: #1c0d33; }
+.bk-weird .bk-btn-text { background: #1c0d33; color: #d4ff3a; }
+.bk-weird .bk-later a { color: #fff; }
+.bk-weird .bk-chips li { background: rgba(28,13,51,.55); color: #fff; }
+@media (max-width: 640px) { .bk-moon { width: 90px; height: 90px; top: 20px; right: 4%; } }
+.bk-howdy { padding-top: 64px; padding-bottom: 56px; }
+@media (max-width: 760px) { .bk-howdy .bk-hero-in { padding-left: 36px; padding-right: 36px; } .bk-howdy::after { inset: 14px; } }
