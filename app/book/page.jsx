@@ -37,13 +37,13 @@ const HERO = {
 export default async function Page({ searchParams }) {
   const sp = (await searchParams) || {};
   const s = STICKERS[sp.s] ? sp.s : "sunset";
-  const h = HERO[s];
+  const h = HERO[s] || HERO.sunset;
   const fast = HOSPITALS.filter((h) => h.withinHour).map((h) => h.short);
   return (
     <div className="bk">
       <ScanPing />
       <section className={`bk-hero ${h.cls}`}>
-        {s === "sunset" && <>
+        {(s === "sunset" || !HERO[s]) && <>
           <div className="bk-sun" aria-hidden="true" />
           <Bat style={{ right: "12%", top: 28, width: 46, transform: "rotate(-10deg)" }} />
           <Bat style={{ right: "4%", top: 70, width: 30, transform: "rotate(8deg)" }} />
