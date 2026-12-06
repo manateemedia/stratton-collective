@@ -128,7 +128,7 @@ export function Footer() {
         </div>
         <div>
           <p className="footer-h">Company</p>
-          <ul>
+          <ul className="footer-gap">
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/guides">Texas notary guides</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
@@ -140,6 +140,16 @@ export function Footer() {
             <li><Link href="/what-is-a-notary-how-does-an-online-notary-work">How notarization works</Link></li>
             <li><Link href="/contact">Contact</Link></li>
           </ul>
+          {SITE.profiles.length > 0 && (
+            <>
+              <p className="footer-h">Find us on</p>
+              <ul>
+                {SITE.profiles.map((p) => (
+                  <li key={p.url}><a href={p.url} target="_blank" rel="noopener">{p.name}</a></li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
       <div className="wrap footer-legal">
