@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { industry } from "@/lib/enterprise";
 import "./account-form.css";
 
@@ -49,6 +49,7 @@ export default function AccountForm({ slug = "law-firms", phone, phoneHref, emai
   const F = cfg.form;
   const [f, setF] = useState({ practice: [], docs: [], consent: false });
   const [state, setState] = useState("idle"); // idle | sending | done | error
+  const opened = useRef(Date.now()); // how long the form was open, for the spam check
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }));
   const field = (k) => ({ value: f[k] || "", onChange: (e) => set(k, e.target.value) });
 
@@ -56,7 +57,7 @@ export default function AccountForm({ slug = "law-firms", phone, phoneHref, emai
     e.preventDefault();
     setState("sending");
     try {
-      const r = await fetch("/api/firm-application", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, industry: slug }) });
+      const r = await fetch("/api/firm-application", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, industry: slug, zq_ms: Date.now() - opened.current }) });
       if (r.ok) { setState("done"); confetti(); window.scrollTo({ top: 0, behavior: "smooth" }); } else setState("error");
     } catch { setState("error"); }
   }
