@@ -7,6 +7,7 @@ import { HOSPITALS } from "@/lib/places";
 import BookingPicker from "./BookingPicker";
 import SaveInfo from "./SaveInfo";
 import HuntForm from "./HuntForm";
+import ScanPing from "./ScanPing";
 import { huntOpen } from "@/lib/hunt";
 
 // Landing page for the QR stickers. Point every printed QR code here, never straight at Calendly,
@@ -26,6 +27,7 @@ export default function Page() {
   const fast = HOSPITALS.filter((h) => h.withinHour).map((h) => h.short);
   return (
     <div className="bk">
+      <ScanPing />
       <section className="bk-hero">
         <div className="bk-sun" aria-hidden="true" />
         <Bat style={{ right: "12%", top: 28, width: 46, transform: "rotate(-10deg)" }} />
