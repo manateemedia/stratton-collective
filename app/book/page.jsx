@@ -10,6 +10,7 @@ import BookingPicker from "./BookingPicker";
 import SaveInfo from "./SaveInfo";
 import HuntForm from "./HuntForm";
 import ScanPing from "./ScanPing";
+import ReviewStrip, { StarBar } from "./ReviewStrip";
 import { huntOpen } from "@/lib/hunt";
 import { STICKERS } from "@/lib/infoEmail";
 
@@ -60,6 +61,7 @@ export default async function Page({ searchParams }) {
           <Bat style={{ right: "28%", top: 104, width: 20, transform: "rotate(-14deg)" }} />
         </>}
         <div className="wrap bk-hero-in">
+          <StarBar />
           <p className="bk-kicker">{h.kicker}</p>
           <h1 className="bk-h1">{h.h1}</h1>
           <p className="bk-lead">{h.lead}</p>
@@ -76,6 +78,8 @@ export default async function Page({ searchParams }) {
           </ul>
         </div>
       </section>
+
+      <ReviewStrip />
 
       <section className="wrap bk-book" id="book">
         <h2 className="bk-h2">Pick a time</h2>
