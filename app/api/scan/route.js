@@ -23,7 +23,7 @@ export async function POST(req) {
   let d = {};
   try { d = await req.json(); } catch {}
   const key = process.env.RESEND_API_KEY || process.env.resend_api_key;
-  if (!key) return Response.json({ ok: true });
+  if (!key) { console.error("scan alert: no Resend key"); return Response.json({ ok: true }); }
 
   const s = STICKERS[clean(d.s, 20)] ? clean(d.s, 20) : "";
   const ref = clean(d.ref, 10);
@@ -46,6 +46,6 @@ export async function POST(req) {
       subject: `📍 Sticker scan: ${what} · ${city || "unknown city"} · ${dev}`,
       html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>Someone just opened your sticker page. They haven't left their info, so we don't know who they are. If they save their info, enter the Sticker Hunt or book, you'll get a separate email.</p><table>${rows}</table><p style="color:#999;font-size:12px">Location is approximate, based on their phone's internet connection.</p></div>`,
     }),
-  }).catch(() => {});
+  }).then(async (r) => { if (!r.ok) console.error("scan alert send failed", r.status, (await r.text()).slice(0, 300)); }).catch((e) => console.error("scan alert error", String(e)));
   return Response.json({ ok: true });
 }
