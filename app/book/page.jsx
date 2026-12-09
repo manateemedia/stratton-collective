@@ -7,6 +7,7 @@ import { HOSPITALS } from "@/lib/places";
 import BookingPicker from "./BookingPicker";
 import SaveInfo from "./SaveInfo";
 import HuntForm from "./HuntForm";
+import ScanPing from "./ScanPing";
 import ReviewStrip, { StarBar } from "./ReviewStrip";
 import { huntOpen } from "@/lib/hunt";
 import { STICKERS } from "@/lib/infoEmail";
@@ -43,6 +44,7 @@ export default async function Page({ searchParams }) {
   const fast = HOSPITALS.filter((h) => h.withinHour).map((h) => h.short);
   return (
     <div className="bk">
+      <ScanPing />
       <section className={`bk-hero ${h.cls}`}>
         <div className="bk-sun" aria-hidden="true" />
         {s === "zone" && <div className="bk-sign" aria-hidden="true"><b>MANATEE ZONE</b><span>NO WAKE · NO WAIT</span></div>}
