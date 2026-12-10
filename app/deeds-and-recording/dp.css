@@ -65,3 +65,27 @@
 .qc-set legend { font-family: var(--serif); font-size: 1.45rem; color: var(--ink-deep); margin-bottom: 10px; padding: 0; }
 .qc-set .cta-row { margin-top: 10px; }
 .dp-hero .stars { color: #b07d1e; }
+.qz { max-width: 680px; margin: 28px auto 0; scroll-margin-top: 110px; }
+.qz-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.qz-bar span { display: block; height: 100%; background: var(--seal); border-radius: 999px; transition: width .25s ease; }
+.qz-step { margin: 14px 0 0; font-size: .9rem; font-weight: 700; color: var(--muted); }
+.qz-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 34px 30px; margin-top: 12px; box-shadow: 0 20px 44px -30px rgba(20,30,70,.4); min-height: 260px; }
+@media (prefers-reduced-motion: no-preference) { .qz-card { animation: qzIn .22s ease-out; } @keyframes qzIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } } }
+.qz-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px; }
+.qz-hint { color: var(--muted); margin-bottom: 18px; }
+.qz .qz-input { width: 100%; font: inherit; font-size: 1.15rem; padding: 14px 16px; border: 2px solid var(--line); border-radius: 10px; margin-top: 10px; }
+.qz .qz-input:focus { outline: none; border-color: var(--ink); }
+.qz-choices { display: grid; gap: 12px; margin-top: 14px; }
+.qz-choice { text-align: left; font: inherit; font-weight: 600; font-size: 1.1rem; padding: 18px 20px; min-height: 60px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink-deep); cursor: pointer; }
+.qz-choice:hover, .qz-choice.is-on { border-color: var(--seal); background: color-mix(in srgb, var(--seal) 7%, #fff); }
+.qz-person { display: grid; gap: 12px; margin-top: 12px; }
+.qz-person + .qz-person { border-top: 1px solid var(--line); padding-top: 14px; }
+.qz-count { font-weight: 700; color: var(--muted); margin: 0; }
+.qz-people .cta-row { margin-top: 16px; }
+.qz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.qz-nav .btn { min-height: 54px; min-width: 130px; }
+.qz-nav .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.qz-review { margin: 0 0 20px; }
+.qz-review div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.qz-review dt { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.qz-review dd { margin: 2px 0 0; white-space: pre-wrap; }
