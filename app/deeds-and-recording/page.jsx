@@ -66,7 +66,7 @@ export default function Page() {
           <div>
             <h1>Your deed prepared, notarized and recorded. All from your couch.</h1>
             <p className="lead">Answer a few questions. We type your document, notarize it on a video call and file it with the county clerk. You see your exact price before you pay. No courthouse line.</p>
-            <Cta light />
+            <Cta />
             <ul className="dp-trust">
               <li><span className="stars" aria-hidden>★★★★★</span> <strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews</li>
               <li>Florida commissioned notaries</li>
@@ -74,7 +74,7 @@ export default function Page() {
             </ul>
           </div>
           <div className="dp-hero-photo">
-            <Photo image={IMG.houseKeys} ratio={1.05} priority />
+            <Photo image={IMG.livingRoom} ratio={1.05} priority />
             <div className="dp-badge"><strong>From $189</strong><span>Start to finish from $304</span></div>
           </div>
         </div>

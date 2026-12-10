@@ -1,10 +1,6 @@
 .dp h2 { max-width: 20em; }
-.dp-hero { background: linear-gradient(115deg, #303c86 0%, #4656ab 58%, #6b7bc6 100%); color: #fff; padding: 64px 0 80px; }
-.dp-hero h1 { color: #fff; }
-.dp-hero .lead { color: #dfe3f3; }
-.dp-hero .kicker { color: #e3be6a; }
-.dp-hero .dp-trust { color: #dfe3f3; }
-.dp-hero .dp-trust strong { color: #fff; }
+.dp-hero { background: linear-gradient(135deg, #f8f1e4 0%, #f1e3c9 100%); padding: 64px 0 80px; border-bottom: 4px solid #e3be6a; }
+.dp-hero .dp-trust strong { color: var(--ink-deep); }
 .dp-hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
 .dp-hero .lead { font-size: 1.25rem; }
 .dp-hero-photo { position: relative; }
