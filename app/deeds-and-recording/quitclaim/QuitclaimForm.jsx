@@ -7,8 +7,25 @@ const filled = (list) => list.length > 0 && list.every((p) => p.name.trim() && p
 
 const COUNTIES = "Alachua,Baker,Bay,Bradford,Brevard,Broward,Calhoun,Charlotte,Citrus,Clay,Collier,Columbia,DeSoto,Dixie,Duval,Escambia,Flagler,Franklin,Gadsden,Gilchrist,Glades,Gulf,Hamilton,Hardee,Hendry,Hernando,Highlands,Hillsborough,Holmes,Indian River,Jackson,Jefferson,Lafayette,Lake,Lee,Leon,Levy,Liberty,Madison,Manatee,Marion,Martin,Miami-Dade,Monroe,Nassau,Okaloosa,Okeechobee,Orange,Osceola,Palm Beach,Pasco,Pinellas,Polk,Putnam,St. Johns,St. Lucie,Santa Rosa,Sarasota,Seminole,Sumter,Suwannee,Taylor,Union,Volusia,Wakulla,Walton,Washington".split(",");
 
-// Address suggestions as you type, from the free Photon (OpenStreetMap) service. The typed text is always kept,
-// so the form still works if the service is slow or down.
+// Address suggestions from Google Places when NEXT_PUBLIC_GOOGLE_MAPS_KEY is set in Vercel. Without the key this is
+// a plain text box. The typed text is always kept, so the form works even if Google is slow or blocked.
+const GKEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
+let placesReady;
+function loadPlaces() {
+  if (!GKEY || typeof window === "undefined") return Promise.reject();
+  if (!placesReady) {
+    placesReady = new Promise((ok, fail) => {
+      const el = document.createElement("script");
+      el.src = `https://maps.googleapis.com/maps/api/js?key=${GKEY}&loading=async&libraries=places&v=weekly`;
+      el.async = true;
+      el.onload = async () => { try { ok(await window.google.maps.importLibrary("places")); } catch (e) { fail(e); } };
+      el.onerror = fail;
+      document.head.appendChild(el);
+    });
+  }
+  return placesReady;
+}
+
 function AddressInput({ value, onChange, florida = false, ...props }) {
   const [list, setList] = useState([]);
   const [open, setOpen] = useState(false);
@@ -16,33 +33,80 @@ function AddressInput({ value, onChange, florida = false, ...props }) {
   function type(v) {
     onChange(v);
     clearTimeout(timer.current);
-    if (v.trim().length < 5) { setList([]); return; }
+    if (!GKEY || v.trim().length < 4) { setList([]); return; }
     timer.current = setTimeout(async () => {
       try {
-        const box = florida ? "&bbox=-87.7,24.3,-79.9,31.1" : "&bbox=-125,24,-66,49.5";
-        const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=5&lang=en${box}`);
-        const j = await r.json();
-        const out = [];
-        for (const ft of j.features || []) {
-          const a = ft.properties || {};
-          if (a.countrycode && a.countrycode !== "US") continue;
-          const street = [a.housenumber, a.street || a.name].filter(Boolean).join(" ");
-          const line = [street, a.city || a.town || a.village || a.county, [a.state, a.postcode].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-          if (street && line && !out.includes(line)) out.push(line);
-        }
+        const places = await loadPlaces();
+        const req = { input: v, includedRegionCodes: ["us"], includedPrimaryTypes: ["street_address", "premise", "subpremise"] };
+        if (florida) req.locationRestriction = { west: -87.7, south: 24.3, east: -79.9, north: 31.1 };
+        const { suggestions } = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions(req);
+        const out = (suggestions || []).map((x) => x.placePrediction).filter(Boolean).slice(0, 5);
         setList(out); setOpen(out.length > 0);
       } catch { setList([]); }
-    }, 300);
+    }, 250);
+  }
+  async function pick(pred) {
+    setOpen(false);
+    onChange(pred.text.text.replace(/, USA$/, ""));
+    try { const place = pred.toPlace(); await place.fetchFields({ fields: ["formattedAddress"] }); if (place.formattedAddress) onChange(place.formattedAddress.replace(/, USA$/, "")); } catch {}
   }
   return (
     <span className="qz-addr">
-      <input value={value} onChange={(e) => type(e.target.value)} onBlur={() => setTimeout(() => setOpen(false), 180)} onFocus={() => setOpen(list.length > 0)} autoComplete="off" {...props} />
+      <input value={value} onChange={(e) => type(e.target.value)} onBlur={() => setTimeout(() => setOpen(false), 180)} onFocus={() => setOpen(list.length > 0)} autoComplete={GKEY ? "off" : "street-address"} {...props} />
       {open && (
         <span className="qz-sugg" role="listbox">
-          {list.map((x) => <button type="button" role="option" aria-selected="false" key={x} onMouseDown={(e) => { e.preventDefault(); onChange(x); setOpen(false); }}>{x}</button>)}
+          {list.map((x, n) => <button type="button" role="option" aria-selected="false" key={n} onMouseDown={(e) => { e.preventDefault(); pick(x); }}>{x.text.text.replace(/, USA$/, "")}</button>)}
         </span>
       )}
     </span>
+  );
+}
+
+// County picker that opens below the box and filters as you type.
+function CountyPicker({ value, onChange }) {
+  const [q, setQ] = useState(value || "");
+  const [open, setOpen] = useState(!value);
+  const shown = COUNTIES.filter((c) => c.toLowerCase().startsWith(q.trim().toLowerCase()));
+  return (
+    <div className="qz-county">
+      <input className="qz-input" autoFocus value={q} placeholder="Type or choose a county" aria-label="County" onFocus={() => setOpen(true)} onChange={(e) => { setQ(e.target.value); setOpen(true); onChange(COUNTIES.find((c) => c.toLowerCase() === e.target.value.trim().toLowerCase()) || ""); }} />
+      {open && (
+        <div className="qz-county-list" role="listbox">
+          {shown.map((c) => <button type="button" role="option" aria-selected={c === value} className={c === value ? "is-on" : ""} key={c} onClick={() => { setQ(c); onChange(c); setOpen(false); }}>{c}</button>)}
+          {shown.length === 0 && <p className="muted">No Florida county starts with that.</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Live camera. Opens the device camera in the page and returns a JPEG.
+function Camera({ onShot, onClose }) {
+  const video = useRef(null);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    let stream;
+    navigator.mediaDevices?.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 } }, audio: false })
+      .then((st) => { stream = st; if (video.current) { video.current.srcObject = st; video.current.play().catch(() => {}); } })
+      .catch(() => setErr("We could not open your camera. Allow camera access in your browser, or upload a photo instead."));
+    if (!navigator.mediaDevices) setErr("This browser cannot open the camera. Upload a photo instead.");
+    return () => stream?.getTracks().forEach((t) => t.stop());
+  }, []);
+  function snap() {
+    const v = video.current; if (!v?.videoWidth) return;
+    const k = Math.min(1, 1800 / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+    onShot(c.toDataURL("image/jpeg", 0.8));
+  }
+  return (
+    <div className="qz-cam">
+      {err ? <p className="fa-error" role="alert">{err}</p> : <video ref={video} playsInline muted />}
+      <div className="cta-row">
+        {!err && <button type="button" className="btn btn-call" onClick={snap}>Take the photo</button>}
+        <button type="button" className="btn btn-line" onClick={onClose}>Cancel</button>
+      </div>
+    </div>
   );
 }
 
@@ -98,6 +162,8 @@ export default function QuitclaimForm({ onComplete, initial }) {
   const [grantees, setGrantees] = useState(initial?.grantees || [blank()]);
   const [i, setI] = useState(0);
   const [state, setState] = useState("idle");
+  const [cam, setCam] = useState(false);
+  const [tried, setTried] = useState(false);
   const top = useRef(null);
   const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
   const input = (k, props = {}) => <input className="qz-input" autoFocus value={f[k] || ""} onChange={(e) => set(k, e.target.value)} {...props} />;
@@ -109,15 +175,23 @@ export default function QuitclaimForm({ onComplete, initial }) {
     </div>
   );
 
+  const emailOk = /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[a-z]{2,}$/i.test((f.email || "").trim());
+  const digits = (f.phone || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  const phoneOk = digits.length === 10 && !/^[01]/.test(digits) && !/^(\d)\1{9}$/.test(digits);
   const steps = [
-    { q: "Which Florida county is the property in?", ok: () => !!f.county, body: () => (<select className="qz-input" autoFocus value={f.county || ""} onChange={(e) => set("county", e.target.value)}><option value="">Choose a county</option>{COUNTIES.map((c) => <option key={c}>{c}</option>)}</select>) },
+    { q: "Which Florida county is the property in?", ok: () => !!f.county, body: () => <CountyPicker value={f.county} onChange={(v) => set("county", v)} /> },
     { q: "What is the property's street address?", ok: () => !!f.propertyAddress?.trim(), body: () => <AddressInput florida className="qz-input" autoFocus value={f.propertyAddress || ""} onChange={(v) => set("propertyAddress", v)} placeholder="Start typing the address" /> },
     { q: "What is the parcel number?", hint: "It is on your property tax bill and the county property appraiser's website. You can skip this if you do not have it.", optional: true, has: () => !!f.parcel?.trim(), body: () => input("parcel") },
     { q: "Do you have a copy of the current deed?", ok: () => !!f.haveDeed, body: () => choice("haveDeed", ["Yes", "No"]) },
     { q: "Show us the legal description from your current deed", hint: "This is not the street address. It is the paragraph on your deed that describes the land, often starting with a lot and block number. A clear photo is the easiest way.", ok: () => !!f.legalPhoto || !!f.legal?.trim(), body: () => (
       <div className="qz-legal">
-        <label className="btn btn-ink qz-upload">{f.legalPhoto ? "Choose a different photo" : "Take or upload a photo"}<input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const file = e.target.files?.[0]; if (file) { try { set("legalPhoto", await shrink(file)); } catch {} } }} /></label>
-        {f.legalPhoto && <><img className="qz-photo" src={f.legalPhoto} alt="Your photo of the legal description" /><button type="button" className="tr-link" onClick={() => set("legalPhoto", "")}>Remove photo</button></>}
+        {cam ? <Camera onShot={(d) => { set("legalPhoto", d); setCam(false); }} onClose={() => setCam(false)} /> : (
+          <div className="cta-row">
+            <button type="button" className="btn btn-ink qz-upload" onClick={() => setCam(true)}>{f.legalPhoto ? "Retake with camera" : "Take a photo now"}</button>
+            <label className="btn btn-line qz-upload qz-upload-alt">Upload a photo<input type="file" accept="image/*" hidden onChange={async (e) => { const file = e.target.files?.[0]; if (file) { try { set("legalPhoto", await shrink(file)); } catch {} } }} /></label>
+          </div>
+        )}
+        {f.legalPhoto && !cam && <><img className="qz-photo" src={f.legalPhoto} alt="Your photo of the legal description" /><button type="button" className="tr-link" onClick={() => set("legalPhoto", "")}>Remove photo</button></>}
         <details className="qz-type"><summary>Or type it instead</summary><textarea className="qz-input" rows={6} value={f.legal || ""} onChange={(e) => set("legal", e.target.value)} placeholder="Copy it word for word." /></details>
       </div>
     ) },
@@ -127,11 +201,11 @@ export default function QuitclaimForm({ onComplete, initial }) {
     { q: "How much is being paid for the transfer, in dollars?", hint: "General information: many deeds between family members state a small amount such as $10. The Florida Department of Revenue says a deed that states \u201c$10 or other good and valuable consideration\u201d owes the minimum documentary stamp tax of 70 cents. If money is really changing hands, or the property has a mortgage, the tax can be higher. We cannot tell you what amount to enter.", ok: () => /\d/.test(f.consideration || ""), body: () => input("consideration", { inputMode: "decimal", placeholder: "$" }) },
     { q: "Is there a mortgage on the property?", ok: () => !!f.mortgage, body: () => choice("mortgage", ["No", "Yes", "Not sure"]) },
     { q: "How would you like to sign?", ok: () => !!f.signing, body: () => choice("signing", ["Online", "In person in Alachua County"]) },
-    { q: "Where should we send your draft?", ok: () => !!f.name?.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email || "") && (f.phone || "").trim().length >= 7, body: () => (
+    { q: "Where should we send your draft?", hint: "All three are required. We email your draft and text you when it is ready.", ok: () => !!f.name?.trim() && emailOk && phoneOk, body: () => (
       <div className="qz-person">
-        <label>Your name<input autoFocus value={f.name || ""} onChange={(e) => set("name", e.target.value)} autoComplete="name" /></label>
-        <label>Email<input type="email" value={f.email || ""} onChange={(e) => set("email", e.target.value)} autoComplete="email" /></label>
-        <label>Mobile phone<input type="tel" value={f.phone || ""} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" /></label>
+        <label>Your name (required)<input autoFocus value={f.name || ""} onChange={(e) => set("name", e.target.value)} autoComplete="name" aria-invalid={tried && !f.name?.trim()} />{tried && !f.name?.trim() && <span className="qz-err" role="alert">Enter your name.</span>}</label>
+        <label>Email (required)<input type="email" value={f.email || ""} onChange={(e) => set("email", e.target.value)} autoComplete="email" aria-invalid={tried && !emailOk} />{(tried || f.email) && !emailOk && <span className="qz-err" role="alert">That does not look like an email address. Use the form name@example.com.</span>}</label>
+        <label>Mobile phone (required)<input type="tel" value={f.phone || ""} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" aria-invalid={tried && !phoneOk} />{(tried || (f.phone || "").length >= 10) && !phoneOk && <span className="qz-err" role="alert">Enter a 10 digit phone number with area code, like (352) 555-0100.</span>}</label>
       </div>
     ) },
   ];
@@ -139,7 +213,7 @@ export default function QuitclaimForm({ onComplete, initial }) {
   const step = steps[i];
   const canNext = last ? !!f.consent : step.optional || step.ok();
 
-  useEffect(() => { top.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [i]);
+  useEffect(() => { top.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); setTried(false); setCam(false); }, [i]);
 
   async function submit() {
     if (onComplete) return onComplete({ ...f, grantors, grantees });
@@ -150,7 +224,7 @@ export default function QuitclaimForm({ onComplete, initial }) {
       setState(r.ok ? (j.preview ? "preview" : "done") : "error");
     } catch { setState("error"); }
   }
-  const next = (e) => { e?.preventDefault(); if (!canNext || state === "sending") return; last ? submit() : setI(i + 1); };
+  const next = (e) => { e?.preventDefault(); if (state === "sending") return; if (!canNext) { setTried(true); return; } last ? submit() : setI(i + 1); };
 
   if (state === "done" || state === "preview") return (
     <div className="fa-done" role="status">
@@ -167,7 +241,7 @@ export default function QuitclaimForm({ onComplete, initial }) {
   ].filter(([, v]) => v);
 
   return (
-    <form className="qz fa-form" onSubmit={next} ref={top}>
+    <form className="qz fa-form" onSubmit={next} ref={top} noValidate>
       <div className="qz-bar" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={i}><span style={{ width: `${(i / steps.length) * 100}%` }} /></div>
       <p className="qz-step">{last ? "Last step" : `Question ${i + 1} of ${steps.length}`}</p>
       {last ? (
@@ -178,6 +252,7 @@ export default function QuitclaimForm({ onComplete, initial }) {
             <input type="checkbox" checked={!!f.consent} onChange={(e) => set("consent", e.target.checked)} />
             <span>I understand Stratton Collective is not a law firm and its staff are not attorneys. They cannot give me legal advice or tell me which document to use. I chose a quitclaim deed myself, and they will type my answers into the form exactly as I wrote them.</span>
           </label>
+          {tried && !f.consent && <p className="qz-err" role="alert">Please tick the box above to continue.</p>}
           {state === "error" && <p className="fa-error" role="alert">Something went wrong sending your answers. Please call or text (352) 443-6272.</p>}
         </div>
       ) : (
@@ -185,11 +260,12 @@ export default function QuitclaimForm({ onComplete, initial }) {
           <h2>{step.q}</h2>
           {step.hint && <p className="qz-hint">{step.hint}</p>}
           {step.body()}
+          {tried && !canNext && i !== steps.length - 1 && <p className="qz-err" role="alert">Please answer this question to continue.</p>}
         </div>
       )}
       <div className="qz-nav">
         {i > 0 ? <button type="button" className="btn btn-line" onClick={() => setI(i - 1)}>Back</button> : <span />}
-        <button type="submit" className="btn btn-call" disabled={!canNext || state === "sending"}>{last ? (state === "sending" ? "Sending…" : "Send my answers") : step.optional && !step.has() ? "Skip" : "Next"}</button>
+        <button type="submit" className="btn btn-call" disabled={state === "sending"}>{last ? (state === "sending" ? "Sending…" : "Send my answers") : step.optional && !step.has() ? "Skip" : "Next"}</button>
       </div>
     </form>
   );

@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
+  serverExternalPackages: ["@napi-rs/canvas"],
   async redirects() {
     // Permanent (301) redirects from old Squarespace URLs so rankings carry over.
     return [

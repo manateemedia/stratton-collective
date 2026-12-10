@@ -4,7 +4,10 @@ import QuitclaimForm from "../quitclaim/QuitclaimForm";
 import "@/components/account-form.css";
 
 // Click-through test of the whole workflow. Everything stays in this browser: no emails, no charges, nothing saved on a server.
+import { SITE } from "@/lib/site";
+
 const KEY = "sc-deed-test-run";
+const BOOK = { online: SITE.bookOnline, mobile: SITE.bookMobile };
 const PRICE = 479, DEPOSIT = 239.5;
 const REASONS = ["A name is spelled wrong", "An address is wrong", "The legal description is wrong", "Something else"];
 const STAGES = ["Quiz", "Deposit", "Team review", "Customer review", "Balance", "Notarization"];
@@ -81,10 +84,13 @@ export default function TestRun() {
 
       {s.stage === 4 && (<div className="qz-card"><h2>Pay the balance</h2><p>You approved your draft. The remaining ${(PRICE - DEPOSIT).toFixed(2)} is due now. Then you choose how to get it notarized.</p><p className="fa-note">In the real version this button opens Stripe's secure payment page.</p><button className="btn btn-call" onClick={() => save({ stage: 5, note: `Balance of $${(PRICE - DEPOSIT).toFixed(2)} paid (simulated). Watermark removed.` })}>Pay ${(PRICE - DEPOSIT).toFixed(2)} balance</button></div>)}
 
-      {s.stage === 5 && (<div className="qz-card"><h2>How would you like to get it notarized?</h2>
-        <div className="qz-choices">{["Online, on a video call", "In person, we come to you", "I will use my own notary"].map((c) => <button key={c} type="button" className={`qz-choice${notary === c ? " is-on" : ""}`} onClick={() => setNotary(c)}>{c}</button>)}</div>
-        {notary && <p className="fa-note">{notary.startsWith("I will") ? "In the real version the clean document is emailed to the customer here." : "In the real version this opens your booking calendar."}</p>}
-        <button className="btn btn-call" disabled={!notary} onClick={() => save({ stage: 6, notary, note: `Customer chose: ${notary}. Team alerted.` })}>Continue</button></div>)}
+      {s.stage === 5 && (<div className="qz-card"><h2>Schedule your notarization</h2><p>Your document is paid in full. Most customers finish with us so the notarization, witnesses and recording are all handled in one visit.</p>
+        <div className="qz-choices">
+          {[["Online, on a video call", "Recommended. About 15 minutes from your phone or laptop.", BOOK.online], ["In person, we come to you", "Recommended. Anywhere in Alachua County, witnesses included.", BOOK.mobile], ["I will use my own notary", "We email your clean document and you arrange signing yourself.", ""]].map(([c, sub]) => <button key={c} type="button" className={`qz-choice${notary === c ? " is-on" : ""}`} onClick={() => setNotary(c)}><strong>{c}</strong><small>{sub}</small></button>)}
+        </div>
+        {notary && !notary.startsWith("I will") && (<div className="tr-book"><a className="btn btn-call" href={notary.startsWith("Online") ? BOOK.online : BOOK.mobile} target="_blank" rel="noopener">Pick my appointment time</a><p className="small muted">Opens your Calendly booking page in a new tab.</p></div>)}
+        {notary.startsWith("I will") && <p className="fa-note">In the real version the clean document is emailed to the customer here.</p>}
+        <button className="btn btn-ink" disabled={!notary} onClick={() => save({ stage: 6, notary, note: `Customer chose: ${notary}. Team alerted.` })}>{notary && !notary.startsWith("I will") ? "I booked my time" : "Continue"}</button></div>)}
 
       {s.stage === 6 && (<div className="qz-card"><h2>All done</h2><p>Paid in full. Notarization: {s.notary}. This is the clean copy with no watermark.</p><Draft order={o} final /></div>)}
 
