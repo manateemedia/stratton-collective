@@ -13,9 +13,9 @@ export const metadata = {
 
 const START = "/contact"; // TODO: point at the intake form for each document once the funnel is built
 const PACKAGES = [
-  { name: "Lady Bird deed", tag: "Most requested", price: 429, was: 479, blurb: "Keep full control of your home now. Name who receives it later.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
-  { name: "Quitclaim deed", price: 429, was: 479, blurb: "Add or remove a name on a Florida property.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
-  { name: "Power of attorney", price: 279, was: 304, blurb: "Name someone you trust to act for you.", parts: [["Prepared from your answers", 189], ["Notarized online, two witnesses included", 115]] },
+  { name: "Lady Bird deed", tag: "Most requested", price: 479, blurb: "Keep full control of your home now. Name who receives it later.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
+  { name: "Quitclaim deed", price: 479, blurb: "Add or remove a name on a Florida property.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
+  { name: "Power of attorney", price: 304, blurb: "Name someone you trust to act for you.", parts: [["Prepared from your answers", 189], ["Notarized online, two witnesses included", 115]] },
 ];
 
 const faqs = [
@@ -60,7 +60,7 @@ export default function Page() {
             <p className="kicker">Deeds and powers of attorney · Florida</p>
             <h1>Your deed prepared, notarized and recorded. All from your couch.</h1>
             <p className="lead">Answer a few questions. We type your document, notarize it on a video call and file it with the county clerk. You see your exact price before you pay. No courthouse line.</p>
-            <Cta />
+            <Cta light />
             <ul className="dp-trust">
               <li><span className="stars" aria-hidden>★★★★★</span> <strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews</li>
               <li>Florida commissioned notaries</li>
@@ -69,7 +69,7 @@ export default function Page() {
           </div>
           <div className="dp-hero-photo">
             <Photo image={IMG.houseKeys} ratio={1.05} priority />
-            <div className="dp-badge"><strong>From $279</strong><span>Complete packages from $429</span></div>
+            <div className="dp-badge"><strong>From $189</strong><span>Start to finish from $304</span></div>
           </div>
         </div>
       </section>
@@ -97,7 +97,7 @@ export default function Page() {
       <section className="dp-pricing" id="pricing">
         <div className="wrap">
           <p className="kicker">Clear pricing</p>
-          <h2>Pick your document. Save when we handle every step.</h2>
+          <h2>Pick your document. We handle every step.</h2>
           <p className="dp-sub">Answer a few quick questions and we show your exact price. Simple documents cost the least.</p>
           <div className="dp-cards">
             {PACKAGES.map((p) => (
@@ -105,8 +105,8 @@ export default function Page() {
                 {p.tag && <span className="dp-tag">{p.tag}</span>}
                 <h3>{p.name}</h3>
                 <p className="dp-blurb">{p.blurb}</p>
-                <p className="dp-price"><small>from</small> ${p.price} <s>${p.was}</s></p>
-                <p className="dp-save">Complete package. Save ${p.was - p.price} over single steps.</p>
+                <p className="dp-price"><small>from</small> ${p.price}</p>
+                <p className="dp-save">Everything included, start to finish.</p>
                 <ul>
                   {p.parts.map(([t, n]) => <li key={t}><span>{t}</span><span>${n}</span></li>)}
                 </ul>
