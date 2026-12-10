@@ -1,0 +1,163 @@
+import Link from "next/link";
+import { Photo, Reviews, Faq, PhoneIcon } from "@/components/ui";
+import { IMG } from "@/lib/images";
+import { SITE } from "@/lib/site";
+import "./dp.css";
+
+// PREVIEW: not linked from the menu, not in the sitemap, hidden from search until pricing and wording are final.
+export const metadata = {
+  title: "Deed Preparation, Online Notary and E-Recording in Florida",
+  description: "Quitclaim deeds, Lady Bird deeds and powers of attorney prepared from your answers, notarized online and recorded with the county clerk. One flat price.",
+  robots: { index: false, follow: false },
+};
+
+const START = "/contact"; // TODO: point at the intake form for each document once the funnel is built
+const PACKAGES = [
+  { name: "Lady Bird deed", tag: "Most requested", price: 429, was: 479, blurb: "Keep full control of your home now. Name who receives it later.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
+  { name: "Quitclaim deed", price: 429, was: 479, blurb: "Add or remove a name on a Florida property.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
+  { name: "Power of attorney", price: 279, was: 304, blurb: "Name someone you trust to act for you.", parts: [["Prepared from your answers", 189], ["Notarized online, two witnesses included", 115]] },
+];
+
+const faqs = [
+  ["What is e-recording?", "It is filing your document with the county clerk through a secure electronic system instead of mailing it or waiting in line. The clerk records it and sends back a stamped copy, which we email to you."],
+  ["Can you tell me which deed I need?", "No. We are not attorneys, so we cannot recommend a document or explain how it affects your rights. You choose the document and give us the details, and we prepare it. If you are not sure, speak with a Florida attorney first."],
+  ["Do I have to be in Florida to sign?", "No. If the property is in Florida, you can sign on a video call from anywhere with a phone or computer and a valid photo ID."],
+  ["What if I only need one step?", "That is fine. You can have us prepare, notarize or record on its own at the single step price."],
+  ["What if I find a mistake in my draft?", "Tell us and we fix it. Nothing is signed or recorded until you have read the draft and approved it."],
+];
+
+function Cta({ label = "Start my document", light = false }) {
+  return (
+    <div className="cta-row dp-cta">
+      <Link className="btn btn-call" href={START}>{label}</Link>
+      <a className={`btn ${light ? "btn-paper" : "btn-line"}`} href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
+    </div>
+  );
+}
+
+function Story({ image, kicker, title, children, flip, label }) {
+  return (
+    <section className="dp-story">
+      <div className={`wrap dp-story-in${flip ? " flip" : ""}`}>
+        <div className="dp-story-photo"><Photo image={image} ratio={0.8} /></div>
+        <div className="dp-story-copy">
+          <p className="kicker">{kicker}</p>
+          <h2>{title}</h2>
+          {children}
+          <Cta label={label} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Page() {
+  return (
+    <div className="dp">
+      <section className="dp-hero">
+        <div className="wrap dp-hero-in">
+          <div>
+            <p className="kicker">Deeds and powers of attorney · Florida</p>
+            <h1>Your deed prepared, notarized and recorded. All from your couch.</h1>
+            <p className="lead">Answer a few questions. We type your document, notarize it on a video call and file it with the county clerk. You see your exact price before you pay. No courthouse line.</p>
+            <Cta />
+            <ul className="dp-trust">
+              <li><span className="stars" aria-hidden>★★★★★</span> <strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews</li>
+              <li>Florida commissioned notaries</li>
+              <li>Open 7 days, 8am to 8pm</li>
+            </ul>
+          </div>
+          <div className="dp-hero-photo">
+            <Photo image={IMG.houseKeys} ratio={1.05} priority />
+            <div className="dp-badge"><strong>From $279</strong><span>Complete packages from $429</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="dp-steps">
+        <div className="wrap">
+          <h2>Three steps. One company. Nothing to drive to.</h2>
+          <div className="dp-step-grid">
+            {[
+              [IMG.fountainPen, "We prepare it", "You answer a short set of questions online. We type your answers into the Florida form and send a draft to check."],
+              [IMG.videoCall, "We notarize it", "Sign on a video call from your phone or laptop. Prefer in person? We come to you anywhere in Alachua County."],
+              [IMG.courthouse, "We record it", "We file with the county clerk electronically and email you the stamped, recorded copy."],
+            ].map(([im, t, d], i) => (
+              <div className="dp-step" key={t}>
+                <Photo image={im} ratio={0.62} sizes="(max-width: 900px) 100vw, 33vw" />
+                <span className="dp-step-n" aria-hidden>{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="dp-pricing" id="pricing">
+        <div className="wrap">
+          <p className="kicker">Clear pricing</p>
+          <h2>Pick your document. Save when we handle every step.</h2>
+          <p className="dp-sub">Answer a few quick questions and we show your exact price. Simple documents cost the least.</p>
+          <div className="dp-cards">
+            {PACKAGES.map((p) => (
+              <div className={`dp-card${p.tag ? " is-pick" : ""}`} key={p.name}>
+                {p.tag && <span className="dp-tag">{p.tag}</span>}
+                <h3>{p.name}</h3>
+                <p className="dp-blurb">{p.blurb}</p>
+                <p className="dp-price"><small>from</small> ${p.price} <s>${p.was}</s></p>
+                <p className="dp-save">Complete package. Save ${p.was - p.price} over single steps.</p>
+                <ul>
+                  {p.parts.map(([t, n]) => <li key={t}><span>{t}</span><span>${n}</span></li>)}
+                </ul>
+                <Link className="btn btn-call" href={START}>Get my exact price</Link>
+              </div>
+            ))}
+          </div>
+          <p className="dp-fine">County recording fees are shown before you pay. In person signing in Alachua County is available. Need a notice of commencement, lien release or another document? <Link href="/contact">Ask us for a price</Link>.</p>
+        </div>
+      </section>
+
+      <Story image={IMG.seniorCouple} kicker="Lady Bird deed" title="Stay in charge of your home, and decide who it goes to" label="Start my Lady Bird deed">
+        <p>A Lady Bird deed, also called an enhanced life estate deed, lets you keep full control of your Florida home while you are living and names the people who receive it afterward.</p>
+        <ul className="dp-ticks"><li>You tell us the property and the names</li><li>You read and approve the draft</li><li>We notarize and record it for you</li></ul>
+      </Story>
+      <Story flip image={IMG.houseModel} kicker="Quitclaim deed" title="Add or remove a name on your property" label="Start my quitclaim deed">
+        <p>People use a quitclaim deed after a marriage or divorce, to add a family member, or to move a home into a trust. We prepare it from your details and handle the signing and the filing.</p>
+      </Story>
+      <Story image={IMG.holdingHands} kicker="Power of attorney" title="Give someone you trust the power to help" label="Start my power of attorney">
+        <p>We prepare the document from your answers and notarize it with the two witnesses Florida requires. Online, at home, or at a hospital or care community bedside.</p>
+      </Story>
+
+      <Reviews count={6} />
+
+      <section className="dp-ready">
+        <div className="wrap dp-story-in flip">
+          <div className="dp-story-photo"><Photo image={IMG.reviewingDocs} ratio={0.8} /></div>
+          <div className="dp-story-copy">
+            <h2>Nothing is signed until you say it is right</h2>
+            <ul className="dp-ticks">
+              <li>You see the full price before you pay</li>
+              <li>You read and approve your draft first</li>
+              <li>We check ID and record every signing in our journal</li>
+            </ul>
+            <h3>Have these ready</h3>
+            <p>The property address or a copy of your current deed, the full legal names of everyone involved, and a photo ID for each signer.</p>
+            <Cta />
+          </div>
+        </div>
+      </section>
+
+      <Faq items={faqs} title="Common questions" />
+
+      <section className="dp-final">
+        <div className="wrap">
+          <h2>Start now and be done this week</h2>
+          <p>About ten minutes online, or call and we will walk you through it.</p>
+          <Cta light />
+          <p className="dp-legal">{SITE.name} is not a law firm. We are nonlawyers who prepare documents from the information you provide. We do not give legal advice or choose documents for you.</p>
+        </div>
+      </section>
+    </div>
+  );
+}
