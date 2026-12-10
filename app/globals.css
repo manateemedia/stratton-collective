@@ -534,3 +534,20 @@ body.menu-open .to-top { display: none; }
 .ent-card-photo .photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 
 
+
+/* wide desktop screens: fill more of the window. Phones, tablets and laptops are untouched. */
+@media (min-width: 1400px) {
+  .wrap:not(.narrow):not(.prose) { max-width: min(1840px, 92vw); }
+}
+@media (min-width: 1800px) {
+  html { font-size: 112.5%; }
+  body { font-size: 19px; }
+  .wrap.narrow { max-width: 900px; }
+  .wrap.prose { max-width: 860px; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 128%; }
+  body { font-size: 21.5px; }
+  .wrap.narrow { max-width: 1020px; }
+  .wrap.prose { max-width: 980px; }
+}
