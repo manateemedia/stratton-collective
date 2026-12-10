@@ -14,28 +14,35 @@ export const metadata = {
 const START = "/contact"; // TODO: point at the intake form for each document once the funnel is built
 const PACKAGES = [
   { name: "Lady Bird deed", tag: "Most requested", price: 479, blurb: "Keep full control of your home now. Name who receives it later.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
-  { name: "Quitclaim deed", price: 479, blurb: "Add or remove a name on a Florida property.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
+  { name: "Quitclaim deed", href: "/deeds-and-recording/quitclaim", price: 479, blurb: "Add or remove a name on a Florida property.", parts: [["Prepared from your answers", 279], ["Notarized online", 75], ["Recorded with the county", 125]] },
   { name: "Power of attorney", price: 304, blurb: "Name someone you trust to act for you.", parts: [["Prepared from your answers", 189], ["Notarized online, two witnesses included", 115]] },
 ];
 
 const faqs = [
   ["What is e-recording?", "It is filing your document with the county clerk through a secure electronic system instead of mailing it or waiting in line. The clerk records it and sends back a stamped copy, which we email to you."],
-  ["Can you tell me which deed I need?", "No. We are not attorneys, so we cannot recommend a document or explain how it affects your rights. You choose the document and give us the details, and we prepare it. If you are not sure, speak with a Florida attorney first."],
+  ["Which documents can you prepare and record?", "Quitclaim deeds, Lady Bird deeds and powers of attorney are the most common. We also record notices of commencement, lien releases, satisfactions of mortgage and affidavits. If you do not see yours, ask us."],
+  ["Can you tell me which deed I need?", "No. We are not attorneys, so we cannot recommend a document or explain how it affects your rights. You choose the document and give us the details, and we type them in exactly as you wrote them. If you are not sure, speak with a Florida attorney first."],
+  ["How does payment work?", "You pay a 50% deposit before we start. The balance is due when your draft is ready, before signing."],
   ["Do I have to be in Florida to sign?", "No. If the property is in Florida, you can sign on a video call from anywhere with a phone or computer and a valid photo ID."],
+  ["Do I need to mail you anything?", "Not if you sign online. The document is electronic from start to finish. If you sign on paper, we scan the signed original for the clerk."],
+  ["What ID do I need?", "A current driver license, state ID or passport for each person signing."],
+  ["Who are the witnesses?", "Florida deeds and powers of attorney need two witnesses. We provide them, so you do not have to find anyone."],
+  ["How long does recording take?", "That depends on the county clerk. We submit as soon as your document is signed and send your recorded copy the moment it comes back."],
+  ["What do I get when it is done?", "A copy of your recorded document showing the clerk's stamp, with the official book and page or instrument number."],
   ["What if I only need one step?", "That is fine. You can have us prepare, notarize or record on its own at the single step price."],
-  ["What if I find a mistake in my draft?", "Tell us and we fix it. Nothing is signed or recorded until you have read the draft and approved it."],
+  ["What if I find a mistake in my draft?", "Tell us in writing what should change and we update it. Nothing is signed or recorded until you have read the draft and approved it."],
 ];
 
-function Cta({ label = "Start my document", light = false }) {
+function Cta({ label = "Start my document", light = false, href = START }) {
   return (
     <div className="cta-row dp-cta">
-      <Link className="btn btn-call" href={START}>{label}</Link>
+      <Link className="btn btn-call" href={href}>{label}</Link>
       <a className={`btn ${light ? "btn-paper" : "btn-line"}`} href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
     </div>
   );
 }
 
-function Story({ image, kicker, title, children, flip, label }) {
+function Story({ image, kicker, title, children, flip, label, href }) {
   return (
     <section className="dp-story">
       <div className={`wrap dp-story-in${flip ? " flip" : ""}`}>
@@ -44,7 +51,7 @@ function Story({ image, kicker, title, children, flip, label }) {
           <p className="kicker">{kicker}</p>
           <h2>{title}</h2>
           {children}
-          <Cta label={label} />
+          <Cta label={label} href={href} />
         </div>
       </div>
     </section>
@@ -57,7 +64,6 @@ export default function Page() {
       <section className="dp-hero">
         <div className="wrap dp-hero-in">
           <div>
-            <p className="kicker">Deeds and powers of attorney · Florida</p>
             <h1>Your deed prepared, notarized and recorded. All from your couch.</h1>
             <p className="lead">Answer a few questions. We type your document, notarize it on a video call and file it with the county clerk. You see your exact price before you pay. No courthouse line.</p>
             <Cta light />
@@ -110,7 +116,7 @@ export default function Page() {
                 <ul>
                   {p.parts.map(([t, n]) => <li key={t}><span>{t}</span><span>${n}</span></li>)}
                 </ul>
-                <Link className="btn btn-call" href={START}>Get my exact price</Link>
+                <Link className="btn btn-call" href={p.href || START}>{p.href ? "Start my quitclaim deed" : "Get my exact price"}</Link>
               </div>
             ))}
           </div>
@@ -122,7 +128,7 @@ export default function Page() {
         <p>A Lady Bird deed, also called an enhanced life estate deed, lets you keep full control of your Florida home while you are living and names the people who receive it afterward.</p>
         <ul className="dp-ticks"><li>You tell us the property and the names</li><li>You read and approve the draft</li><li>We notarize and record it for you</li></ul>
       </Story>
-      <Story flip image={IMG.houseModel} kicker="Quitclaim deed" title="Add or remove a name on your property" label="Start my quitclaim deed">
+      <Story flip image={IMG.houseModel} kicker="Quitclaim deed" title="Add or remove a name on your property" label="Start my quitclaim deed" href="/deeds-and-recording/quitclaim">
         <p>People use a quitclaim deed after a marriage or divorce, to add a family member, or to move a home into a trust. We prepare it from your details and handle the signing and the filing.</p>
       </Story>
       <Story image={IMG.holdingHands} kicker="Power of attorney" title="Give someone you trust the power to help" label="Start my power of attorney">
