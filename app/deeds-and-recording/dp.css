@@ -138,3 +138,4 @@
 .qz-type summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 44px; display: flex; align-items: center; }
 .tr-type { display: grid; gap: 6px; font-weight: 600; margin: 10px 0; }
 .tr-type textarea { font: inherit; padding: 12px; border: 2px solid var(--line); border-radius: 10px; }
+.qz .qz-upload { color: #fff; display: inline-flex; flex-direction: row; font-size: 1.05rem; }
