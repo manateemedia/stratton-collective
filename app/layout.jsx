@@ -1,4 +1,5 @@
 import "./globals.css";
+import Analytics from "@/components/Analytics";
 import { SITE } from "@/lib/site";
 import { TOWNS } from "@/lib/towns";
 import { Header, Footer, StickyBook, JsonLd } from "@/components/ui";
@@ -82,6 +83,7 @@ export default function RootLayout({ children }) {
         <BackToTop />
         <JsonLd data={business} />
         <JsonLd data={website} />
+        <Analytics />
       </body>
     </html>
   );
