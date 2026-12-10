@@ -5,6 +5,7 @@ import { quitclaimPdf } from "@/lib/deeds/quitclaim";
 // to our review inbox (the "queue"). Nothing is stored on our servers. Customer payment and release of the
 // clean copy are separate steps that are not built yet.
 const TO = "info@strattoncollective.org";
+const REVIEWERS = [TO, "tara.flnotary@gmail.com"];
 const FROM_DOMAIN = "mail.theatxnotary.com";
 const clean = (v, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -41,7 +42,7 @@ export async function POST(req) {
   ].filter(([, v]) => v);
   const html = `<h2>Quitclaim deed draft to review</h2><p>The draft is attached with a DRAFT watermark. It was filled from the customer's written answers exactly as typed. Reply to this email to reach the customer.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table><h3>Legal description as typed</h3><pre style="white-space:pre-wrap">${esc(f.legal)}</pre>`;
   const ok = await send(key, {
-    from: `${SITE.name} documents <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email,
+    from: `${SITE.name} documents <signups@${FROM_DOMAIN}>`, to: REVIEWERS, reply_to: f.email,
     subject: `Quitclaim deed to review: ${f.name} (${f.county} County)`, html,
     attachments: [{ filename: `DRAFT quitclaim deed ${f.name}.pdf`.replace(/[^\w .-]/g, ""), content: Buffer.from(pdf).toString("base64") }],
   });

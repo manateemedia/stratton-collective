@@ -24,10 +24,10 @@ function People({ list, set }) {
   );
 }
 
-export default function QuitclaimForm() {
-  const [f, setF] = useState({});
-  const [grantors, setGrantors] = useState([blank()]);
-  const [grantees, setGrantees] = useState([blank()]);
+export default function QuitclaimForm({ onComplete, initial }) {
+  const [f, setF] = useState(initial?.f || {});
+  const [grantors, setGrantors] = useState(initial?.grantors || [blank()]);
+  const [grantees, setGrantees] = useState(initial?.grantees || [blank()]);
   const [i, setI] = useState(0);
   const [state, setState] = useState("idle");
   const top = useRef(null);
@@ -68,6 +68,7 @@ export default function QuitclaimForm() {
   useEffect(() => { top.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [i]);
 
   async function submit() {
+    if (onComplete) return onComplete({ ...f, grantors, grantees });
     setState("sending");
     try {
       const r = await fetch("/api/deed-draft", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, grantors, grantees }) });

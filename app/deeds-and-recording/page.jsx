@@ -62,20 +62,27 @@ export default function Page() {
   return (
     <div className="dp">
       <section className="dp-hero">
+        <div className="dp-hero-bg"><Photo image={IMG.houseBlueprint} ratio={0.5} priority sizes="100vw" /></div>
         <div className="wrap dp-hero-in">
           <div>
             <h1>Your deed prepared, notarized and recorded. All from your couch.</h1>
             <p className="lead">Answer a few questions. We type your document, notarize it on a video call and file it with the county clerk. You see your exact price before you pay. No courthouse line.</p>
-            <Cta />
+            <Cta light />
             <ul className="dp-trust">
               <li><span className="stars" aria-hidden>★★★★★</span> <strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews</li>
               <li>Florida commissioned notaries</li>
               <li>Open 7 days, 8am to 8pm</li>
             </ul>
           </div>
-          <div className="dp-hero-photo">
-            <Photo image={IMG.livingRoom} ratio={1.05} priority />
-            <div className="dp-badge"><strong>From $189</strong><span>Start to finish from $304</span></div>
+          <div className="dp-pick">
+            <p className="dp-pick-h">What do you need?</p>
+            {PACKAGES.map((p) => (
+              <Link key={p.name} href={p.href || "#pricing"} className="dp-pick-row">
+                <span><strong>{p.name}</strong><small>{p.blurb}</small></span>
+                <span className="dp-pick-price">from ${p.price}</span>
+              </Link>
+            ))}
+            <Link href="/contact" className="dp-pick-more">Something else? Ask us</Link>
           </div>
         </div>
       </section>
