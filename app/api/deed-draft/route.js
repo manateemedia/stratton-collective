@@ -9,7 +9,7 @@ const REVIEWERS = [TO, "tara.flnotary@gmail.com"];
 const FROM_DOMAIN = "mail.theatxnotary.com";
 const clean = (v, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const party = (v) => (Array.isArray(v) ? v.slice(0, 6).map((p) => ({ name: clean(p?.name, 160), address: clean(p?.address, 240) })).filter((p) => p.name && p.address) : []);
+const party = (v) => (Array.isArray(v) ? v.slice(0, 6).map((p) => ({ name: clean(p?.name, 160), address: clean(p?.address, 240), agent: p?.byAgent ? clean(p?.agent, 160) : "" })).filter((p) => p.name && p.address) : []);
 
 async function send(key, body) {
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -28,23 +28,29 @@ export async function POST(req) {
     consideration: clean(d.consideration, 20).replace(/[^0-9.,]/g, ""), mortgage: clean(d.mortgage, 20), notes: clean(d.notes, 2000),
     signing: clean(d.signing, 40), haveDeed: clean(d.haveDeed, 10),
   };
-  if (!f.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) || f.phone.length < 7 || !f.county || !f.legal || !f.grantors.length || !f.grantees.length || !f.consideration || !d.consent) {
+  const m = typeof d.legalPhoto === "string" && d.legalPhoto.length < 4_000_000 ? d.legalPhoto.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/) : null;
+  const photo = m ? m[1] : "";
+  if (!f.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) || f.phone.length < 7 || !f.county || (!f.legal && !photo) || !f.grantors.length || !f.grantees.length || !f.consideration || !d.consent) {
     return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
   const key = process.env.RESEND_API_KEY || process.env.resend_api_key;
-  if (!key) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
+  if (!key) {
+    // Preview builds have no email key. Accept the answers so the form can be tried end to end.
+    if (process.env.VERCEL_ENV !== "production") return Response.json({ ok: true, preview: true });
+    return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
+  }
 
   const pdf = await quitclaimPdf({ ...f, returnName: f.grantees[0].name, returnAddress: f.grantees[0].address }, { draft: true });
   const rows = [
     ["Customer", f.name], ["Email", f.email], ["Phone", f.phone], ["County", f.county], ["Property address", f.propertyAddress], ["Parcel number", f.parcel],
-    ["Current owners (grantors)", f.grantors.map((p) => `${p.name}, ${p.address}`).join(" | ")], ["Receiving (grantees)", f.grantees.map((p) => `${p.name}, ${p.address}`).join(" | ")],
+    ["Current owners (grantors)", f.grantors.map((p) => `${p.name}, ${p.address}${p.agent ? ` (signing under power of attorney: ${p.agent})` : ""}`).join(" | ")], ["Receiving (grantees)", f.grantees.map((p) => `${p.name}, ${p.address}`).join(" | ")],
     ["Wording after grantee names", f.vesting], ["Amount paid", `$${f.consideration}`], ["Mortgage on the property", f.mortgage], ["Has a copy of the current deed", f.haveDeed], ["How they want to sign", f.signing], ["Notes", f.notes],
   ].filter(([, v]) => v);
-  const html = `<h2>Quitclaim deed draft to review</h2><p>The draft is attached with a DRAFT watermark. It was filled from the customer's written answers exactly as typed. Reply to this email to reach the customer.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table><h3>Legal description as typed</h3><pre style="white-space:pre-wrap">${esc(f.legal)}</pre>`;
+  const html = `<h2>Quitclaim deed draft to review</h2><p>The draft is attached with a DRAFT watermark. It was filled from the customer's written answers exactly as typed. Reply to this email to reach the customer.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>${f.legal ? `<h3>Legal description as typed</h3><pre style="white-space:pre-wrap">${esc(f.legal)}</pre>` : "<h3>Legal description</h3><p>The customer sent a photo (attached). Type it into the deed from the photo.</p>"}`;
   const ok = await send(key, {
     from: `${SITE.name} documents <signups@${FROM_DOMAIN}>`, to: REVIEWERS, reply_to: f.email,
     subject: `Quitclaim deed to review: ${f.name} (${f.county} County)`, html,
-    attachments: [{ filename: `DRAFT quitclaim deed ${f.name}.pdf`.replace(/[^\w .-]/g, ""), content: Buffer.from(pdf).toString("base64") }],
+    attachments: [{ filename: `DRAFT quitclaim deed ${f.name}.pdf`.replace(/[^\w .-]/g, ""), content: Buffer.from(pdf).toString("base64") }, ...(photo ? [{ filename: "legal-description-photo.jpg", content: photo }] : [])],
   });
   if (!ok) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
   await send(key, {

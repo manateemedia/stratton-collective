@@ -121,3 +121,20 @@
 .tr-log { margin-top: 28px; background: var(--mist); border-radius: 12px; padding: 20px 24px; }
 .tr-log ol { margin: 8px 0 0; padding-left: 20px; }
 .tr .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.qz select.qz-input { background: #fff; appearance: auto; }
+.qz-addr { position: relative; display: block; }
+.qz-addr input { width: 100%; }
+.qz-sugg { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 18px 40px -18px rgba(20,30,70,.45); display: grid; overflow: hidden; }
+.qz-sugg button { text-align: left; font: inherit; padding: 12px 14px; min-height: 46px; background: #fff; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--text); }
+.qz-sugg button:hover, .qz-sugg button:focus { background: var(--mist); }
+.qz-sub { font-weight: 700; color: var(--ink-deep); margin: 6px 0 0 !important; }
+.qz-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qz-pair .qz-choice { font-size: 1rem; padding: 12px 14px; }
+@media (max-width: 560px) { .qz-pair { grid-template-columns: 1fr; } }
+.qz-legal { display: grid; gap: 14px; justify-items: start; }
+.qz-upload { cursor: pointer; min-height: 56px; }
+.qz-photo { max-width: 100%; max-height: 320px; border: 1px solid var(--line); border-radius: 8px; }
+.qz-type { width: 100%; }
+.qz-type summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 44px; display: flex; align-items: center; }
+.tr-type { display: grid; gap: 6px; font-weight: 600; margin: 10px 0; }
+.tr-type textarea { font: inherit; padding: 12px; border: 2px solid var(--line); border-radius: 10px; }

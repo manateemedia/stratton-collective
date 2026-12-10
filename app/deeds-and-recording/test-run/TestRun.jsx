@@ -26,7 +26,7 @@ function Draft({ order, final }) {
   const [err, setErr] = useState(false);
   useEffect(() => {
     let u; setErr(false); setUrl("");
-    fetch("/api/deed-preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, final }) })
+    fetch("/api/deed-preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, legalPhoto: undefined, final }) })
       .then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { u = URL.createObjectURL(b); setUrl(u); }).catch(() => setErr(true));
     return () => u && URL.revokeObjectURL(u);
   }, [order, final]);
@@ -43,6 +43,7 @@ export default function TestRun() {
   const [which, setWhich] = useState(0);
   const [fix, setFix] = useState("");
   const [notary, setNotary] = useState("");
+  const [legalText, setLegalText] = useState("");
   if (!s) return null;
   const o = s.order;
   const fl = o ? fields(o) : [];
@@ -62,8 +63,10 @@ export default function TestRun() {
         <p>Deposit paid. The customer's answers are already in the form. Check for clerical errors, then send it to the customer.</p>
         {s.change && (<div className="tr-change"><strong>The customer asked for a change</strong><p>Reason: {s.change.reason}</p><p>Field: {fl[s.change.which]?.label}</p><p>Their wording: “{s.change.fix}”</p>{s.change.note && <p>Note: {s.change.note}</p>}
           <button className="btn btn-ink" onClick={() => save({ order: fl[s.change.which].set(s.change.fix), change: null, note: `Team applied the customer's wording to "${fl[s.change.which].label}".` })}>Put their wording into the document</button></div>)}
+        {o.legalPhoto && !o.legal && (<div className="tr-change"><strong>The customer sent a photo of the legal description</strong><img className="qz-photo" src={o.legalPhoto} alt="Customer photo of the legal description" /><label className="tr-type">Type it exactly as shown<textarea rows={5} value={legalText} onChange={(e) => setLegalText(e.target.value)} /></label>
+          <button className="btn btn-ink" disabled={!legalText.trim()} onClick={() => save({ order: { ...o, legal: legalText.trim() }, note: "Team typed the legal description from the customer's photo." })}>Put it into the document</button></div>)}
         <Draft order={o} />
-        <div className="cta-row"><button className="btn btn-call" disabled={!!s.change} onClick={() => save({ stage: 3, note: "Team approved the draft and sent it to the customer." })}>Approve and send to customer</button></div></div>)}
+        <div className="cta-row"><button className="btn btn-call" disabled={!!s.change || (o.legalPhoto && !o.legal)} onClick={() => save({ stage: 3, note: "Team approved the draft and sent it to the customer." })}>Approve and send to customer</button></div></div>)}
 
       {s.stage === 3 && (<div className="qz-card"><h2>Your draft is ready, {o.name}</h2><p>Read it carefully. If everything is right, approve it. If anything is wrong, tell us exactly what it should say.</p>
         <Draft order={o} />
