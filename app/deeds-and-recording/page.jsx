@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Photo, Reviews, Faq, PhoneIcon } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import PriceBuilder from "./PriceBuilder";
 import "./dp.css";
 
 // PREVIEW: not linked from the menu, not in the sitemap, hidden from search until pricing and wording are final.
@@ -87,6 +88,14 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="dp-creds" aria-label="Credentials">
+        <div className="wrap dp-creds-in">
+          <div><strong>FALDP certified document preparers</strong><span>Certified by the Florida Association of Legal Document Preparers, a statewide trade association.</span></div>
+          <div><strong>Florida commissioned notaries</strong><span>Every signing is handled by a notary commissioned by the State of Florida.</span></div>
+          <div><strong>{SITE.rating} stars on Google</strong><span>From {SITE.reviewCount} client reviews.</span></div>
+        </div>
+      </section>
+
       <section className="dp-steps">
         <div className="wrap">
           <h2>Three steps. One company. Nothing to drive to.</h2>
@@ -128,6 +137,14 @@ export default function Page() {
             ))}
           </div>
           <p className="dp-fine">County recording fees are shown before you pay. In person signing in Alachua County is available. Need a notice of commencement, lien release or another document? <Link href="/contact">Ask us for a price</Link>.</p>
+        </div>
+      </section>
+
+      <section className="dp-build" id="build">
+        <div className="wrap">
+          <h2>Build your price</h2>
+          <p className="dp-sub-dark">Pick what you need and see your total. No surprises later.</p>
+          <PriceBuilder />
         </div>
       </section>
 

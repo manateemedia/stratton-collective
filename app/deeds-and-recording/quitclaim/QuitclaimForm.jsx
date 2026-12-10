@@ -3,62 +3,25 @@ import { useEffect, useRef, useState } from "react";
 import "@/components/account-form.css";
 
 const blank = () => ({ name: "", address: "" });
-const filled = (list) => list.length > 0 && list.every((p) => p.name.trim() && p.address.trim() && (!p.byAgent || (p.agent || "").trim()));
+
 
 const COUNTIES = "Alachua,Baker,Bay,Bradford,Brevard,Broward,Calhoun,Charlotte,Citrus,Clay,Collier,Columbia,DeSoto,Dixie,Duval,Escambia,Flagler,Franklin,Gadsden,Gilchrist,Glades,Gulf,Hamilton,Hardee,Hendry,Hernando,Highlands,Hillsborough,Holmes,Indian River,Jackson,Jefferson,Lafayette,Lake,Lee,Leon,Levy,Liberty,Madison,Manatee,Marion,Martin,Miami-Dade,Monroe,Nassau,Okaloosa,Okeechobee,Orange,Osceola,Palm Beach,Pasco,Pinellas,Polk,Putnam,St. Johns,St. Lucie,Santa Rosa,Sarasota,Seminole,Sumter,Suwannee,Taylor,Union,Volusia,Wakulla,Walton,Washington".split(",");
 
-// Address suggestions from Google Places when NEXT_PUBLIC_GOOGLE_MAPS_KEY is set in Vercel. Without the key this is
-// a plain text box. The typed text is always kept, so the form works even if Google is slow or blocked.
-const GKEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
-let placesReady;
-function loadPlaces() {
-  if (!GKEY || typeof window === "undefined") return Promise.reject();
-  if (!placesReady) {
-    placesReady = new Promise((ok, fail) => {
-      const el = document.createElement("script");
-      el.src = `https://maps.googleapis.com/maps/api/js?key=${GKEY}&loading=async&libraries=places&v=weekly`;
-      el.async = true;
-      el.onload = async () => { try { ok(await window.google.maps.importLibrary("places")); } catch (e) { fail(e); } };
-      el.onerror = fail;
-      document.head.appendChild(el);
-    });
-  }
-  return placesReady;
-}
+const STATES = "AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY".split(",");
+const compose = (a) => (a.street && a.city && a.zip ? `${a.street.trim()}, ${a.city.trim()}, ${a.state || "FL"} ${a.zip.trim()}` : "");
+const addrOk = (a) => !!a?.street?.trim() && !!a?.city?.trim() && /^\d{5}(-\d{4})?$/.test((a?.zip || "").trim());
 
-function AddressInput({ value, onChange, florida = false, ...props }) {
-  const [list, setList] = useState([]);
-  const [open, setOpen] = useState(false);
-  const timer = useRef(null);
-  function type(v) {
-    onChange(v);
-    clearTimeout(timer.current);
-    if (!GKEY || v.trim().length < 4) { setList([]); return; }
-    timer.current = setTimeout(async () => {
-      try {
-        const places = await loadPlaces();
-        const req = { input: v, includedRegionCodes: ["us"], includedPrimaryTypes: ["street_address", "premise", "subpremise"] };
-        if (florida) req.locationRestriction = { west: -87.7, south: 24.3, east: -79.9, north: 31.1 };
-        const { suggestions } = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions(req);
-        const out = (suggestions || []).map((x) => x.placePrediction).filter(Boolean).slice(0, 5);
-        setList(out); setOpen(out.length > 0);
-      } catch { setList([]); }
-    }, 250);
-  }
-  async function pick(pred) {
-    setOpen(false);
-    onChange(pred.text.text.replace(/, USA$/, ""));
-    try { const place = pred.toPlace(); await place.fetchFields({ fields: ["formattedAddress"] }); if (place.formattedAddress) onChange(place.formattedAddress.replace(/, USA$/, "")); } catch {}
-  }
+// Street, city, state and zip in separate boxes so every address comes in complete.
+function AddressFields({ value = {}, onChange, lockState = false, showErr = false, focus = false }) {
+  const up = (k, v) => { const n = { state: "FL", ...value, [k]: v }; onChange({ ...n, address: compose(n) }); };
+  const zipBad = (showErr || (value.zip || "").length >= 5) && !/^\d{5}(-\d{4})?$/.test((value.zip || "").trim());
   return (
-    <span className="qz-addr">
-      <input value={value} onChange={(e) => type(e.target.value)} onBlur={() => setTimeout(() => setOpen(false), 180)} onFocus={() => setOpen(list.length > 0)} autoComplete={GKEY ? "off" : "street-address"} {...props} />
-      {open && (
-        <span className="qz-sugg" role="listbox">
-          {list.map((x, n) => <button type="button" role="option" aria-selected="false" key={n} onMouseDown={(e) => { e.preventDefault(); pick(x); }}>{x.text.text.replace(/, USA$/, "")}</button>)}
-        </span>
-      )}
-    </span>
+    <div className="qz-addr-grid">
+      <label className="qz-a-street">Street address<input value={value.street || ""} onChange={(e) => up("street", e.target.value)} autoComplete="address-line1" autoFocus={focus} aria-invalid={showErr && !value.street?.trim()} /></label>
+      <label className="qz-a-city">City<input value={value.city || ""} onChange={(e) => up("city", e.target.value)} autoComplete="address-level2" aria-invalid={showErr && !value.city?.trim()} /></label>
+      <label className="qz-a-state">State{lockState ? <input value="FL" readOnly tabIndex={-1} /> : <select value={value.state || "FL"} onChange={(e) => up("state", e.target.value)} autoComplete="address-level1">{STATES.map((x) => <option key={x}>{x}</option>)}</select>}</label>
+      <label className="qz-a-zip">Zip code<input value={value.zip || ""} onChange={(e) => up("zip", e.target.value)} inputMode="numeric" maxLength={10} autoComplete="postal-code" aria-invalid={zipBad} />{zipBad && <span className="qz-err" role="alert">Enter a 5 digit zip code.</span>}</label>
+    </div>
   );
 }
 
@@ -127,23 +90,27 @@ function shrink(file) {
   });
 }
 
-function People({ list, set, poa = false }) {
-  const up = (i, k, v) => set(list.map((p, j) => (j === i ? { ...p, [k]: v } : p)));
+function People({ list, set, poa = false, property, showErr = false }) {
+  const up = (i, patch) => set(list.map((p, j) => (j === i ? { ...p, ...patch } : p)));
   return (
     <div className="qz-people">
       {list.map((p, i) => (
         <div className="qz-person" key={i}>
           {list.length > 1 && <p className="qz-count">Person {i + 1}</p>}
-          <label>Full legal name<input value={p.name} onChange={(e) => up(i, "name", e.target.value)} autoFocus={i === 0} /></label>
-          <label>Mailing address<AddressInput value={p.address} onChange={(v) => up(i, "address", v)} placeholder="Start typing the address" /></label>
+          <label>Full legal name<input value={p.name} onChange={(e) => up(i, { name: e.target.value })} autoFocus={i === 0} aria-invalid={showErr && !p.name.trim()} /></label>
+          <p className="qz-sub">Mailing address</p>
+          {property?.address && (
+            <label className="qz-same"><input type="checkbox" checked={!!p.same} onChange={(e) => up(i, e.target.checked ? { same: true, street: property.street, city: property.city, state: "FL", zip: property.zip, address: property.address } : { same: false })} /><span>Same as the property address</span></label>
+          )}
+          {p.same ? <p className="qz-same-addr">{p.address}</p> : <AddressFields value={p} onChange={(a) => up(i, a)} showErr={showErr} />}
           {poa && (
             <>
               <p className="qz-sub">Who will sign for this owner?</p>
               <div className="qz-pair">
-                <button type="button" className={`qz-choice${!p.byAgent ? " is-on" : ""}`} onClick={() => up(i, "byAgent", false)}>The owner will sign</button>
-                <button type="button" className={`qz-choice${p.byAgent ? " is-on" : ""}`} onClick={() => up(i, "byAgent", true)}>Someone with power of attorney</button>
+                <button type="button" className={`qz-choice${!p.byAgent ? " is-on" : ""}`} onClick={() => up(i, { byAgent: false })}>The owner will sign</button>
+                <button type="button" className={`qz-choice${p.byAgent ? " is-on" : ""}`} onClick={() => up(i, { byAgent: true })}>Someone with power of attorney</button>
               </div>
-              {p.byAgent && <label>Full legal name of the person signing under the power of attorney<input value={p.agent || ""} onChange={(e) => up(i, "agent", e.target.value)} /></label>}
+              {p.byAgent && <label>Full legal name of the person signing under the power of attorney<input value={p.agent || ""} onChange={(e) => up(i, { agent: e.target.value })} /></label>}
             </>
           )}
         </div>
@@ -155,6 +122,8 @@ function People({ list, set, poa = false }) {
     </div>
   );
 }
+
+const filled = (list) => list.length > 0 && list.every((p) => p.name.trim() && (p.same ? !!p.address : addrOk(p)) && (!p.byAgent || (p.agent || "").trim()));
 
 export default function QuitclaimForm({ onComplete, initial }) {
   const [f, setF] = useState(initial?.f || {});
@@ -180,7 +149,7 @@ export default function QuitclaimForm({ onComplete, initial }) {
   const phoneOk = digits.length === 10 && !/^[01]/.test(digits) && !/^(\d)\1{9}$/.test(digits);
   const steps = [
     { q: "Which Florida county is the property in?", ok: () => !!f.county, body: () => <CountyPicker value={f.county} onChange={(v) => set("county", v)} /> },
-    { q: "What is the property's street address?", ok: () => !!f.propertyAddress?.trim(), body: () => <AddressInput florida className="qz-input" autoFocus value={f.propertyAddress || ""} onChange={(v) => set("propertyAddress", v)} placeholder="Start typing the address" /> },
+    { q: "What is the property's address?", ok: () => addrOk(f.prop), body: () => <AddressFields focus lockState value={f.prop} onChange={(a) => setF((x) => ({ ...x, prop: a, propertyAddress: a.address }))} showErr={tried} /> },
     { q: "What is the parcel number?", hint: "It is on your property tax bill and the county property appraiser's website. You can skip this if you do not have it.", optional: true, has: () => !!f.parcel?.trim(), body: () => input("parcel") },
     { q: "Do you have a copy of the current deed?", ok: () => !!f.haveDeed, body: () => choice("haveDeed", ["Yes", "No"]) },
     { q: "Show us the legal description from your current deed", hint: "This is not the street address. It is the paragraph on your deed that describes the land, often starting with a lot and block number. A clear photo is the easiest way.", ok: () => !!f.legalPhoto || !!f.legal?.trim(), body: () => (
@@ -195,8 +164,8 @@ export default function QuitclaimForm({ onComplete, initial }) {
         <details className="qz-type"><summary>Or type it instead</summary><textarea className="qz-input" rows={6} value={f.legal || ""} onChange={(e) => set("legal", e.target.value)} placeholder="Copy it word for word." /></details>
       </div>
     ) },
-    { q: "Who owns the property now?", hint: "List everyone named as an owner on the current deed. If someone holds a power of attorney for an owner and will sign for them, choose that under the owner.", ok: () => filled(grantors), body: () => <People list={grantors} set={setGrantors} poa /> },
-    { q: "Who should be on the new deed?", hint: "Every person or entity who will hold the property after this deed.", ok: () => filled(grantees), body: () => <People list={grantees} set={setGrantees} /> },
+    { q: "Who owns the property now?", hint: "List everyone named as an owner on the current deed. If someone holds a power of attorney for an owner and will sign for them, choose that under the owner.", ok: () => filled(grantors), body: () => <People list={grantors} set={setGrantors} poa property={f.prop} showErr={tried} /> },
+    { q: "Who should be on the new deed?", hint: "Every person or entity who will hold the property after this deed.", ok: () => filled(grantees), body: () => <People list={grantees} set={setGrantees} property={f.prop} showErr={tried} /> },
     { q: "Do you want the deed to say how the new owners will hold the property?", hint: "Some deeds add a short phrase after the new owners' names, for example \u201ca married couple\u201d or \u201cas joint tenants with rights of survivorship\u201d. If you want a phrase, type it exactly as it should appear. We cannot tell you which wording to use, so ask a Florida attorney if you are unsure. Most people can skip this.", optional: true, has: () => !!f.vesting?.trim(), body: () => input("vesting") },
     { q: "How much is being paid for the transfer, in dollars?", hint: "General information: many deeds between family members state a small amount such as $10. The Florida Department of Revenue says a deed that states \u201c$10 or other good and valuable consideration\u201d owes the minimum documentary stamp tax of 70 cents. If money is really changing hands, or the property has a mortgage, the tax can be higher. We cannot tell you what amount to enter.", ok: () => /\d/.test(f.consideration || ""), body: () => input("consideration", { inputMode: "decimal", placeholder: "$" }) },
     { q: "Is there a mortgage on the property?", ok: () => !!f.mortgage, body: () => choice("mortgage", ["No", "Yes", "Not sure"]) },
@@ -211,7 +180,7 @@ export default function QuitclaimForm({ onComplete, initial }) {
   ];
   const last = i === steps.length;
   const step = steps[i];
-  const canNext = last ? !!f.consent : step.optional || step.ok();
+  const canNext = last ? !!f.consent && !!f.terms : step.optional || step.ok();
 
   useEffect(() => { top.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); setTried(false); setCam(false); }, [i]);
 
@@ -229,7 +198,7 @@ export default function QuitclaimForm({ onComplete, initial }) {
   if (state === "done" || state === "preview") return (
     <div className="fa-done" role="status">
       <h2>We have your answers</h2>
-      <p>We are preparing your draft now and will email it to you to review. Nothing is signed or recorded until you approve it.</p>
+      <p>We sent a confirmation to your email. We are preparing your quitclaim deed now and will have your draft back to you within 24 hours most of the time, and 48 hours at the most. Nothing is signed or recorded until you approve it.</p>
       {state === "preview" && <p className="fa-note">Preview site: your answers were accepted, but emails only send from the live site.</p>}
     </div>
   );
@@ -252,7 +221,11 @@ export default function QuitclaimForm({ onComplete, initial }) {
             <input type="checkbox" checked={!!f.consent} onChange={(e) => set("consent", e.target.checked)} />
             <span>I understand Stratton Collective is not a law firm and its staff are not attorneys. They cannot give me legal advice or tell me which document to use. I chose a quitclaim deed myself, and they will type my answers into the form exactly as I wrote them.</span>
           </label>
-          {tried && !f.consent && <p className="qz-err" role="alert">Please tick the box above to continue.</p>}
+          <label className="fa-consent">
+            <input type="checkbox" checked={!!f.terms} onChange={(e) => set("terms", e.target.checked)} />
+            <span>I have read and agree to the <a href="/deeds-and-recording/terms" target="_blank" rel="noopener">Terms and Service Agreement</a>.</span>
+          </label>
+          {tried && !(f.consent && f.terms) && <p className="qz-err" role="alert">Please tick both boxes to continue.</p>}
           {state === "error" && <p className="fa-error" role="alert">Something went wrong sending your answers. Please call or text (352) 443-6272.</p>}
         </div>
       ) : (

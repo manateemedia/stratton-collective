@@ -30,7 +30,7 @@ export async function POST(req) {
   };
   const m = typeof d.legalPhoto === "string" && d.legalPhoto.length < 4_000_000 ? d.legalPhoto.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/) : null;
   const photo = m ? m[1] : "";
-  if (!f.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) || f.phone.length < 7 || !f.county || (!f.legal && !photo) || !f.grantors.length || !f.grantees.length || !f.consideration || !d.consent) {
+  if (!f.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) || f.phone.length < 7 || !f.county || (!f.legal && !photo) || !f.grantors.length || !f.grantees.length || !f.consideration || !d.consent || !d.terms) {
     return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
   const key = process.env.RESEND_API_KEY || process.env.resend_api_key;
@@ -54,8 +54,8 @@ export async function POST(req) {
   });
   if (!ok) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
   await send(key, {
-    from: `${SITE.name} <hello@${FROM_DOMAIN}>`, to: [f.email], reply_to: TO, subject: "We received your quitclaim deed answers",
-    html: `<p>Hi ${esc(f.name)},</p><p>Thank you. We received your answers for a quitclaim deed in ${esc(f.county)} County. We are preparing your draft from exactly what you wrote and will email it to you to review.</p><p>${esc(SITE.name)} is not a law firm and does not give legal advice.</p><p>${esc(SITE.name)}<br>${SITE.phone}</p>`,
+    from: `${SITE.name} <hello@${FROM_DOMAIN}>`, to: [f.email], reply_to: TO, subject: "We received your quitclaim deed answers. Your draft is on the way",
+    html: `<p>Hi ${esc(f.name)},</p><p>We received your answers for your quitclaim deed in ${esc(f.county)} County. Thank you.</p><p>We are preparing your document now, typed from exactly what you wrote. You will have your draft back within 24 hours most of the time, and 48 hours at the most. We will email it to you to review, and nothing is signed or recorded until you approve it.</p><p>Questions? Reply to this email or call or text ${SITE.phone}.</p><p>${esc(SITE.name)} is not a law firm and does not give legal advice.</p><p>${esc(SITE.name)}</p>`,
   });
   return Response.json({ ok: true });
 }
