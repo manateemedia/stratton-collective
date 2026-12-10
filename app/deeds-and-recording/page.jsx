@@ -90,7 +90,7 @@ export default function Page() {
 
       <section className="dp-creds" aria-label="Credentials">
         <div className="wrap dp-creds-in">
-          <div><strong>FALDP certified document preparers</strong><span>Certified by the Florida Association of Legal Document Preparers, a statewide trade association.</span></div>
+          <div className="dp-cred-logo"><img src="/faldp-logo.jpg" alt="Florida Association of Legal Document Preparers logo" width={72} height={72} loading="lazy" /><span><strong>FALDP certified document preparers</strong><span>Certified by the Florida Association of Legal Document Preparers, a statewide trade association.</span></span></div>
           <div><strong>Florida commissioned notaries</strong><span>Every signing is handled by a notary commissioned by the State of Florida.</span></div>
           <div><strong>{SITE.rating} stars on Google</strong><span>From {SITE.reviewCount} client reviews.</span></div>
         </div>
