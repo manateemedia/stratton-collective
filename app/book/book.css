@@ -124,3 +124,32 @@
 .bk-card { border: 1px solid #f0d9c8; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); text-align: left; }
 .bk-save, .bk-save-done { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .10); border-radius: 22px; }
 .bk-cal { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); }
+
+/* Regular Stratton Collective look: ?s=brand. Used by Facebook posts in the website branding, so the page
+   matches the post (navy, brass, seal red, Libre Caslon Text). No gators, no orange. */
+.bk-brand { background: var(--mist); border-top: 4px solid var(--brass); padding: 64px 0 56px; color: var(--text); }
+.bk-brand .bk-kicker { font-family: var(--sans); font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); transform: none; text-shadow: none; margin-bottom: 14px; }
+.bk-brand .bk-h1 { font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 4rem); color: var(--ink-deep); text-shadow: none; line-height: 1.08; margin: 0 0 16px; letter-spacing: -0.01em; }
+.bk-brand .bk-h1 em { font-style: normal; color: var(--seal); display: block; }
+.bk-brand .bk-lead { color: var(--text); font-weight: 400; font-size: 1.2rem; max-width: 560px; }
+.bk-brand .bk-btn, .bk-brandpage .bk-btn { border: 2px solid var(--ink-deep); box-shadow: none; border-radius: 8px; font-weight: 700; }
+.bk-brandpage .bk-btn-main { background: var(--seal); border-color: var(--seal); color: #fff; }
+.bk-brandpage .bk-btn-call { background: #fff; color: var(--ink-deep); }
+.bk-brandpage .bk-btn-text { background: var(--ink-deep); color: #fff; }
+.bk-brand .bk-later a { color: var(--ink); }
+.bk-brand .bk-chips li { background: #fff; border: 1px solid var(--line); color: var(--ink-deep); font-weight: 600; }
+.bk-brand .bk-stars { border: 1px solid var(--line); color: var(--ink-deep); background: #fff; }
+.bk-brandpage .bk-stars span, .bk-brandpage .bk-rev-stars, .bk-brandpage .bk-rev-headstars { color: var(--brass); }
+.bk-brandpage .bk-reviews { background: #fff; }
+.bk-brandpage .bk-rev-score, .bk-brandpage .bk-h2, .bk-brandpage .bk-card-h, .bk-brandpage .bk-save-h { font-family: var(--serif); color: var(--ink-deep) !important; }
+.bk-brandpage .bk-rev-head, .bk-brandpage .bk-rev figcaption { color: var(--ink-deep); }
+.bk-brandpage .bk-rev-av { background: var(--ink); }
+.bk-brandpage .bk-rev-more a, .bk-brandpage .bk-card a { color: var(--seal); }
+.bk-brandpage .bk-tabs { background: var(--mist); border-radius: 8px; }
+.bk-brandpage .bk-tabs button { border-radius: 6px; color: var(--ink-deep); }
+.bk-brandpage .bk-tabs button.on { background: var(--ink-deep); color: #fff; }
+.bk-brandpage .bk-cal, .bk-brandpage .bk-save, .bk-brandpage .bk-save-done { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.bk-brandpage .bk-save label { color: var(--ink-deep); }
+.bk-brandpage .bk-save input { border: 1px solid #b9bdd0; border-radius: 6px; }
+.bk-brandpage .bk-band { background: var(--mist); }
+.bk-brandpage .bk-card { border: 1px solid var(--line); border-radius: 12px; }

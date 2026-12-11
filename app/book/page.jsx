@@ -50,12 +50,15 @@ const Teeth = ({ where }) => (
 const HERO = {
   chomp: { cls: "bk-chomp", kicker: "Hey Gainesville, need a notary?", h1: <><span>Chomp.</span> <em>Stamp.</em> <span>Done.</span></>, lead: "Mobile and online notary in Gainesville. We come to your home, office or hospital room, or meet you on video in minutes." },
   swamp: { cls: "bk-swamp", kicker: "Gainesville, we come to you", h1: <>Fastest stamp <em>in the swamp</em></>, lead: "Mobile and online notary in Gainesville and all of Alachua County. We come to your home, office or hospital room, or meet you on video in minutes." },
+  brand: { cls: "bk-brand", kicker: "Mobile and online notary, Gainesville FL", h1: <>Notarized today, <em>wherever you are.</em></>, lead: "We come to your home, office or hospital room, or meet you on video in minutes. Open 7 days, 6am to 10pm." },
   later: { cls: "bk-later-hero", kicker: "Later, gator?", h1: <>Nope. <em>Notarized today.</em></>, lead: "Snappy service, no bite. We come to you anywhere around Gainesville, or meet you on video in minutes." },
 };
 
 export default async function Page({ searchParams }) {
   const sp = (await searchParams) || {};
-  const s = STICKERS[sp.s] ? sp.s : "chomp";
+  // ?s=brand is the regular Stratton Collective look, for posts in the website branding (no gators).
+  const s = sp.s === "brand" ? "brand" : STICKERS[sp.s] ? sp.s : "chomp";
+  const brand = s === "brand";
   const h = HERO[s];
   const body = (
     <>
@@ -78,7 +81,7 @@ export default async function Page({ searchParams }) {
     </>
   );
   return (
-    <div className="bk">
+    <div className={brand ? "bk bk-brandpage" : "bk"}>
       <ScanPing />
       <section className={`bk-hero ${h.cls}`}>
         {s === "swamp" && <><div className="bk-art bk-moon" /><Floater /><div className="bk-art bk-waterline" /></>}
@@ -133,7 +136,7 @@ export default async function Page({ searchParams }) {
       </section>
 
       <section className="wrap bk-foot">
-        <p className="bk-hand">thanks for stopping by! 🐊</p>
+        {!brand && <p className="bk-hand">thanks for stopping by! 🐊</p>}
         <Link href="/" className="bk-more">See everything we do at strattoncollective.org</Link>
       </section>
     </div>

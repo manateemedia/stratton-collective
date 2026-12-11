@@ -34,7 +34,8 @@ export async function POST(req) {
   const key = process.env.RESEND_API_KEY || process.env.resend_api_key;
   if (!key) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
 
-  const html = infoEmail({ name, sticker });
+  const plain = clean(d.s, 20) === "brand";
+  const html = infoEmail({ name, sticker, plain });
 
   const sentToVisitor = maybeSpam ? true : await send(key, {
     from: `${SITE.name} <hello@${FROM_DOMAIN}>`,
@@ -45,14 +46,14 @@ export async function POST(req) {
     attachments: [{ filename: "stratton-collective.vcf", content: Buffer.from(vcard()).toString("base64") }],
   });
 
-  const rows = [["Email", email], ["Name", name], ["Phone", phone], ["Needs", need], ["Sticker scanned", sticker ? STICKERS[sticker] : "Unknown (typed the link)"], ["Came from", "QR sticker page (/book), Save for later"]]
+  const rows = [["Email", email], ["Name", name], ["Phone", phone], ["Needs", need], ["Sticker scanned", plain ? "None (came from a Facebook post)" : sticker ? STICKERS[sticker] : "Unknown (typed the link)"], ["Came from", "QR sticker page (/book), Save for later"]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   await send(key, {
     from: `Gainesville leads <signups@${FROM_DOMAIN}>`,
     to: [TO, ...(SITE.leadCopyTo || [])],
     reply_to: email,
-    subject: `${maybeSpam ? "[Possible spam] " : ""}New Gainesville sticker lead: ${name || email}${need ? ` (${need.slice(0, 40)})` : ""}`,
-    html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>Someone scanned a sticker and saved your info for later. ${maybeSpam ? "This one looks like a bot, so no email went to them." : "They were emailed your info and contact card."} Reply to reach them, or call or text if they left a number.</p><table>${rows}</table></div>`,
+    subject: `${maybeSpam ? "[Possible spam] " : ""}New Gainesville ${plain ? "Facebook" : "sticker"} lead: ${name || email}${need ? ` (${need.slice(0, 40)})` : ""}`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>Someone ${plain ? "tapped a Facebook post" : "scanned a sticker"} and saved your info for later. ${maybeSpam ? "This one looks like a bot, so no email went to them." : "They were emailed your info and contact card."} Reply to reach them, or call or text if they left a number.</p><table>${rows}</table></div>`,
   });
 
   return sentToVisitor ? Response.json({ ok: true }) : Response.json({ ok: false, error: "send_failed" }, { status: 502 });
