@@ -141,7 +141,17 @@ export default function ChatQuiz({ site }) {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
-  useEffect(() => { if (body.current) body.current.scrollTop = body.current.scrollHeight; }, [step, di, typing, open]);
+  // Keep the current question at eye level: after each answer, scroll so the newest question sits at the
+  // top of the chat (earlier answers scroll up out of the way), instead of pinning everything to the bottom.
+  useEffect(() => {
+    const b = body.current;
+    if (!b) return;
+    const msgs = [...b.querySelectorAll(".cq-msg")];
+    let last = -1;
+    msgs.forEach((m, i) => { if (m.classList.contains("cq-me")) last = i; });
+    const target = msgs[last + 1];
+    b.scrollTo({ top: target && last >= 0 ? target.offsetTop - 14 : 0, behavior: last >= 0 ? "smooth" : "auto" });
+  }, [step, di, open]);
 
   const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
   const cur = details[di];
@@ -243,7 +253,7 @@ export default function ChatQuiz({ site }) {
             <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"} · {site.name}</small></div>
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
-          <div className="cq-body" ref={body}>
+          <div className={`cq-body ${step === "book" ? "" : "cq-body-q"}`} ref={body}>
             <Us>Hi! Thanks for stopping by. {online ? "" : "We're back online at 6am, but you can book right here, right now. "}<b>Would you like us to come to you, or sign online by video?</b></Us>
             {step === "kind" && (
               <Opts>
