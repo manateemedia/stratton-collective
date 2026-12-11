@@ -50,14 +50,22 @@
 .bk-stars { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0b1c5c; font-weight: 800; font-size: .88rem; text-decoration: none; border: 2px solid #0b1c5c; }
 @media (max-width: 640px) { .bk-stars { font-size: .8rem; padding: 4px 10px; } .bk-stars span { letter-spacing: 0; } }
 .bk-stars span { color: #f5a300; letter-spacing: 1px; }
-.bk-reviews { background: #f5f6fb; border-bottom: 1px solid #e0e3ef; padding: 18px 0 14px; }
-.bk-rev-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; -webkit-overflow-scrolling: touch; }
-.bk-rev { flex: 0 0 300px; scroll-snap-align: start; margin: 0; background: #fff; border: 2px solid #0b1c5c; border-radius: 16px; padding: 14px 16px; box-shadow: 3px 3px 0 #0b1c5c; }
-.bk-rev-stars { color: #f5a300; letter-spacing: 1px; font-size: 1rem; }
-.bk-rev blockquote { margin: 6px 0 8px; font-size: .95rem; line-height: 1.45; color: #2b2b38; }
-.bk-rev figcaption { font-weight: 800; font-size: .88rem; color: #0b1c5c; }
-.bk-rev-more { margin: 4px 0 0; font-size: .92rem; font-weight: 700; }
-.bk-rev-more a { color: #0b1c5c; }
+.bk-reviews { background: #f5f6fb; padding: 34px 0 30px; }
+.bk-rev-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; margin: 0 0 20px; color: #0b1c5c; }
+.bk-rev-score { font-family: "Alfa Slab One", serif; font-size: 2rem; line-height: 1; }
+.bk-rev-headstars { color: #f5a300; font-size: 1.5rem; letter-spacing: 2px; line-height: 1; }
+.bk-rev-count { font-weight: 800; font-size: 1.05rem; }
+.bk-rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bk-rev { margin: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid #e0e3ef; border-radius: 22px; padding: 22px 22px 18px; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); }
+.bk-rev-stars { color: #f5a300; letter-spacing: 2px; font-size: 1.05rem; }
+.bk-rev blockquote { margin: 10px 0 16px; font-size: 1rem; line-height: 1.5; color: #2b2b38; flex: 1; }
+.bk-rev figcaption { display: flex; align-items: center; gap: 10px; color: #0b1c5c; }
+.bk-rev figcaption b { display: block; font-size: .95rem; }
+.bk-rev figcaption small { display: block; font-size: .8rem; color: #5d6275; }
+.bk-rev-av { flex: 0 0 38px; height: 38px; border-radius: 50%; background: #12308f; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.bk-rev-more { margin: 18px 0 0; font-size: .95rem; font-weight: 700; text-align: center; }
+.bk-rev-more a { color: #12308f; }
+@media (max-width: 860px) { .bk-rev-grid { grid-template-columns: 1fr; } .bk-rev:nth-child(3) { display: none; } }
 
 /* Gator sticker variants: ?s=chomp (default), ?s=swamp, ?s=later. Each matches its printed sticker. */
 .bk-h1, .bk-h2, .bk-card-h, .bk-save-h { font-weight: 400; }
@@ -97,3 +105,22 @@
 .bk-later-hero .bk-chips li { background: #ffffff; border: 2px solid #12308f; }
 @media (max-width: 760px) { .bk-stroller { position: relative; right: auto; top: auto; display: block; width: 86%; margin: 0 auto 6px; } .bk-later-hero { padding-top: 40px; } }
 @media (max-width: 640px) { .bk-kicker { font-size: 1.5rem; } }
+
+/* One centered column for the whole sticker page. The main site's wide desktop layout made every section
+   stretch edge to edge (calendar too wide, forms stuck to the left). */
+.bk .wrap, .bk .wrap:not(.narrow):not(.prose) { max-width: 1080px; }
+.bk-book { text-align: center; padding: 48px 22px 34px; }
+.bk-book .bk-sub { margin-left: auto; margin-right: auto; max-width: 560px; }
+.bk-picker { max-width: 860px; margin: 0 auto; }
+.bk-cal { height: 700px; border-radius: 22px; }
+.bk-save, .bk-save-done { margin: 0 auto; text-align: left; max-width: 720px; }
+.bk-save .bk-ctas { justify-content: flex-start; }
+.bk-band { padding: 44px 0; }
+.bk-card { border-radius: 22px; }
+.bk-floater { left: max(4%, calc(50% - 520px)); }
+.bk-moon { right: max(6%, calc(50% - 500px)); }
+.bk-stroller { right: max(3%, calc(50% - 540px)); width: min(440px, 42%); }
+/* Softer cards below the hero, to match the review cards */
+.bk-card { border: 1px solid #f0d9c8; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); text-align: left; }
+.bk-save, .bk-save-done { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .10); border-radius: 22px; }
+.bk-cal { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); }
