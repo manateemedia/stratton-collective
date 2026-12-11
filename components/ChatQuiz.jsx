@@ -236,7 +236,7 @@ export default function ChatQuiz({ site }) {
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
           <div className="cq-body" ref={body}>
-            <Us>Hi! Thanks for stopping by. {online ? "" : "We're back online at 6am, but you can book right here, right now. "}Let&apos;s get you booked. <b>Would you like us to come to you, or sign online by video?</b></Us>
+            <Us>Hi! Thanks for stopping by. {online ? "" : "We're back online at 6am, but you can book right here, right now. "}<b>Would you like us to come to you, or sign online by video?</b></Us>
             {step === "kind" && (
               <Opts>
                 <button onClick={() => pick("kind", "mobile", "when")}>Come to me</button>
@@ -257,7 +257,7 @@ export default function ChatQuiz({ site }) {
             {past("how") && a.kind && (
               <>
                 <Me>{a.kind === "online" ? "Online by video" : "Come to me"}</Me>
-                <Us><b>When do you need it done?</b></Us>
+                <Us><b>When do you need your documents notarized?</b></Us>
               </>
             )}
             {step === "when" && <Opts>{WHEN.map((w) => <button key={w} onClick={() => pick("when", w, "contact")}>{w}</button>)}</Opts>}
