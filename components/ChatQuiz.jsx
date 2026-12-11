@@ -7,8 +7,9 @@ import { useEffect, useRef, useState } from "react";
 // with everything already filled in, so the visitor only picks a time and pays the $25 deposit.
 // The answers are emailed to us twice (app/api/chat-lead): once at the name and email step and once with
 // every detail, so we can follow up even if the visitor never pays.
-// Nicolette, Dec 11 2026: always shows "Online now" (a virtual assistant watches the inbox around the clock),
-// and the chat never pushes people to call or text instead of booking.
+// Nicolette, Dec 11 2026: shows "Online now" from 6am to 1am in the site's own time zone (SITE.chatTimeZone),
+// and "Back online at 6am" from 1am to 6am. The quiz and booking work the same at any hour.
+// The chat never pushes people to call or text instead of booking.
 // Calendly fills its form from the link by question position (a1 = first question, a2 = second...).
 // The positions for each booking link live in SITE.chatSlots in lib/site.js. If a Calendly question is
 // added, removed or reordered, update chatSlots to match or the wrong boxes get filled.
@@ -30,10 +31,14 @@ const ORDER = ["kind", "how", "when", "contact", "details", "book"];
 const track = (name, params) => { try { window.gtag && window.gtag("event", name, params || {}); } catch {} };
 const seen = () => { try { return sessionStorage.getItem("cq_seen") === "1"; } catch { return false; } };
 const markSeen = () => { try { sessionStorage.setItem("cq_seen", "1"); } catch {} };
+// Online from 6:00am until 1:00am, in the business's time zone.
+const isOnline = (tz) => {
+  try { const h = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(new Date())); return h >= 6 || h < 1; } catch { return true; }
+};
 const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : v.trim(); };
 
-const Faces = ({ small }) => (
-  <span className={`cq-faces ${small ? "cq-faces-sm" : ""}`} aria-hidden="true">
+const Faces = ({ small, online }) => (
+  <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
     <img src="/team/nicolette-sm.jpg" alt="" width="44" height="44" />
     <img src="/team/tara-sm.jpg" alt="" width="44" height="44" />
     <img src="/team/chad-sm.jpg" alt="" width="44" height="44" />
@@ -65,6 +70,13 @@ export default function ChatQuiz({ site }) {
   const cal = useRef(null);
   const [calH, setCalH] = useState(0);
   const [booked, setBooked] = useState(false);
+  const [online, setOnline] = useState(true);
+  useEffect(() => {
+    const check = () => setOnline(isOnline(site.tz || "America/New_York"));
+    check();
+    const t = setInterval(check, 60000);
+    return () => clearInterval(t);
+  }, [site.tz]);
 
   useEffect(() => {
     try { const c = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().replace("#", ""); if (/^[0-9a-f]{6}$/i.test(c)) setInk(c); } catch {}
@@ -207,24 +219,24 @@ export default function ChatQuiz({ site }) {
         <div className="cq-tease" role="status" onClick={start}>
           <button className="cq-tease-x" aria-label="Dismiss" onClick={closeTease}>×</button>
           <b>Hi, we&apos;re Nicolette, Tara and Chad 👋</b>
-          <span>Need something notarized? A few quick taps and you&apos;re booked.</span>
+          <span>{online ? "Need something notarized? A few quick taps and you're booked." : "We're back online at 6am, but you can book your notary right now in a few quick taps."}</span>
         </div>
       )}
       {!open && (
-        <button className="cq-launch" onClick={start} aria-haspopup="dialog" aria-label="Chat with us to book a notary. We are online now.">
-          <Faces />
-          <span className="cq-launch-t"><b>Chat with us</b><small>Online now</small></span>
+        <button className="cq-launch" onClick={start} aria-haspopup="dialog" aria-label={`Chat with us to book a notary. ${online ? "We are online now." : "We are back online at 6am."}`}>
+          <Faces online={online} />
+          <span className={`cq-launch-t ${online ? "" : "cq-off"}`}><b>{online ? "Chat with us" : "Book a notary"}</b><small>{online ? "Online now" : "Back online at 6am"}</small></span>
         </button>
       )}
       {open && (
         <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-label={`Book with ${site.name}`}>
           <div className="cq-head">
-            <Faces small />
-            <div className="cq-head-t"><b>Nicolette, Tara and Chad</b><small><i className="cq-dot-in" /> Online now · {site.name}</small></div>
+            <Faces small online={online} />
+            <div className="cq-head-t"><b>Nicolette, Tara and Chad</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"} · {site.name}</small></div>
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
           <div className="cq-body" ref={body}>
-            <Us>Hi! Thanks for stopping by. Let&apos;s get you booked. <b>Would you like us to come to you, or sign online by video?</b></Us>
+            <Us>Hi! Thanks for stopping by. {online ? "" : "We're back online at 6am, but you can book right here, right now. "}Let&apos;s get you booked. <b>Would you like us to come to you, or sign online by video?</b></Us>
             {step === "kind" && (
               <Opts>
                 <button onClick={() => pick("kind", "mobile", "when")}>Come to me</button>
