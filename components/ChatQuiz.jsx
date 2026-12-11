@@ -82,6 +82,7 @@ export default function ChatQuiz({ site }) {
   const [calH, setCalH] = useState(0);
   const [booked, setBooked] = useState(false);
   const [askedLegal, setAskedLegal] = useState(false);
+  const [showPrices, setShowPrices] = useState(false);
   const [online, setOnline] = useState(true);
   useEffect(() => {
     const check = () => setOnline(isOnline(site.tz || "America/New_York"));
@@ -182,7 +183,7 @@ export default function ChatQuiz({ site }) {
     const blockH = end.offsetTop + end.offsetHeight - target.offsetTop;
     const top = target.offsetTop - Math.max(14, (b.clientHeight - blockH) / 2);
     b.scrollTo({ top: Math.max(0, top), behavior: last >= 0 ? "smooth" : "auto" });
-  }, [step, di, typing, open, askedLegal]);
+  }, [step, di, typing, open, askedLegal, showPrices]);
 
   const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
   const cur = details[di];
@@ -207,7 +208,7 @@ export default function ChatQuiz({ site }) {
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); };
+  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); };
   const post = (answers, final) => fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
@@ -278,7 +279,7 @@ export default function ChatQuiz({ site }) {
       {!open && tease && (
         <div className="cq-tease" role="status" onClick={start}>
           <button className="cq-tease-x" aria-label="Dismiss" onClick={closeTease}>×</button>
-          <b>{cap.length > 3 ? `Hi from the ${site.name} team 👋` : `Hi, we're ${names} 👋`}</b>
+          <b>{cap.length > 3 ? `Hi from the ${site.name.replace(/^The /, "")} team 👋` : `Hi, we're ${names} 👋`}</b>
           <span>{online ? "Need something notarized? A few quick taps and you're booked." : "We're back online at 6am, but you can book your notary right now in a few quick taps."}</span>
         </div>
       )}
@@ -365,8 +366,29 @@ export default function ChatQuiz({ site }) {
             {past("contact") && (
               <>
                 <Me>{name.trim()}</Me>
-                <Us>Nice to meet you, {first}! So there are no surprises: <b>{priceLine}</b> The $25 deposit you pay today goes toward that total. <a href="/pricing" target="_blank" rel="noopener">See all prices</a></Us>
-                {step === "price" && <Opts><button onClick={() => { setStep("details"); track("chat_answer", { question: "price", answer: "ok" }); }}>Sounds good, keep going</button></Opts>}
+                <Us>Nice to meet you, {first}! So there are no surprises: <b>{priceLine}</b> The $25 deposit you pay today goes toward that total.</Us>
+                {/* The full price list opens right here in the chat. Do not link out to /pricing: people lost their place in the booking (Nicolette, Dec 11). */}
+                {showPrices && (
+                  <>
+                    <Me>See all prices</Me>
+                    <Us>
+                      <b>Our prices</b>
+                      <span className="cq-prices">
+                        {(site.prices || []).map((x) => <span key={x.name}><span>{x.name}{x.when ? ` (${x.when.toLowerCase()})` : ""}</span><b>{x.price}</b></span>)}
+                        <span><span>Online by video</span><b>{site.onlinePrice || "From $50"}</b></span>
+                        {site.witness && <span><span>Witness, in person</span><b>{site.witness.mobile} each</b></span>}
+                        {site.witness && <span><span>Witness, online</span><b>{site.witness.online} each</b></span>}
+                      </span>
+                      Your $25 deposit goes toward your total.
+                    </Us>
+                  </>
+                )}
+                {step === "price" && (
+                  <Opts>
+                    <button onClick={() => { setStep("details"); track("chat_answer", { question: "price", answer: "ok" }); }}>Sounds good, keep going</button>
+                    {!showPrices && <button onClick={() => { setShowPrices(true); track("chat_answer", { question: "price", answer: "see_all" }); }}>See all prices</button>}
+                  </Opts>
+                )}
                 {past("price") && <><Me>Sounds good</Me><Us>Great. Just {details.length} quick questions so we can do your notarization properly, then you pick your time.</Us></>}
                 {past("price") && details.map((d, i) => {
                   const done = step === "book" || i < di;
