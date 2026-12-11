@@ -19,6 +19,7 @@ const DETAILS = [
   { key: "pages", q: "About how many pages?", opts: ["1 to 5", "6 to 20", "More than 20", "Not sure"] },
   { key: "printed", only: "mobile", q: "Do you have the documents printed?", opts: ["Yes, printed and ready", "No, please print them for me"] },
   { key: "witnesses", q: "Do your documents need witnesses?", opts: ["Yes", "No", "Not sure"] },
+  { key: "signers", q: "How many people are signing? (not counting the notary)", opts: ["1", "2", "3", "4 or more"], labels: { 1: "Just me" } },
   { key: "address", only: "mobile", q: "Where should we meet you? Add the room number if you are at a hospital.", input: true, ph: "Street address, city", auto: "street-address" },
   { key: "phone", q: "Last one: what is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
 ];
@@ -26,7 +27,7 @@ const ORDER = ["kind", "how", "when", "contact", "details", "book"];
 const track = (name, params) => { try { window.gtag && window.gtag("event", name, params || {}); } catch {} };
 const seen = () => { try { return sessionStorage.getItem("cq_seen") === "1"; } catch { return false; } };
 const markSeen = () => { try { sessionStorage.setItem("cq_seen", "1"); } catch {} };
-const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `+1${d}` : v.trim(); };
+const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : v.trim(); };
 
 const Faces = ({ small }) => (
   <span className={`cq-faces ${small ? "cq-faces-sm" : ""}`} aria-hidden="true">
@@ -104,6 +105,7 @@ export default function ChatQuiz({ site }) {
     const q = new URLSearchParams({ name: name.trim(), email: email.trim() });
     const slots = (site.slots || {})[a.kind] || {};
     for (const d of DETAILS) if (slots[d.key] && a[d.key]) q.set(slots[d.key], a[d.key]);
+    if (slots.location && a.address) q.set("location", a.address); // Calendly's own required Location box
     return `${base}?${q.toString()}`;
   };
   const embedUrl = () => `${calUrl()}&embed_domain=${encodeURIComponent(typeof location === "undefined" ? "" : location.hostname)}&embed_type=Inline&hide_gdpr_banner=1&primary_color=${ink}`;
@@ -221,7 +223,7 @@ export default function ChatQuiz({ site }) {
             )}
             {step === "details" && cur && !showInput && (
               <Opts>
-                {cur.opts.map((o) => <button key={o} onClick={() => answer(o)}>{o}</button>)}
+                {cur.opts.map((o) => <button key={o} onClick={() => answer(o)}>{(cur.labels || {})[o] || o}</button>)}
                 {cur.other && <button onClick={() => setTyping(true)}>{cur.other}</button>}
               </Opts>
             )}
