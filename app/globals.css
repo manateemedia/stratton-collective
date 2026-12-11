@@ -592,7 +592,8 @@ body.menu-open .to-top { display: none; }
 .cq-me { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
 .cq-opts { display: grid; gap: 8px; margin: 2px 0 4px; animation: cq-in .3s ease-out; }
 .cq-opts button, .cq-opts a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 700 .95rem var(--sans); text-decoration: none; text-align: center; cursor: pointer; }
-.cq-opts button:hover, .cq-opts a:hover { background: var(--ink); color: #fff; }
+@media (hover: hover) { .cq-opts button:hover, .cq-opts a:hover { background: var(--ink); color: #fff; } }
+.cq-opts button:active, .cq-opts a:active { background: var(--ink); color: #fff; }
 .cq-form { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .cq-form input { min-height: 46px; padding: 0 12px; border: 1.5px solid #c9cddc; border-radius: 10px; font: 400 16px var(--sans); color: var(--text); width: 100%; }
 .cq-form input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
