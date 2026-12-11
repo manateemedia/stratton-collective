@@ -124,3 +124,7 @@
 .bk-card { border: 1px solid #f0d9c8; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); text-align: left; }
 .bk-save, .bk-save-done { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .10); border-radius: 22px; }
 .bk-cal { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); }
+/* The sticker landing page has its own booking buttons and calendar, so the site-wide
+   bottom bar (Call or text / Book a notary) is hidden here. It was covering the calendar on phones. */
+body:has(.bk) .sticky-book { display: none; }
+@media (max-width: 899px) { body:has(.bk) .to-top { bottom: calc(24px + env(safe-area-inset-bottom)); } }
