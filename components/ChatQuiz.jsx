@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Chat-style booking helper in the bottom right corner of every page. A few tap-through questions
-// (in person or online, when, how many documents), then name and email, then the Calendly calendar
+// (in person or online, when), then name and email, then the Calendly calendar
 // with the name and email already filled in. The name and email boxes are marked up for the phone's own
 // autofill (one tap fills both), and a returning visitor's details are remembered on their device. The answers are emailed to us at the name and email step
 // (app/api/chat-lead), so we can follow up even if the visitor never picks a time.
@@ -11,7 +11,6 @@ import { useEffect, useRef, useState } from "react";
 // SITE.chatAnswerSlot in lib/site.js to its position ("a1" for the first question, "a2" for the second...).
 const KIND = { mobile: "In person, we come to you", online: "Online by video" };
 const WHEN = ["Today", "Tomorrow", "This week", "Just planning ahead"];
-const DOCS = ["1", "2 to 3", "4 or more", "Not sure yet"];
 const track = (name, params) => { try { window.gtag && window.gtag("event", name, params || {}); } catch {} };
 const seen = () => { try { return sessionStorage.getItem("cq_seen") === "1"; } catch { return false; } };
 const markSeen = () => { try { sessionStorage.setItem("cq_seen", "1"); } catch {} };
@@ -20,7 +19,7 @@ export default function ChatQuiz({ site }) {
   const [open, setOpen] = useState(false);
   const [tease, setTease] = useState(false);
   const [step, setStep] = useState("kind");
-  const [a, setA] = useState({ kind: "", when: "", docs: "" });
+  const [a, setA] = useState({ kind: "", when: "" });
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [hp, setHp] = useState("");
@@ -48,9 +47,9 @@ export default function ChatQuiz({ site }) {
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "", docs: "" }); setStep("kind"); setErr(""); };
+  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setErr(""); };
 
-  const summary = `${KIND[a.kind] || ""} · When: ${a.when} · Documents: ${a.docs}`;
+  const summary = `${KIND[a.kind] || ""} · When: ${a.when}`;
   const base = a.kind === "online" ? site.bookOnline : site.bookMobile;
   const calUrl = () => {
     const q = new URLSearchParams({ name: name.trim(), email: email.trim() });
@@ -70,7 +69,7 @@ export default function ChatQuiz({ site }) {
     // Fire and forget: the visitor goes straight to the calendar while the lead email sends.
     fetch("/api/chat-lead", {
       method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ name, email, kind: a.kind, when: a.when, docs: a.docs, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
+      body: JSON.stringify({ name, email, kind: a.kind, when: a.when, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
     }).catch(() => {});
   };
 
@@ -85,7 +84,7 @@ export default function ChatQuiz({ site }) {
   const Us = ({ children }) => <div className="cq-msg cq-us">{children}</div>;
   const Me = ({ children }) => <div className="cq-msg cq-me">{children}</div>;
   const Opts = ({ children }) => <div className="cq-opts">{children}</div>;
-  const past = (s) => ["kind", "how", "when", "today", "docs", "contact", "book"].indexOf(step) > ["kind", "how", "when", "today", "docs", "contact", "book"].indexOf(s);
+  const past = (s) => ["kind", "how", "when", "contact", "book"].indexOf(step) > ["kind", "how", "when", "contact", "book"].indexOf(s);
 
   return (
     <div className="cq">
@@ -93,7 +92,7 @@ export default function ChatQuiz({ site }) {
         <div className="cq-tease" role="status" onClick={start}>
           <button className="cq-tease-x" aria-label="Dismiss" onClick={closeTease}>×</button>
           <b>Hi, we&apos;re Nicolette, Tara and Chad 👋</b>
-          <span>Need something notarized? Answer 3 quick questions and pick your time.</span>
+          <span>Need something notarized? Answer 2 quick questions and pick your time.</span>
         </div>
       )}
       {!open && (
@@ -134,26 +133,12 @@ export default function ChatQuiz({ site }) {
                 <Us><b>When do you need it done?</b></Us>
               </>
             )}
-            {step === "when" && <Opts>{WHEN.map((w) => <button key={w} onClick={() => pick("when", w, w === "Today" ? "today" : "docs")}>{w}</button>)}</Opts>}
+            {step === "when" && <Opts>{WHEN.map((w) => <button key={w} onClick={() => pick("when", w, "contact")}>{w}</button>)}</Opts>}
             {past("when") && a.when && <Me>{a.when}</Me>}
-            {step === "today" && (
-              <>
-                <Us>For today, calling or texting is fastest. We answer right away and can often get to you within the hour.</Us>
-                <Opts>
-                  <a href={site.phoneHref}>Call {site.phone}</a>
-                  <a href={site.smsHref}>Text us</a>
-                  <button onClick={() => setStep("docs")}>Or pick a time online</button>
-                </Opts>
-              </>
-            )}
-            {past("today") && (
-              <Us><b>How many documents need a notary stamp?</b></Us>
-            )}
-            {step === "docs" && <Opts>{DOCS.map((d) => <button key={d} onClick={() => pick("docs", d, "contact")}>{d}</button>)}</Opts>}
-            {past("docs") && a.docs && <Me>{a.docs}</Me>}
             {step === "contact" && (
               <>
-                <Us>Perfect. <b>Last step: who should we put the appointment under?</b> Then you&apos;ll pick your time.</Us>
+                {a.when === "Today" && <Us>We can do today. Pick a time online, and if you need us within the hour, please also call <a href={site.phoneHref}>{site.phone}</a> so we can make sure we arrive on time.</Us>}
+                <Us>{a.when === "Today" ? "" : "Perfect. "}<b>Who should we put the appointment under?</b> Then you&apos;ll pick your time.</Us>
                 <form className="cq-form" onSubmit={submit} noValidate autoComplete="on">
                   <input type="text" name="name" id="cq-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
                   <input type="email" name="email" id="cq-email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -166,7 +151,7 @@ export default function ChatQuiz({ site }) {
             )}
             {step === "book" && (
               <>
-                <Us>Thanks, {name.trim().split(" ")[0]}! Pick a time below. Your name and email are already filled in.</Us>
+                <Us>Thanks, {name.trim().split(" ")[0]}! Pick a time below. After that we have a few quick questions about your documents so we can do your notarization properly, then the $25 deposit books it. Your name and email are already filled in.</Us>
                 <iframe title="Pick a time" src={embedUrl()} className="cq-cal" />
                 <p className="cq-fine">Calendar not loading? <a href={calUrl()}>Open the booking page</a>.</p>
               </>
