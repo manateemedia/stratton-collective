@@ -32,7 +32,7 @@ export default function ChatQuiz({ site }) {
     try { const c = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().replace("#", ""); if (/^[0-9a-f]{6}$/i.test(c)) setInk(c); } catch {}
     try { const me = JSON.parse(localStorage.getItem("cq_me") || "null"); if (me) { setName(me.name || ""); setEmail(me.email || ""); } } catch {}
     if (seen()) return;
-    const t = setTimeout(() => setTease(true), 5000);
+    const t = setTimeout(() => setTease(true), 400);
     return () => clearTimeout(t);
   }, []);
   useEffect(() => {
