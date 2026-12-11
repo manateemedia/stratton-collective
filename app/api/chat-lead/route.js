@@ -22,7 +22,7 @@ export async function POST(req) {
 
   const kind = KIND[clean(d.kind, 20)] || "Not answered";
   const when = clean(d.when, 40);
-  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["When", when], ["Documents", clean(d.docs, 40)], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
+  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["When", when], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   const hot = /today|tomorrow/i.test(when) ? "🔥 " : "";
   const r = await fetch("https://api.resend.com/emails", {
