@@ -539,3 +539,16 @@ body.menu-open .to-top { display: none; }
   .wrap.narrow { max-width: 1020px; }
   .wrap.prose { max-width: 980px; }
 }
+
+/* pricing page: prices first, no buttons or photo above the fee schedule */
+.price-head { padding: 36px 0 0; background: var(--mist); }
+.price-head .lead { margin-bottom: 0; padding-bottom: 28px; }
+.price-head + .band { padding-top: 36px; }
+@media (max-width: 720px) {
+  .price-head { padding-top: 22px; }
+  .price-head h1 { font-size: 1.9rem; margin-bottom: 10px; }
+  .price-head .lead { padding-bottom: 18px; }
+  .price-head + .band { padding-top: 22px; }
+  .price-head + .band .price-wrap { gap: 14px; }
+  .price-head + .band .price-wrap > div:first-child > .muted { display: none; }
+}
