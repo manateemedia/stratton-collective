@@ -19,7 +19,7 @@ const PLANS = [
 const PLAN_INCLUDES = [
   `Each session covers ${SESSION.covers}`,
   "ID check, recording and digital seal",
-  "Priority booking, 7 days a week, 8am to 8pm",
+  "Priority booking, 7 days a week, 6am to 10pm",
   "One monthly invoice for the firm",
   "Unused sessions roll over one month",
 ];
@@ -90,7 +90,7 @@ export default function Page() {
               <li>One flat rate for every repeat session</li>
               <li>Same {SESSION.covers} session; add-ons as listed above</li>
               <li>One monthly invoice for the firm</li>
-              <li>Booking 7 days a week, 8am to 8pm</li>
+              <li>Booking 7 days a week, 6am to 10pm</li>
             </ul>
             <a className="btn btn-ink" href={`mailto:${SITE.email}?subject=Firm%20account`}>Set up a firm account</a>
           </div>

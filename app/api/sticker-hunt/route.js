@@ -46,7 +46,7 @@ export async function POST(req) {
 &bull; Find our other sticker designs around Austin and enter again from each one. Find all 3 and you get 5 entries total.<br>
 &bull; Share your link. Every friend who enters with it gives you 1 more entry:<br>
 <a href="${share}" style="color:${INK};font-weight:700;word-break:break-all">${share}</a></td></tr>
-<tr><td style="padding:18px 0 10px">Need a notary before then? We're here 7 days a week, 8am to 8pm.</td></tr>
+<tr><td style="padding:18px 0 10px">Need a notary before then? We're here 7 days a week, 6am to 10pm.</td></tr>
 <tr><td><a href="${SITE.bookMobile}" style="display:block;padding:14px 12px;margin:0 0 10px;border-radius:999px;background:${INK};color:${GOLD};font-weight:700;text-align:center;text-decoration:none">Book a mobile notary</a>
 <a href="${SITE.bookOnline}" style="display:block;padding:14px 12px;border-radius:999px;background:${INK};color:${GOLD};font-weight:700;text-align:center;text-decoration:none">Book an online notary</a></td></tr>
 <tr><td style="padding:18px 0 0">Good luck!<br><b>Nicolette</b><br>${esc(SITE.name)} &middot; <a href="${SITE.url}" style="color:${INK}">theatxnotary.com</a></td></tr>

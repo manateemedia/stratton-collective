@@ -20,7 +20,7 @@ import { STICKERS } from "@/lib/infoEmail";
 // changes to match the sticker. Older stickers (plain /book) keep the original Keep Austin Notarized look.
 export const metadata = {
   title: "Book a Notary in Austin | Keep Austin Notarized",
-  description: "Book a mobile notary who comes to you, or an online notary by video. Austin, 7 days, 8am to 8pm.",
+  description: "Book a mobile notary who comes to you, or an online notary by video. Austin, 7 days, 6am to 10pm.",
   alternates: { canonical: "/book" },
   robots: { index: false, follow: true },
 };
@@ -72,7 +72,7 @@ export default async function Page({ searchParams }) {
           </div>
           <p className="bk-later"><a href="#save">Not ready to notarize yet? Save us for later</a></p>
           <ul className="bk-chips">
-            <li>Open 7 days, 8am to 8pm</li>
+            <li>Open 7 days, 6am to 10pm</li>
             <li>From $75, we come to you</li>
             <li>Texas notary, bonded and insured</li>
           </ul>

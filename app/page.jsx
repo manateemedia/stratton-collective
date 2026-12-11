@@ -17,7 +17,7 @@ const faqs = [
   ["Can you come to the hospital?", "Yes. We visit patients at Dell Seton, St. David's, Ascension Seton, Dell Children's, Heart Hospital of Austin and senior living communities. The signer must be alert and able to understand what they are signing."],
   ["Can I get notarized online instead?", "Yes. Texas allows online notarization by a commissioned Texas online notary over live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],
   ["Are you licensed, bonded and insured?", `Yes. ${SITE.commissionText}`],
-  ["Is there a notary open on weekends in Austin?", "Yes. We are open 7 days a week, 8am to 8pm, including weekends and most holidays."],
+  ["Is there a notary open on weekends in Austin?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
 ];
 
 export default function Home() {

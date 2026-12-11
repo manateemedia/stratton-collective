@@ -10,7 +10,7 @@ export const metadata = {
 const groups = [
   ["Booking and pricing", [
     ["How do I book?", "Book online any time, or call or text (352) 443-6272. We confirm within the hour during business hours."],
-    ["What are your hours?", "7 days a week, 8am to 8pm. Emergency visits within the hour are available within 20 miles of downtown Austin."],
+    ["What are your hours?", "7 days a week, 6am to 10pm. Emergency visits within the hour are available within 20 miles of downtown Austin."],
     ["How much does it cost?", "From $75 scheduled, from $125 next day, $200 flat same day and $275 flat within the hour. Witnesses are $30 each in person."],
   ]],
   ["The appointment", [
