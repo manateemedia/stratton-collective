@@ -22,7 +22,7 @@ export async function POST(req) {
   const kind = KIND[clean(d.kind, 20)] || "Not answered";
   const when = clean(d.when, 40);
   const final = d.final === true;
-  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["When", when], ["Place they tapped on the site", clean(d.place, 80)], ["Phone", clean(d.phone, 40)], ["Document", clean(d.doc, 120)], ["Pages", clean(d.pages, 40)], ["Printed", clean(d.printed, 60)], ["Witnesses", clean(d.witnesses, 20)], ["People signing", clean(d.signers, 20)], ["Address", clean(d.address, 300)], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
+  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["Their pricing question", clean(d.question, 1200)], ["When", when], ["Place they tapped on the site", clean(d.place, 80)], ["Phone", clean(d.phone, 40)], ["Document", clean(d.doc, 120)], ["Pages", clean(d.pages, 40)], ["Printed", clean(d.printed, 60)], ["Witnesses", clean(d.witnesses, 20)], ["People signing", clean(d.signers, 20)], ["Address", clean(d.address, 300)], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   const hot = /today|tomorrow/i.test(when) ? "🔥 " : "";
   const r = await fetch("https://api.resend.com/emails", {
@@ -32,7 +32,7 @@ export async function POST(req) {
       from: `${SITE.city} chat leads <signups@${FROM_DOMAIN}>`,
       to: [TO, ...(SITE.leadCopyTo || [])],
       reply_to: email,
-      subject: `${maybeSpam ? "[Possible spam] " : hot}Website chat ${final ? "details" : "lead"}: ${name || email} (${kind}, ${when || "no date"})`,
+      subject: `${maybeSpam ? "[Possible spam] " : hot}Website chat ${clean(d.question, 10) ? "PRICING QUESTION" : final ? "details" : "lead"}: ${name || email} (${kind}, ${when || "no date"})`,
       html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>${final ? `Someone answered every question in the chat on ${esc(SITE.name)} and is now at the calendar and the $25 deposit. If no booking arrives from them soon, call, text or reply to follow up.` : `Someone started the chat quiz on ${esc(SITE.name)} and gave their name and email. A second email follows if they answer the rest of the questions.`}</p><table>${rows}</table></div>`,
     }),
   });

@@ -699,3 +699,5 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .cq-guar > span { display: grid; gap: 1px; line-height: 1.3; text-align: center; }
 .cq-guar > span b { font-family: var(--serif); font-weight: 400; font-size: 1.12rem; color: #12683f; }
 .cq-guar > span span { font-size: .9rem; color: var(--muted); }
+.cq-form textarea { padding: 10px 12px; border: 1.5px solid #c9cddc; border-radius: 10px; font: 400 16px var(--sans); color: var(--text); width: 100%; resize: vertical; }
+.cq-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
