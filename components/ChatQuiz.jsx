@@ -142,7 +142,15 @@ export default function ChatQuiz({ site }) {
       if (!el) return;
       e.preventDefault();
       setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now();
-      track("chat_open", { page_path: location.pathname, source: "book_button" });
+      // A link can say what was already chosen, so the quiz does not ask it again:
+      // data-cq-kind="mobile" or "online" skips the first question, data-cq-place="Zilker Park" remembers the spot.
+      const kind = el.getAttribute("data-cq-kind");
+      if (kind === "mobile" || kind === "online") {
+        setA({ kind, when: "", place: el.getAttribute("data-cq-place") || "" });
+        setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false);
+        setStep("when");
+      }
+      track("chat_open", { page_path: location.pathname, source: kind ? "place_tile" : "book_button" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -325,7 +333,7 @@ export default function ChatQuiz({ site }) {
             )}
             {past("how") && a.kind && (
               <>
-                <Me>{a.kind === "online" ? "Online by video" : "Come to me"}</Me>
+                <Me>{a.kind === "online" ? "Online by video" : a.place ? `Meet me at ${a.place}` : "Come to me"}</Me>
                 <Us><b>When do you need your documents notarized?</b></Us>
               </>
             )}
