@@ -89,6 +89,8 @@ export default function ChatQuiz({ site }) {
   const [showPrices, setShowPrices] = useState(false);
   const [priceQ, setPriceQ] = useState("");   // "" | "open" | "sent"
   const [qText, setQText] = useState("");
+  const [msg, setMsg] = useState("");         // "" | "open" | "sent": the "just send a message" side door
+  const [mText, setMText] = useState("");
   const [online, setOnline] = useState(true);
   useEffect(() => {
     const check = () => setOnline(isOnline(site.tz || "America/New_York"));
@@ -204,7 +206,7 @@ export default function ChatQuiz({ site }) {
     const blockH = end.offsetTop + end.offsetHeight - target.offsetTop;
     const top = target.offsetTop - Math.max(14, (b.clientHeight - blockH) / 2);
     b.scrollTo({ top: Math.max(0, top), behavior: last >= 0 ? "smooth" : "auto" });
-  }, [step, di, typing, open, askedLegal, showPrices, priceQ]);
+  }, [step, di, typing, open, askedLegal, showPrices, priceQ, msg]);
 
   const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
   const cur = details[di];
@@ -232,7 +234,7 @@ export default function ChatQuiz({ site }) {
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); setPriceQ(""); setQText(""); };
+  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); setPriceQ(""); setQText(""); setMsg(""); };
   const post = (answers, final) => fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
@@ -315,11 +317,44 @@ export default function ChatQuiz({ site }) {
       )}
       {open && (
         <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-label={`Book with ${site.name}`}>
-          <div className={`cq-head ${step === "kind" ? "cq-head-min" : ""}`}>
-            {step !== "kind" && <Faces small online={online} team={team} />}
-            {step !== "kind" && <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"}{cap.length > 3 ? "" : ` · ${site.name}`}</small></div>}
+          <div className={`cq-head ${step === "kind" && !msg ? "cq-head-min" : ""}`}>
+            {step === "kind" && !msg && <button className="cq-justmsg" onClick={() => { setMsg("open"); setErr(""); }}>Just have a question? Message us</button>}
+            {(step !== "kind" || msg) && <Faces small online={online} team={team} />}
+            {(step !== "kind" || msg) && <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"}{cap.length > 3 ? "" : ` · ${site.name}`}</small></div>}
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
+          {/* Not everyone wants to book: a quiet link lets them just send a message (Nicolette, Dec 11). It is an
+              email to the team, not a live chat, so the wording promises a reply by email and points to the phone for speed. */}
+          {msg ? (
+            <div className="cq-body cq-body-q" ref={body}>
+              <Us>Of course. Type your message and we&apos;ll reply by email. For a faster answer, call or text <a href={site.phoneHref}>{site.phone}</a>.</Us>
+              {msg === "open" ? (
+                <form className="cq-form" onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!name.trim()) return setErr("Please add your name.");
+                  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErr("Please check your email address.");
+                  if (!mText.trim()) return setErr("Please type your message.");
+                  setErr(""); setMsg("sent"); track("chat_message", { page_path: location.pathname });
+                  try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: savedPhone })); } catch {}
+                  fetch("/api/chat-lead", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+                    body: JSON.stringify({ ...a, name, email, message: mText, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - (t0.current || Date.now()) }) }).catch(() => {});
+                }} noValidate>
+                  <input type="text" name="name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
+                  <input type="email" name="email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <textarea rows={4} placeholder="Your message" aria-label="Your message" value={mText} onChange={(e) => setMText(e.target.value)} />
+                  <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+                  {err && <p className="cq-err" role="alert">{err}</p>}
+                  <button type="submit">Send message</button>
+                </form>
+              ) : (
+                <>
+                  <Me>{mText}</Me>
+                  <Us><b>Got it, thank you{name.trim() ? `, ${name.trim().split(/\s+/)[0]}` : ""}!</b> We&apos;ll reply to {email.trim()} shortly.</Us>
+                </>
+              )}
+              <Opts><button onClick={() => { setMsg(""); setErr(""); }}>{msg === "sent" ? "Book a notary now" : "Back to booking"}</button></Opts>
+            </div>
+          ) : (<>
           {/* One count for the whole quiz: in person or online, when, name and email, then the document questions. */}
           <div className="cq-prog" role="progressbar" aria-label="Booking progress" aria-valuemin={0} aria-valuemax={qTotal} aria-valuenow={qDone}>
             <span className="cq-prog-t"><b>{step === "book" ? "All questions done" : `Question ${Math.min(qDone + 1, qTotal)} of ${qTotal}`}</b><span>{step === "book" ? "Last step: pick your time" : qDone === 0 ? "Takes about 2 minutes" : `${Math.round((qDone / qTotal) * 100)}% done`}</span></span>
@@ -490,8 +525,10 @@ export default function ChatQuiz({ site }) {
               </>
             )}
           </div>
-          {step !== "kind" && <button className="cq-restart" onClick={restart}>Start over</button>}
-          {step === "kind" && site.reviews && <p className="cq-foot"><span aria-hidden="true">★★★★★</span> <b>{site.rating}</b> from {site.reviews} Google reviews</p>}
+          </>)}
+          {!msg && step !== "kind" && step !== "book" && <p className="cq-side"><button onClick={restart}>Start over</button><span aria-hidden="true">·</span><button onClick={() => { setMsg("open"); setErr(""); }}>Just send a message</button></p>}
+          {!msg && step === "book" && <button className="cq-restart" onClick={restart}>Start over</button>}
+          {!msg && step === "kind" && site.reviews && <p className="cq-foot"><span aria-hidden="true">★★★★★</span> <b>{site.rating}</b> from {site.reviews} Google reviews</p>}
         </div>
       )}
     </div>
