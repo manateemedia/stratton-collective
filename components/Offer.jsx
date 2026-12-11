@@ -56,7 +56,7 @@ const STACK = [
       "Printing up to 20 pages, free",
       "ID check and a proper record of your signing",
       "Scanning and emailing your finished documents",
-      "Two witnesses on request ($30 each)",
+      "Two witnesses on request ($40 each)",
       "A real person by call or text, before and after",
       `The ${GUARANTEE.name}: fixed free if anything is wrong`,
     ],
@@ -105,7 +105,7 @@ export function ValueStack({ tone = "", only, title = "Everything you get with e
             </div>
           ))}
         </div>
-        <p className="small muted offer-foot">Extra online stamps or signers are $10 each and online witnesses are $15 each. See the full <Link href="/pricing">price list</Link>.</p>
+        <p className="small muted offer-foot">Extra online stamps or signers are $10 each and online witnesses are $20 each. See the full <Link href="/pricing">price list</Link>.</p>
       </div>
     </section>
   );

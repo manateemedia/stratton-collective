@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 const faqs = [
-  ["How much does online notarization cost?", "$50 per session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $15."],
+  ["How much does online notarization cost?", "$50 per session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $20."],
   GUARANTEE.faq,
   ["What is an online notary?", "A Texas commissioned online notary who notarizes your document over a secure live video call instead of in person."],
   ["Is online notarization legal?", "Yes. Texas law allows online notarization by notaries commissioned by the Texas Secretary of State as online notaries. Most documents work this way. A few, like wills, have extra rules, so ask us first."],
