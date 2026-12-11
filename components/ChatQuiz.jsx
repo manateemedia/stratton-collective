@@ -17,12 +17,13 @@ const WHEN = ["Today", "Tomorrow", "This week", "Just planning ahead"];
 // For the two dropdown questions, opts are the exact option text in Calendly (that is what fills the form);
 // labels are the shorter wording shown on the buttons. If an option is reworded in Calendly, change it here too.
 const DETAILS = [
-  { key: "doc", q: "What are we notarizing?", opts: ["Power of attorney", "Will or trust", "Deed", "Vehicle title", "Affidavit"], other: "Something else", otherAsk: "No problem. What is the document called?", ph: "Name of the document" },
+  { key: "doc", multi: true, q: "What are we notarizing? Tap all that apply.", opts: ["Power of attorney", "Will or trust", "Deed", "Vehicle title", "Affidavit"], other: "Something else", ph: "Name of the other document" },
   { key: "pages", q: "About how many pages?", opts: ["1 to 5", "6 to 20", "More than 20", "Not sure"] },
   { key: "printed", only: "mobile", q: "Do you have the documents printed?", opts: ["I have the documents printed", "I need you the notary to print the documents"], labels: { "I have the documents printed": "Yes, they're printed", "I need you the notary to print the documents": "No, please print them for me" } },
-  { key: "witnesses", q: "Do your documents need witnesses?", opts: ["Yes, please provide witnesses for me", "Yes, but I have my own witnesses that are not related to the signers", "No, my documents do not need witnesses", "Not sure"], labels: { "Yes, please provide witnesses for me": "Yes, please bring witnesses", "Yes, but I have my own witnesses that are not related to the signers": "Yes, and I have my own (not related to the signers)", "No, my documents do not need witnesses": "No witnesses needed" } },
+  { key: "witnesses", q: "Do your documents need witnesses?", opts: ["Yes, please provide witnesses for me", "Yes, but I have my own witnesses that are not related to the signers", "No, my documents do not need witnesses"], labels: { "Yes, please provide witnesses for me": "Yes, please bring witnesses", "Yes, but I have my own witnesses that are not related to the signers": "Yes, and I have my own (not related to the signers)", "No, my documents do not need witnesses": "No witnesses needed" } },
   { key: "signers", q: "How many people are signing? (not counting the notary)", opts: ["1", "2", "3", "4 or more"], labels: { 1: "Just me" } },
-  { key: "address", only: "mobile", q: "Where should we meet you? Add the room number if you are at a hospital.", input: true, ph: "Street address, city", auto: "street-address" },
+  { key: "address", only: "mobile", q: "What is the exact address where we should meet you?", input: true,
+    fields: [{ ph: "Street address (number and street)", auto: "address-line1", req: "Please add the street address." }, { ph: "City", auto: "address-level2", req: "Please add the city." }, { ph: "Apt, suite or hospital room number (optional)", auto: "address-line2" }] },
   { key: "phone", q: "Last one: what is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
 ];
 const ORDER = ["kind", "how", "when", "contact", "details", "book"];
@@ -51,6 +52,8 @@ export default function ChatQuiz({ site }) {
   const [di, setDi] = useState(0);
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState("");
+  const [sel, setSel] = useState([]);
+  const [parts, setParts] = useState(["", "", ""]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [savedPhone, setSavedPhone] = useState("");
@@ -59,6 +62,9 @@ export default function ChatQuiz({ site }) {
   const [ink, setInk] = useState("262f6b");
   const t0 = useRef(0);
   const body = useRef(null);
+  const cal = useRef(null);
+  const [calH, setCalH] = useState(0);
+  const [booked, setBooked] = useState(false);
 
   useEffect(() => {
     try { const c = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().replace("#", ""); if (/^[0-9a-f]{6}$/i.test(c)) setInk(c); } catch {}
@@ -74,6 +80,40 @@ export default function ChatQuiz({ site }) {
     window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("keydown", onKey); document.body.classList.remove("cq-open"); };
   }, [open]);
+  // Calendly tells this page when a time is picked and how tall its form is. Once a time is picked, the
+  // calendar box grows to the full height of the filled-in form and the chat scrolls down to the payment
+  // section, so the visitor does not have to scroll past their own answers. (Calendly cannot be scrolled
+  // from outside, so growing the box and scrolling the chat is the only way.) Calendly's dropdowns open at
+  // the bottom of its box, which is why every dropdown answer must already be filled in from the chat.
+  useEffect(() => {
+    if (step !== "book") return;
+    let picked = false, until = 0, h = 0;
+    const toPayment = () => {
+      const b = body.current, f = cal.current;
+      if (!b || !f || !h) return;
+      const top = f.offsetTop + h - 900; // the payment section is roughly the last 900px of the form
+      b.scrollTo({ top: Math.max(f.offsetTop, top), behavior: "smooth" });
+    };
+    const onMsg = (e) => {
+      if (e.origin !== "https://calendly.com" || !e.data || typeof e.data.event !== "string") return;
+      const ev = e.data.event;
+      if (ev === "calendly.page_height") {
+        h = parseInt((e.data.payload || {}).height, 10) || 0;
+        if (picked && h) { setCalH(h); if (Date.now() < until) setTimeout(toPayment, 150); }
+      } else if (ev === "calendly.date_and_time_selected") {
+        picked = true; until = Date.now() + 4000;
+        track("chat_time_picked", { page_path: location.pathname });
+        if (h) { setCalH(h); setTimeout(toPayment, 600); }
+      } else if (ev === "calendly.event_scheduled") {
+        until = 0; setBooked(true);
+        track("chat_booked", { page_path: location.pathname });
+        setTimeout(() => { const b = body.current, f = cal.current; if (b && f) b.scrollTo({ top: f.offsetTop - 60, behavior: "smooth" }); }, 300);
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [step]);
+
   // Any link marked data-cq-open (the floating "Book a notary" button, the header button) opens the chat.
   useEffect(() => {
     const onClick = (e) => {
@@ -96,7 +136,7 @@ export default function ChatQuiz({ site }) {
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setErr(""); };
+  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); };
   const post = (answers, final) => fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
@@ -130,7 +170,7 @@ export default function ChatQuiz({ site }) {
   const answer = (value) => {
     const v = cur.key === "phone" ? usPhone(value) : value.trim();
     const next = { ...a, [cur.key]: v };
-    setA(next); setTyping(false); setDraft(""); setErr("");
+    setA(next); setTyping(false); setDraft(""); setSel([]); setErr("");
     track("chat_answer", { question: cur.key, answer: cur.input ? "(typed)" : v });
     if (di + 1 < details.length) return setDi(di + 1);
     if (cur.key === "phone") { try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: v })); } catch {} }
@@ -138,15 +178,28 @@ export default function ChatQuiz({ site }) {
     track("click_book", { link_url: base, page_path: location.pathname, source: "chat" });
     post(next, true);
   };
+  // Questions marked multi (the document list): tap as many as apply, plus an optional typed "Something else".
+  const toggle = (o) => { setErr(""); setSel((p) => (p.includes(o) ? p.filter((x) => x !== o) : [...p, o])); };
+  const submitMulti = () => {
+    const vals = [...cur.opts.filter((o) => sel.includes(o)), typing ? draft.trim() : ""].filter(Boolean);
+    if (!vals.length) return setErr(typing ? "Please type the name of the document." : "Please tap at least one.");
+    answer(vals.join(", "));
+  };
   const submitTyped = (e) => {
     e.preventDefault();
+    if (cur.fields) {
+      const miss = cur.fields.find((f, i) => f.req && !parts[i].trim());
+      if (miss) return setErr(miss.req);
+      const [street, city, room] = parts.map((x) => x.trim());
+      return answer([street, room, city].filter(Boolean).join(", "));
+    }
     const v = (draft || (cur.key === "phone" ? savedPhone : "")).trim();
     if (!v) return setErr("Please fill this in.");
     if (cur.key === "phone" && v.replace(/\D/g, "").length < 10) return setErr("Please check the phone number.");
     answer(v);
   };
 
-  const showInput = cur && (cur.input || typing);
+  const showInput = cur && !cur.multi && (cur.input || typing);
 
   return (
     <div className="cq">
@@ -223,13 +276,21 @@ export default function ChatQuiz({ site }) {
                     <div key={d.key} className="cq-q">
                       <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b></Us>
                       {done && <Me>{(d.labels || {})[a[d.key]] || a[d.key]}</Me>}
-                      {!done && typing && <><Me>{d.other}</Me><Us>{d.otherAsk}</Us></>}
                     </div>
                   );
                 })}
               </>
             )}
-            {step === "details" && cur && !showInput && (
+            {step === "details" && cur && cur.multi && (
+              <div className="cq-opts cq-multi">
+                {cur.opts.map((o) => <button key={o} type="button" className={sel.includes(o) ? "on" : ""} aria-pressed={sel.includes(o)} onClick={() => toggle(o)}>{o}</button>)}
+                <button type="button" className={typing ? "on" : ""} aria-pressed={typing} onClick={() => { setErr(""); setTyping(!typing); }}>{cur.other}</button>
+                {typing && <input className="cq-other" type="text" placeholder={cur.ph} aria-label={cur.ph} autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") submitMulti(); }} />}
+                {err && <p className="cq-err" role="alert">{err}</p>}
+                <button type="button" className="cq-next" onClick={submitMulti}>Next</button>
+              </div>
+            )}
+            {step === "details" && cur && !cur.multi && !showInput && (
               <Opts>
                 {cur.opts.map((o) => <button key={o} onClick={() => answer(o)}>{(cur.labels || {})[o] || o}</button>)}
                 {cur.other && <button onClick={() => setTyping(true)}>{cur.other}</button>}
@@ -237,8 +298,11 @@ export default function ChatQuiz({ site }) {
             )}
             {step === "details" && cur && showInput && (
               <form className="cq-form" onSubmit={submitTyped} noValidate autoComplete="on" key={cur.key}>
-                <input type={cur.type || "text"} name={cur.auto || cur.key} autoComplete={cur.auto || "off"} inputMode={cur.type === "tel" ? "tel" : undefined} placeholder={cur.ph} aria-label={cur.ph} autoFocus
-                  value={draft || (cur.key === "phone" && !draft ? savedPhone : "")} onChange={(e) => { setDraft(e.target.value); if (cur.key === "phone") setSavedPhone(""); }} />
+                {cur.fields && cur.fields.map((f, i) => (
+                  <input key={f.auto} type="text" name={f.auto} autoComplete={f.auto} placeholder={f.ph} aria-label={f.ph} autoFocus={i === 0} value={parts[i]} onChange={(e) => setParts((p) => p.map((x, j) => (j === i ? e.target.value : x)))} />
+                ))}
+                {!cur.fields && <input type={cur.type || "text"} name={cur.auto || cur.key} autoComplete={cur.auto || "off"} inputMode={cur.type === "tel" ? "tel" : undefined} placeholder={cur.ph} aria-label={cur.ph} autoFocus
+                  value={draft || (cur.key === "phone" && !draft ? savedPhone : "")} onChange={(e) => { setDraft(e.target.value); if (cur.key === "phone") setSavedPhone(""); }} />}
                 {err && <p className="cq-err" role="alert">{err}</p>}
                 <button type="submit">{di + 1 < details.length ? "Next" : "Pick my time"}</button>
                 {di + 1 === details.length && <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>}
@@ -247,7 +311,8 @@ export default function ChatQuiz({ site }) {
             {step === "book" && (
               <>
                 <Us>That&apos;s everything, {first}. No more questions! 🎉 <b>{a.when === "Today" ? "Tap a time for today" : a.when === "Tomorrow" ? "Tap a time for tomorrow" : "Tap a day and time"} below.</b> Your answers are already filled in, so all that&apos;s left is the $25 deposit to book.</Us>
-                <iframe title="Pick a time" src={embedUrl()} className="cq-cal" />
+                {booked && <Us>You&apos;re booked! 🎉 A confirmation is on its way to {email.trim()}.</Us>}
+                <iframe ref={cal} title="Pick a time" src={embedUrl()} className="cq-cal" style={calH ? { height: calH + 24 } : undefined} />
                 <p className="cq-fine">Calendar not loading? <a href={calUrl()}>Open the booking page</a>.</p>
               </>
             )}
