@@ -42,8 +42,9 @@ const VIDEO = "M4 9h16v14H4zM20 14l8-4v12l-8-4M9 27h6";
 const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : v.trim(); };
 
 const Faces = ({ small, big, online, team }) => (
-  <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${big ? "cq-faces-lg" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
-    {team.map((id) => <img key={id} src={`/team/${id}-sm.jpg`} alt="" width="44" height="44" />)}
+  <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${big ? "cq-faces-lg" : ""} ${big && team.length > 3 ? "cq-faces-many" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
+    {(big ? team : team.slice(0, 3)).map((id) => <img key={id} src={`/team/${id}-sm.jpg`} alt="" width="44" height="44" />)}
+    {!big && team.length > 3 && <b className="cq-more">+{team.length - 3}</b>}
     <i className="cq-dot" />
   </span>
 );
@@ -182,7 +183,8 @@ export default function ChatQuiz({ site }) {
   // Who shows in the bubble on this site: SITE.chatTeam in lib/site.js (file names in public/team, without "-sm.jpg").
   const team = site.team && site.team.length ? site.team : ["nicolette", "tara"];
   const cap = team.map((t) => t[0].toUpperCase() + t.slice(1));
-  const names = cap.length > 1 ? `${cap.slice(0, -1).join(", ")} and ${cap[cap.length - 1]}` : cap[0];
+  // Up to three people: show their names. A bigger team: show the business name instead.
+  const names = cap.length > 3 ? site.name : cap.length > 1 ? `${cap.slice(0, -1).join(", ")} and ${cap[cap.length - 1]}` : cap[0];
 
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
@@ -258,7 +260,7 @@ export default function ChatQuiz({ site }) {
       {!open && tease && (
         <div className="cq-tease" role="status" onClick={start}>
           <button className="cq-tease-x" aria-label="Dismiss" onClick={closeTease}>×</button>
-          <b>Hi, we&apos;re {names} 👋</b>
+          <b>{cap.length > 3 ? `Hi from the ${site.name} team 👋` : `Hi, we're ${names} 👋`}</b>
           <span>{online ? "Need something notarized? A few quick taps and you're booked." : "We're back online at 6am, but you can book your notary right now in a few quick taps."}</span>
         </div>
       )}
@@ -272,7 +274,7 @@ export default function ChatQuiz({ site }) {
         <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-label={`Book with ${site.name}`}>
           <div className={`cq-head ${step === "kind" ? "cq-head-min" : ""}`}>
             {step !== "kind" && <Faces small online={online} team={team} />}
-            {step !== "kind" && <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"} · {site.name}</small></div>}
+            {step !== "kind" && <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"}{cap.length > 3 ? "" : ` · ${site.name}`}</small></div>}
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
           <div className="cq-prog" role="progressbar" aria-label="Booking progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step === "book" ? 100 : step === "details" ? 75 + Math.round((di / Math.max(1, details.length)) * 20) : STEP_NO[step] * 25 - 15}><i style={{ width: `${step === "book" ? 100 : step === "details" ? 75 + Math.round((di / Math.max(1, details.length)) * 20) : STEP_NO[step] * 25 - 15}%` }} /></div>
