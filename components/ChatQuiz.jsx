@@ -318,7 +318,6 @@ export default function ChatQuiz({ site }) {
                   </button>
                 </div>
                 <button className="cq-how" onClick={() => setStep("how")}>Open to online. How does it work?</button>
-                <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>
                 <p className="cq-guar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z" fill="currentColor" /><path d="M8 12.2l2.8 2.8L16.2 9.6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg><span><b>{GUAR.name}.</b> {GUAR.short}</span></p>
               </div>
             ) : (
