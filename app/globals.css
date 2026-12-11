@@ -631,3 +631,6 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .cq-restart { margin-bottom: calc(10px + env(safe-area-inset-bottom)); }
   body.cq-open { overflow: hidden; }
 }
+.cq-body { position: relative; }
+/* room below the current question so it can scroll up to the top of the chat */
+.cq-body-q::after { content: ""; flex: none; height: 60vh; }
