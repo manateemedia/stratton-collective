@@ -48,7 +48,7 @@ const Teeth = ({ where }) => (
 );
 
 const HERO = {
-  chomp: { cls: "bk-chomp", kicker: "Hey Gainesville, need a notary?", h1: <>Chomp. <em>Stamp.</em> Done.</>, lead: "Mobile and online notary in Gainesville. We come to your home, office or hospital room, or meet you on video in minutes." },
+  chomp: { cls: "bk-chomp", kicker: "Hey Gainesville, need a notary?", h1: <><span>Chomp.</span> <em>Stamp.</em> <span>Done.</span></>, lead: "Mobile and online notary in Gainesville. We come to your home, office or hospital room, or meet you on video in minutes." },
   swamp: { cls: "bk-swamp", kicker: "Gainesville, we come to you", h1: <>Fastest stamp <em>in the swamp</em></>, lead: "Mobile and online notary in Gainesville and all of Alachua County. We come to your home, office or hospital room, or meet you on video in minutes." },
   later: { cls: "bk-later-hero", kicker: "Later, gator?", h1: <>Nope. <em>Notarized today.</em></>, lead: "Snappy service, no bite. We come to you anywhere around Gainesville, or meet you on video in minutes." },
 };
@@ -57,31 +57,45 @@ export default async function Page({ searchParams }) {
   const sp = (await searchParams) || {};
   const s = STICKERS[sp.s] ? sp.s : "chomp";
   const h = HERO[s];
+  const body = (
+    <>
+      <StarBar />
+      <p className="bk-kicker">{h.kicker}</p>
+      <h1 className="bk-h1">{h.h1}</h1>
+      <p className="bk-lead">{h.lead}</p>
+      <div className="bk-ctas">
+        <a className="bk-btn bk-btn-main" href="#book">Book a time</a>
+        <a className="bk-btn bk-btn-call" href={SITE.phoneHref}>Call {SITE.phone}</a>
+        <a className="bk-btn bk-btn-text" href={SITE.smsHref}>Text us</a>
+      </div>
+      <p className="bk-later"><a href="#save">Not ready to notarize yet? Save us for later</a></p>
+      <ul className="bk-chips">
+        <li>Open 7 days, 8am to 8pm</li>
+        <li>From $75, we come to you</li>
+        <li>Florida notary public</li>
+        <li>Witnesses available</li>
+      </ul>
+    </>
+  );
   return (
     <div className="bk">
       <ScanPing />
       <section className={`bk-hero ${h.cls}`}>
-        {s === "chomp" && <><div className="bk-art bk-jaw bk-jaw-top" /><Teeth where="top" /><div className="bk-art bk-jaw bk-jaw-bot" /><Teeth where="bot" /></>}
         {s === "swamp" && <><div className="bk-art bk-moon" /><Floater /><div className="bk-art bk-waterline" /></>}
         {s === "later" && <Stroller />}
-        <div className="wrap bk-hero-in">
-          <StarBar />
-          <p className="bk-kicker">{h.kicker}</p>
-          <h1 className="bk-h1">{h.h1}</h1>
-          <p className="bk-lead">{h.lead}</p>
-          <div className="bk-ctas">
-            <a className="bk-btn bk-btn-main" href="#book">Book a time</a>
-            <a className="bk-btn bk-btn-call" href={SITE.phoneHref}>Call {SITE.phone}</a>
-            <a className="bk-btn bk-btn-text" href={SITE.smsHref}>Text us</a>
+        {s === "chomp" ? (
+          <div className="wrap">
+            <div className="bk-mouth">
+              <div className="bk-art bk-jaw bk-jaw-top" /><Teeth where="top" /><div className="bk-art bk-jaw bk-jaw-bot" /><Teeth where="bot" />
+              <div className="bk-mouth-grid">
+                <div className="bk-hero-in">{body}</div>
+                <img className="bk-mouth-sticker" src="/stickers/chomp-lg.png" alt="" width="340" height="340" />
+              </div>
+            </div>
           </div>
-          <p className="bk-later"><a href="#save">Not ready to notarize yet? Save us for later</a></p>
-          <ul className="bk-chips">
-            <li>Open 7 days, 8am to 8pm</li>
-            <li>From $75, we come to you</li>
-            <li>Florida notary public</li>
-            <li>Witnesses available</li>
-          </ul>
-        </div>
+        ) : (
+          <div className="wrap bk-hero-in">{body}</div>
+        )}
       </section>
 
       <ReviewStrip />

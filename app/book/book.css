@@ -62,14 +62,21 @@
 /* Gator sticker variants: ?s=chomp (default), ?s=swamp, ?s=later. Each matches its printed sticker. */
 .bk-h1, .bk-h2, .bk-card-h, .bk-save-h { font-weight: 400; }
 .bk-art { position: absolute; pointer-events: none; }
-/* Chomp. Stamp. Done. : the hero is a gator mouth */
-.bk-chomp { background: #f4581c; padding: 96px 0 92px; }
-.bk-jaw { left: 0; right: 0; height: 22px; background: #3c9a4c; border-bottom: 5px solid #1f6b34; }
-.bk-jaw-top { top: 0; } .bk-jaw-bot { bottom: 0; border-bottom: 0; border-top: 5px solid #1f6b34; }
+/* Chomp. Stamp. Done. : a gator mouth card on navy, sized like a big sticker instead of a full-width band */
+.bk-chomp { background: #0b1c5c; padding: 34px 0 44px; }
+.bk-mouth { position: relative; overflow: hidden; max-width: 1080px; margin: 0 auto; background: linear-gradient(180deg, #d9440a 0%, #b93606 100%); border: 5px solid #07123f; border-radius: 36px; box-shadow: 10px 10px 0 #07123f; padding: 84px 48px 82px; }
+.bk-jaw { left: 0; right: 0; height: 24px; background: #2f8a40; border-bottom: 5px solid #1b5c2c; }
+.bk-jaw-top { top: 0; } .bk-jaw-bot { bottom: 0; border-bottom: 0; border-top: 5px solid #1b5c2c; }
 .bk-teeth { left: 0; width: 100%; height: 40px; display: block; }
-.bk-teeth-top { top: 24px; } .bk-teeth-bot { bottom: 24px; transform: scaleY(-1); }
-.bk-chomp .bk-h1 { text-shadow: 5px 5px 0 #0b1c5c; }
+.bk-teeth-top { top: 26px; } .bk-teeth-bot { bottom: 26px; transform: scaleY(-1); }
+.bk-mouth-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: center; }
+.bk-mouth-sticker { width: 340px; height: auto; transform: rotate(5deg); filter: drop-shadow(9px 11px 0 rgba(7, 18, 63, .6)); }
+.bk-chomp .bk-h1 { font-size: clamp(2.8rem, 5.4vw, 4.3rem); text-shadow: 5px 5px 0 #07123f; margin: 4px 0 14px; line-height: .98; }
+.bk-chomp .bk-h1 span, .bk-chomp .bk-h1 em { display: block; }
 .bk-chomp .bk-h1 em { font-style: normal; color: #ffe45c; }
+.bk-chomp .bk-lead, .bk-chomp .bk-later a { color: #ffffff; }
+.bk-chomp .bk-btn { border-color: #07123f; box-shadow: 3px 3px 0 #07123f; }
+@media (max-width: 900px) { .bk-chomp { padding: 14px 0 22px; } .bk-chomp > .wrap { padding: 0 10px; } .bk-mouth { padding: 84px 18px 82px; border-radius: 26px; box-shadow: 6px 6px 0 #07123f; } .bk-mouth-grid { grid-template-columns: 1fr; } .bk-mouth-sticker { display: none; } }
 /* Fastest Stamp in the Swamp: gator floating at night */
 .bk-swamp { background: linear-gradient(180deg, #0b1c5c 0, #0b1c5c 112px, #16379f 112px, #12308f 100%); padding-top: 150px; }
 .bk-moon { top: 18px; right: 6%; width: 64px; height: 64px; border-radius: 50%; box-shadow: -14px 10px 0 0 #ffe9a8; transform: translate(14px, -10px); }
@@ -88,5 +95,5 @@
 .bk-later-hero .bk-h1 { font-family: "Bungee", sans-serif; color: #12308f; text-shadow: none; font-size: clamp(2.3rem, 9vw, 4.4rem); margin-top: 4px; }
 .bk-later-hero .bk-h1 em { font-style: normal; color: #b63a08; }
 .bk-later-hero .bk-chips li { background: #ffffff; border: 2px solid #12308f; }
-@media (max-width: 760px) { .bk-stroller { position: relative; right: auto; top: auto; display: block; width: 86%; margin: 0 auto 6px; } .bk-later-hero { padding-top: 40px; } .bk-chomp { padding: 84px 0 84px; } }
+@media (max-width: 760px) { .bk-stroller { position: relative; right: auto; top: auto; display: block; width: 86%; margin: 0 auto 6px; } .bk-later-hero { padding-top: 40px; } }
 @media (max-width: 640px) { .bk-kicker { font-size: 1.5rem; } }
