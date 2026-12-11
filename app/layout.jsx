@@ -3,6 +3,7 @@ import { SITE } from "@/lib/site";
 import { TOWNS } from "@/lib/towns";
 import { Header, Footer, StickyBook, JsonLd } from "@/components/ui";
 import BackToTop from "@/components/BackToTop";
+import ChatQuiz from "@/components/ChatQuiz";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -70,6 +71,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <StickyBook />
         <BackToTop />
+        <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, answerSlot: SITE.chatAnswerSlot || "" }} />
         <JsonLd data={business} />
       </body>
     </html>
