@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 import { TOWNS } from "@/lib/towns";
 import { Header, Footer, StickyBook, JsonLd } from "@/components/ui";
 import BackToTop from "@/components/BackToTop";
+import PostPing from "@/components/PostPing";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -77,6 +78,7 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
+        <PostPing />
         <main id="main">{children}</main>
         <Footer />
         <StickyBook />

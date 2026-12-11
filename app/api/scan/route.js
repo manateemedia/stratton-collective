@@ -52,7 +52,7 @@ export async function POST(req) {
     body: JSON.stringify({
       from: FROM, to: [SITE.email, ...(SITE.leadCopyTo || [])],
       subject: `${via ? `👍 ${via} tap` : "📍 Sticker scan"}: ${what} · ${city || "unknown city"} · ${dev}`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>Someone just opened your Gainesville sticker page. They haven't left their info, so we don't know who they are. If they save their info or book, you'll get a separate email.</p><table>${rows}</table><p style="color:#999;font-size:12px">Location is approximate, based on their phone's internet connection.</p></div>`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>${post ? "Someone tapped the link in a Facebook post and landed on the website." : "Someone just opened your Gainesville sticker page."} They haven't left their info, so we don't know who they are. If they save their info or book, you'll get a separate email.</p><table>${rows}</table><p style="color:#999;font-size:12px">Location is approximate, based on their phone's internet connection.</p></div>`,
     }),
   }).then(async (r) => { if (!r.ok) console.error("scan alert send failed", r.status, (await r.text()).slice(0, 300)); }).catch((e) => console.error("scan alert error", String(e)));
   return Response.json({ ok: true });
