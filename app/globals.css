@@ -716,3 +716,8 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .cq-guar > span span { font-size: .9rem; color: var(--muted); }
 .cq-form textarea { padding: 10px 12px; border: 1.5px solid #c9cddc; border-radius: 10px; font: 400 16px var(--sans); color: var(--text); width: 100%; resize: vertical; }
 .cq-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+/* Quiet side door: just send a message instead of booking */
+.cq-justmsg { align-self: center; margin: 0 auto 0 0; padding: 8px 4px; border: 0; background: none; color: var(--muted); font: 500 .82rem var(--sans); text-decoration: underline; cursor: pointer; }
+.cq-side { display: flex; justify-content: center; align-items: center; gap: 4px; margin: 0 0 8px; color: var(--muted); }
+.cq-side button { padding: 6px 8px; border: 0; background: none; color: var(--muted); font: 600 .8rem var(--sans); text-decoration: underline; cursor: pointer; }
+@media (max-width: 640px) { .cq-side { margin-bottom: calc(10px + env(safe-area-inset-bottom)); } }
