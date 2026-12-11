@@ -73,7 +73,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <StickyBook />
         <BackToTop />
-        <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, slots: SITE.chatSlots || {}, tz: SITE.chatTimeZone, team: SITE.chatTeam, prices: PRICING.map(({ name, price }) => ({ name, price })), onlinePrice: SITE.onlinePrice, rating: SITE.rating, reviews: SITE.reviewCount, witness: SITE.witnessPrice, photos: { mobile: img(IMG.livingRoom, 500, 560), online: img(IMG.videoCall, 500, 560) } }} />
+        <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, slots: SITE.chatSlots || {}, tz: SITE.chatTimeZone, team: SITE.chatTeam, prices: PRICING.map(({ name, price }) => ({ name, price })), onlinePrice: SITE.onlinePrice, rating: SITE.rating, reviews: SITE.reviewCount, witness: SITE.witnessPrice, region: SITE.region, photos: { mobile: img(IMG.livingRoom, 500, 560), online: img(IMG.videoCall, 500, 560) } }} />
         <JsonLd data={business} />
       </body>
     </html>
