@@ -190,6 +190,9 @@ export default function ChatQuiz({ site }) {
   const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
   const cur = details[di];
   const past = (s) => ORDER.indexOf(step) > ORDER.indexOf(s);
+  // Progress across the whole quiz. Before they choose, assume the in-person set of questions.
+  const qTotal = 3 + (a.kind ? details.length : DETAILS.length);
+  const qDone = step === "book" ? qTotal : step === "details" ? 3 + di : step === "price" ? 3 : step === "contact" ? 2 : step === "when" ? 1 : 0;
   const first = name.trim().split(" ")[0];
   const legal = LEGAL[site.region] || LEGAL.FL;
   // What it will cost, said once right after name and email, so nobody reaches the $25 deposit without having
@@ -298,11 +301,14 @@ export default function ChatQuiz({ site }) {
             {step !== "kind" && <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"}{cap.length > 3 ? "" : ` · ${site.name}`}</small></div>}
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
-          <div className="cq-prog" role="progressbar" aria-label="Booking progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step === "book" ? 100 : step === "details" ? 75 + Math.round((di / Math.max(1, details.length)) * 20) : STEP_NO[step] * 25 - 15}><i style={{ width: `${step === "book" ? 100 : step === "details" ? 75 + Math.round((di / Math.max(1, details.length)) * 20) : STEP_NO[step] * 25 - 15}%` }} /></div>
+          {/* One count for the whole quiz: in person or online, when, name and email, then the document questions. */}
+          <div className="cq-prog" role="progressbar" aria-label="Booking progress" aria-valuemin={0} aria-valuemax={qTotal} aria-valuenow={qDone}>
+            <span className="cq-prog-t"><b>{step === "book" ? "All questions done" : `Question ${Math.min(qDone + 1, qTotal)} of ${qTotal}`}</b><span>{step === "book" ? "Last step: pick your time" : qDone === 0 ? "Takes about 2 minutes" : `${Math.round((qDone / qTotal) * 100)}% done`}</span></span>
+            <span className="cq-prog-bar"><i style={{ width: `${Math.max(4, Math.round((qDone / qTotal) * 100))}%` }} /></span>
+          </div>
           <div className={`cq-body ${step === "book" ? "" : step === "kind" ? "cq-body-intro" : "cq-body-q"}`} ref={body}>
             {step === "kind" ? (
               <div className="cq-intro">
-                <p className="cq-step">Book in about 2 minutes</p>
                 <Faces big online={online} team={team} />
                 <span className={`cq-pill ${online ? "" : "cq-off"}`}>{online ? "Online now" : "Back online at 6am. Book any time."}</span>
                 <h2 className="cq-hello">Hi! Thanks for choosing {site.name}.</h2>
@@ -398,7 +404,7 @@ export default function ChatQuiz({ site }) {
                   if (!done && i !== di) return null;
                   return (
                     <div key={d.key} className="cq-q">
-                      <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b>{d.fee && site.witness && <span className="cq-sub">{a.kind === "online" ? `If you need us to provide them, online witnesses are ${site.witness.online} each. Each witness is another person who joins your video call.` : `If you need us to bring them, witnesses are ${site.witness.mobile} each. Each witness is another person who comes out to your signing, so with two witnesses that's three of us at your door.`}</span>}</Us>
+                      <Us><b>{d.q}</b>{d.fee && site.witness && <span className="cq-sub">{a.kind === "online" ? `If you need us to provide them, online witnesses are ${site.witness.online} each. Each witness is another person who joins your video call.` : `If you need us to bring them, witnesses are ${site.witness.mobile} each. Each witness is another person who comes out to your signing, so with two witnesses that's three of us at your door.`}</span>}</Us>
                       {done && <Me>{(d.labels || {})[a[d.key]] || a[d.key]}</Me>}
                     </div>
                   );
