@@ -105,6 +105,12 @@ export default function ChatQuiz({ site }) {
     const q = new URLSearchParams({ name: name.trim(), email: email.trim() });
     const slots = (site.slots || {})[a.kind] || {};
     for (const d of DETAILS) if (slots[d.key] && a[d.key]) q.set(slots[d.key], a[d.key]);
+    // Today or Tomorrow: open Calendly straight on that day's list of times, so there is no date to pick.
+    if (a.when === "Today" || a.when === "Tomorrow") {
+      const d = new Date(); if (a.when === "Tomorrow") d.setDate(d.getDate() + 1);
+      const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      q.set("month", ymd.slice(0, 7)); q.set("date", ymd);
+    }
     if (slots.location && a.address) q.set("location", a.address); // Calendly's own required Location box
     return `${base}?${q.toString()}`;
   };
@@ -238,7 +244,7 @@ export default function ChatQuiz({ site }) {
             )}
             {step === "book" && (
               <>
-                <Us>That&apos;s everything, {first}! <b>Pick a time below.</b> Your answers are already filled in, so you just confirm them and pay the $25 deposit to book.</Us>
+                <Us>That&apos;s everything, {first}. No more questions! 🎉 <b>{a.when === "Today" ? "Tap a time for today" : a.when === "Tomorrow" ? "Tap a time for tomorrow" : "Tap a day and time"} below.</b> Your answers are already filled in, so all that&apos;s left is the $25 deposit to book.</Us>
                 <iframe title="Pick a time" src={embedUrl()} className="cq-cal" />
                 <p className="cq-fine">Calendar not loading? <a href={calUrl()}>Open the booking page</a>.</p>
               </>
