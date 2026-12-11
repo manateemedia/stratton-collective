@@ -23,7 +23,7 @@ export async function POST(req) {
   const kind = KIND[clean(d.kind, 20)] || "Not answered";
   const when = clean(d.when, 40);
   const final = d.final === true;
-  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["When", when], ["Phone", clean(d.phone, 40)], ["Document", clean(d.doc, 120)], ["Pages", clean(d.pages, 40)], ["Printed", clean(d.printed, 60)], ["Witnesses", clean(d.witnesses, 20)], ["People signing", clean(d.signers, 20)], ["Address", clean(d.address, 300)], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
+  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["When", when], ["Place they tapped on the site", clean(d.place, 80)], ["Phone", clean(d.phone, 40)], ["Document", clean(d.doc, 120)], ["Pages", clean(d.pages, 40)], ["Printed", clean(d.printed, 60)], ["Witnesses", clean(d.witnesses, 20)], ["People signing", clean(d.signers, 20)], ["Address", clean(d.address, 300)], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   const hot = /today|tomorrow/i.test(when) ? "🔥 " : "";
   const r = await fetch("https://api.resend.com/emails", {
