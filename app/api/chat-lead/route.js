@@ -1,8 +1,8 @@
 import { SITE } from "@/lib/site";
 
 // Lead email from the chat quiz in the corner of every page (components/ChatQuiz.jsx).
-// Sent when the visitor enters a name and email, just before the calendar shows, so we can follow up
-// even if they never pick a time. Nothing is stored. Uses the same Resend key as the other forms.
+// Sent twice: when the visitor enters a name and email, and again with every answer just before the
+// calendar shows, so we can follow up even if they never pick a time or pay. Nothing is stored. Uses the same Resend key as the other forms.
 const TO = "info@strattoncollective.org";
 // Gainesville sends from the Austin mail domain until mail.strattoncollective.org is set up in Resend.
 const FROM_DOMAIN = "mail.theatxnotary.com";
@@ -22,7 +22,8 @@ export async function POST(req) {
 
   const kind = KIND[clean(d.kind, 20)] || "Not answered";
   const when = clean(d.when, 40);
-  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["When", when], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
+  const final = d.final === true;
+  const rows = [["Name", name], ["Email", email], ["Wants", kind], ["When", when], ["Phone", clean(d.phone, 40)], ["Document", clean(d.doc, 120)], ["Pages", clean(d.pages, 40)], ["Printed", clean(d.printed, 60)], ["Witnesses", clean(d.witnesses, 20)], ["Address", clean(d.address, 300)], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   const hot = /today|tomorrow/i.test(when) ? "🔥 " : "";
   const r = await fetch("https://api.resend.com/emails", {
@@ -32,8 +33,8 @@ export async function POST(req) {
       from: `${SITE.city} chat leads <signups@${FROM_DOMAIN}>`,
       to: [TO, ...(SITE.leadCopyTo || [])],
       reply_to: email,
-      subject: `${maybeSpam ? "[Possible spam] " : hot}Website chat lead: ${name || email} (${kind}, ${when || "no date"})`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>Someone finished the chat quiz on ${esc(SITE.name)} and was sent to the calendar. If no booking arrives from them soon, reply to this email to follow up.</p><table>${rows}</table></div>`,
+      subject: `${maybeSpam ? "[Possible spam] " : hot}Website chat ${final ? "details" : "lead"}: ${name || email} (${kind}, ${when || "no date"})`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>${final ? `Someone answered every question in the chat on ${esc(SITE.name)} and is now at the calendar and the $25 deposit. If no booking arrives from them soon, call, text or reply to follow up.` : `Someone started the chat quiz on ${esc(SITE.name)} and gave their name and email. A second email follows if they answer the rest of the questions.`}</p><table>${rows}</table></div>`,
     }),
   });
   if (!r.ok) console.error("Resend send failed", r.status, (await r.text()).slice(0, 300));
