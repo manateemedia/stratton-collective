@@ -693,3 +693,6 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .cq-tile-photo .cq-tile-p { color: #f3d58a; font-size: 1rem; }
 .cq-tile-photo small { color: #e4e7f5; }
 .cq-sub { display: block; margin-top: 6px; font-size: .88rem; font-weight: 400; color: var(--muted); }
+.cq-prices { display: grid; gap: 0; margin: 8px 0; }
+.cq-prices > span { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.cq-prices > span b { white-space: nowrap; }
