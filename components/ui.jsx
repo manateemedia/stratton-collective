@@ -213,7 +213,7 @@ export function HomeHero() {
           <p className="lead">Home, office, hospital bed or jail, anywhere in Citrus County. Or sign online in minutes.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
-            <a className="btn btn-paper" href={SITE.bookMobile}>Book online</a>
+            <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>
           </div>
           <p className="hero-rating">
             <span className="stars" aria-hidden>★★★★★</span>

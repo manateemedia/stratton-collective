@@ -81,6 +81,7 @@ export default function ChatQuiz({ site }) {
   const t0 = useRef(0);
   const body = useRef(null);
   const cal = useRef(null);
+  const aRef = useRef(a); aRef.current = a;
   const fromLink = useRef(false);   // opened from a Calendly booking link: the site already counted that click
   const [calH, setCalH] = useState(0);
   const [booked, setBooked] = useState(false);
@@ -174,6 +175,10 @@ export default function ChatQuiz({ site }) {
         setA({ kind, when: "", place: el.getAttribute("data-cq-place") || "", preset: true });
         setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false);
         setStep("when");
+      } else if (aRef.current.preset) {
+        // A plain "Book a notary" button always lets them choose in person or online, even if an earlier
+        // button had already picked one for them.
+        restart();
       }
       track("chat_open", { page_path: location.pathname, source: fromLink.current ? "book_link" : kind ? "place_tile" : "book_button" });
     };
