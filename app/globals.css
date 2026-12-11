@@ -620,3 +620,14 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 
 /* phone home page: breathing room and a divider between the review line and "What do you need notarized?" */
 @media (max-width: 700px) { .needs-card { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); border-radius: 0; } }
+
+/* chat quiz on phones: a full-screen quiz, not a floating box */
+@media (max-width: 640px) {
+  .cq-panel, .cq-panel-book { top: 0; right: 0; bottom: 0; left: 0; width: auto; max-width: none; height: auto; border-radius: 0; box-shadow: none; }
+  .cq-head { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .cq-body { padding: 20px 16px 12px; gap: 12px; }
+  .cq-msg { font-size: 1.02rem; }
+  .cq-opts button, .cq-opts a { min-height: 52px; font-size: 1.02rem; }
+  .cq-restart { margin-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  body.cq-open { overflow: hidden; }
+}
