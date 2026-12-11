@@ -709,3 +709,5 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .cq-side { display: flex; justify-content: center; align-items: center; gap: 4px; margin: 0 0 8px; color: var(--muted); }
 .cq-side button { padding: 6px 8px; border: 0; background: none; color: var(--muted); font: 600 .8rem var(--sans); text-decoration: underline; cursor: pointer; }
 @media (max-width: 640px) { .cq-side { margin-bottom: calc(10px + env(safe-area-inset-bottom)); } }
+/* Inner pages: no book and call buttons under the headline where the floating bar already shows them */
+@media (max-width: 899px) { .hero-book { display: none; } }

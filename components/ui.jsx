@@ -279,8 +279,8 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", showBook 
           {kicker && <p className="kicker">{kicker}</p>}
           <h1>{title}</h1>
           {lead && <p className="lead">{lead}</p>}
-          {showBook && <BookButtons primary={primary} />}
-          {showBook && <a className="call-link" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>}
+          {/* Hidden on phones and tablets, where the floating Call or text / Book a notary bar is always on screen (Nicolette, Dec 11). */}
+          {showBook && <div className="hero-book"><BookButtons primary={primary} /><a className="call-link" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a></div>}
           {children}
         </div>
         <div className="hero-media">
