@@ -5,6 +5,7 @@ import { TOWNS } from "@/lib/towns";
 import { Header, Footer, StickyBook, JsonLd } from "@/components/ui";
 import BackToTop from "@/components/BackToTop";
 import ChatQuiz from "@/components/ChatQuiz";
+import { IMG, img } from "@/lib/images";
 import PostPing from "@/components/PostPing";
 
 export const metadata = {
@@ -84,7 +85,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <StickyBook />
         <BackToTop />
-        <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, slots: SITE.chatSlots || {}, tz: SITE.chatTimeZone, team: SITE.chatTeam, prices: PRICING.map(({ name, price }) => ({ name, price })), onlinePrice: SITE.onlinePrice, rating: SITE.rating, reviews: SITE.reviewCount }} />
+        <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, slots: SITE.chatSlots || {}, tz: SITE.chatTimeZone, team: SITE.chatTeam, prices: PRICING.map(({ name, price }) => ({ name, price })), onlinePrice: SITE.onlinePrice, rating: SITE.rating, reviews: SITE.reviewCount, photos: { mobile: img(IMG.livingRoom, 500, 560), online: img(IMG.videoCall, 500, 560) } }} />
         <JsonLd data={business} />
         <JsonLd data={website} />
         <Analytics />

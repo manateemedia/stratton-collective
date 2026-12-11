@@ -287,11 +287,13 @@ export default function ChatQuiz({ site }) {
                 <h2 className="cq-hello">Hi! Thanks for choosing {site.name}.</h2>
                 <p className="cq-ask">Would you like us to come to you, or sign online by video?</p>
                 <div className="cq-tiles">
-                  <button className="cq-tile cq-tile-a" onClick={() => pick("kind", "mobile", "when")}>
-                    <Icon d={CAR} /><b>Come to me</b><span className="cq-tile-p">{tier("Basic") || "From $75"}</span><small>Home, office or hospital</small>
+                  <button className="cq-tile cq-tile-photo" onClick={() => pick("kind", "mobile", "when")}>
+                    {site.photos && <img src={site.photos.mobile} alt="" loading="eager" />}
+                    <span className="cq-tile-t"><b>Come to me</b><span className="cq-tile-p">{tier("Basic") || "From $75"}</span><small>Home, office or hospital</small></span>
                   </button>
-                  <button className="cq-tile cq-tile-b" onClick={() => pick("kind", "online", "when")}>
-                    <Icon d={VIDEO} /><b>Online by video</b><span className="cq-tile-p">{site.onlinePrice || "From $50"}</span><small>Phone or computer</small>
+                  <button className="cq-tile cq-tile-photo" onClick={() => pick("kind", "online", "when")}>
+                    {site.photos && <img src={site.photos.online} alt="" loading="eager" />}
+                    <span className="cq-tile-t"><b>Online by video</b><span className="cq-tile-p">{site.onlinePrice || "From $50"}</span><small>Phone or computer</small></span>
                   </button>
                 </div>
                 <button className="cq-how" onClick={() => setStep("how")}>Open to online. How does it work?</button>
