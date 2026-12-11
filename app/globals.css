@@ -647,3 +647,34 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 /* room below the current question so it can scroll up to the top of the chat */
 .cq-body-q::before { content: ""; flex: none; height: 42vh; }
 .cq-body-q::after { content: ""; flex: none; height: 60vh; }
+
+/* chat quiz first screen (Nicolette picked "option B", Dec 11): big faces, greeting, two colour tiles with prices */
+.cq-prog { height: 5px; background: var(--line); flex: none; }
+.cq-prog i { display: block; height: 100%; background: var(--seal); transition: width .3s ease; }
+.cq-head-min { background: #fff; padding: 4px 6px 0; justify-content: flex-end; }
+.cq-head-min .cq-x { color: var(--ink-deep); }
+.cq-head-min .cq-x:hover { background: var(--mist); }
+.cq-head-min + .cq-prog + .cq-body, .cq-body-intro { background: #fff; }
+.cq-body-intro { justify-content: center; padding-top: 4px; }
+.cq-intro { display: flex; flex-direction: column; align-items: stretch; gap: 14px; text-align: center; margin: auto 0; }
+.cq-intro > .cq-faces, .cq-intro > .cq-pill { align-self: center; }
+.cq-step { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--seal); }
+.cq-faces-lg img { width: 80px; height: 80px; border-width: 3px; }
+.cq-faces-lg img + img { margin-left: -22px; }
+.cq-faces-lg .cq-dot { width: 18px; height: 18px; border-width: 3px; right: 2px; bottom: 3px; }
+.cq-pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: #e3f4ea; color: #12683f; font-weight: 700; font-size: .8rem; }
+.cq-pill.cq-off { background: var(--mist); color: var(--muted); }
+.cq-hello { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.15; color: var(--ink-deep); }
+.cq-ask { margin: 0; font-size: 1.08rem; line-height: 1.4; font-weight: 700; color: var(--text); }
+.cq-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cq-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 10px; border-radius: 16px; border: 2px solid; cursor: pointer; font-family: var(--sans); text-align: center; transition: transform .12s; }
+.cq-tile:active { transform: scale(.97); }
+.cq-tile b { font-family: var(--serif); font-weight: 400; font-size: 1.28rem; line-height: 1.15; color: var(--ink-deep); }
+.cq-tile small { font-size: .8rem; line-height: 1.35; color: #2c3350; }
+.cq-tile-p { font-weight: 700; font-size: 1.05rem; }
+.cq-tile-a { background: #dbe5f8; border-color: #6f86c9; color: #1f3a8a; }
+.cq-tile-b { background: #f8dedb; border-color: #cf7b73; color: #8c2a22; }
+.cq-how { min-height: 50px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 700 1rem var(--sans); cursor: pointer; }
+.cq-foot { margin: 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; text-align: center; font-size: .88rem; color: var(--text); }
+.cq-foot span { color: #b8860b; letter-spacing: 2px; }
+@media (min-width: 641px) { .cq-faces-lg img { width: 60px; height: 60px; } .cq-faces-lg img + img { margin-left: -16px; } .cq-hello { font-size: 1.4rem; } .cq-tile { padding: 14px 8px; } .cq-intro { gap: 10px; } }
