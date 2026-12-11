@@ -166,6 +166,7 @@ export default function ChatQuiz({ site }) {
       q.set("month", ymd.slice(0, 7)); q.set("date", ymd);
     }
     if (slots.location && a.address) q.set("location", a.address); // Calendly's own required Location box
+    for (const [k, v] of Object.entries(slots.fixed || {})) q.set(k, v); // set answers for boxes the chat does not ask about
     return `${base}?${q.toString()}`;
   };
   const embedUrl = () => `${calUrl()}&embed_domain=${encodeURIComponent(typeof location === "undefined" ? "" : location.hostname)}&embed_type=Inline&hide_gdpr_banner=1&primary_color=${ink}`;
