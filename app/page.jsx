@@ -13,7 +13,7 @@ export const metadata = {
 
 const faqs = [
   ["How fast can a mobile notary get to me in Gainesville?", "Most days we can be there the same day, often within a few hours. For emergencies within 20 miles of Gainesville we offer service within the hour. Call or text to confirm."],
-  ["How much does a mobile notary cost in Gainesville?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat within 20 miles. Witnesses are $30 each in person."],
+  ["How much does a mobile notary cost in Gainesville?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat within 20 miles. Witnesses are $40 each in person."],
   ["What do I need to bring?", "A current government photo ID such as a driver license or passport, and your documents unsigned. Do not sign before we arrive. If your document needs witnesses, we can bring them."],
   ["Can you come to the hospital?", "Yes. We visit patients at UF Health Shands, North Florida Regional, the Malcom Randall VA and senior living communities. The signer must be alert and able to understand what they are signing."],
   GUARANTEE.faq,

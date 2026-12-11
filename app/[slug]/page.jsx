@@ -130,14 +130,14 @@ function PlacePage({ p }) {
     ? [
         [`Is there a notary inside ${p.name}?`, `Some hospitals have staff notaries, but their hours are limited and many are not allowed to notarize personal documents like powers of attorney or wills for patients. A mobile notary comes to the bedside at ${p.name} on your schedule, including evenings and weekends.`],
         [`How fast can a notary get to ${p.short}?`, p.city === "Gainesville" ? "Often within the hour for emergencies and the same day for most requests. Call or text for the quickest answer." : "Visits outside Gainesville are scheduled ahead. Call and we will tell you the soonest time."],
-        ["Do you bring witnesses?", "Yes. Powers of attorney, wills and many healthcare documents need two witnesses. We bring them for $30 each."],
+        ["Do you bring witnesses?", "Yes. Powers of attorney, wills and many healthcare documents need two witnesses. We bring them for $40 each."],
         ["What if the patient is not alert?", "We can only notarize when the signer understands what they are signing. We will come back when they are more alert."],
         ["What does the patient need?", "A government photo ID (ask the nurse if it is in hospital property) and the unsigned document. Email it to us and we print it."],
       ]
     : [
         [`How do I set up a notary visit at ${p.short}?`, "Call or text with the inmate's full name, booking or inmate number and the document. We confirm the facility's rules and the soonest time."],
         ["Can the inmate's ID be used?", "The facility decides how property IDs are handled. We plan identification with staff before the visit."],
-        ["How much does it cost?", "$175 per visit. Witnesses, if your document needs them, are $30 each."],
+        ["How much does it cost?", "$175 per visit. Witnesses, if your document needs them, are $40 each."],
         ["Who gets the signed document?", "Tell us who should receive the original. We can hand it to family, an attorney or mail it."],
       ];
   return (
@@ -182,7 +182,7 @@ function PlacePage({ p }) {
           <div className="wrap narrow">
             <h2>Jail and prison notary pricing</h2>
             <p className="big-price">$175 <span>per visit</span></p>
-            <p>Covers travel, facility check-in and wait time. Witnesses are $30 each if your document needs them.</p>
+            <p>Covers travel, facility check-in and wait time. Witnesses are $40 each if your document needs them.</p>
             <a className="btn btn-ink" href={SITE.phoneHref}>Call or text to schedule</a>
           </div>
         </section>
@@ -202,7 +202,7 @@ function PlacePage({ p }) {
 
 function EverydayPage({ e }) {
   const faqs = [
-    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat within 20 miles of Gainesville. Witnesses are $30 each."],
+    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat within 20 miles of Gainesville. Witnesses are $40 each."],
     ["How soon can you meet me?", "Most days, the same day. Call or text for the fastest answer, or book online and we confirm within the hour."],
     ["What do I need to bring?", "A current government photo ID for every signer and your documents, unsigned."],
   ];
