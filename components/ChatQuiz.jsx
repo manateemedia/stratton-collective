@@ -21,7 +21,7 @@ const DETAILS = [
   { key: "doc", multi: true, q: "What are we notarizing? Tap all that apply.", opts: ["Power of attorney", "Will or trust", "Deed", "Vehicle title", "Affidavit"], other: "Something else", ph: "Name of the other document" },
   { key: "pages", q: "About how many pages?", opts: ["1 to 5", "6 to 20", "More than 20", "Not sure"] },
   { key: "printed", only: "mobile", q: "Do you have the documents printed?", opts: ["I have the documents printed", "I need you the notary to print the documents"], labels: { "I have the documents printed": "Yes, they're printed", "I need you the notary to print the documents": "No, please print them for me" } },
-  { key: "witnesses", q: "Do your documents need witnesses?", opts: ["Yes, please provide witnesses for me", "Yes, but I have my own witnesses that are not related to the signers", "No, my documents do not need witnesses"], labels: { "Yes, please provide witnesses for me": "Yes, please bring witnesses", "Yes, but I have my own witnesses that are not related to the signers": "Yes, and I have my own (not related to the signers)", "No, my documents do not need witnesses": "No witnesses needed" } },
+  { key: "witnesses", q: "Do your documents need witnesses?", fee: true, opts: ["Yes, please provide witnesses for me", "Yes, but I have my own witnesses that are not related to the signers", "No, my documents do not need witnesses"], labels: { "Yes, please provide witnesses for me": "Yes, please bring witnesses", "Yes, but I have my own witnesses that are not related to the signers": "Yes, and I have my own (not related to the signers)", "No, my documents do not need witnesses": "No witnesses needed" } },
   { key: "signers", q: "How many people are signing? (not counting the notary)", opts: ["1", "2", "3", "4 or more"], labels: { 1: "Just me" } },
   { key: "address", only: "mobile", q: "What is the exact address where we should meet you?", input: true,
     fields: [{ ph: "Street address (number and street)", auto: "address-line1", req: "Please add the street address." }, { ph: "City", auto: "address-level2", req: "Please add the city." }, { ph: "Apt, suite or hospital room number (optional)", auto: "address-line2" }] },
@@ -357,7 +357,7 @@ export default function ChatQuiz({ site }) {
                   if (!done && i !== di) return null;
                   return (
                     <div key={d.key} className="cq-q">
-                      <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b></Us>
+                      <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b>{d.fee && site.witness && <span className="cq-sub">{a.kind === "online" ? `If you need us to provide them, online witnesses are ${site.witness.online} each.` : `If you need us to bring them, witnesses are ${site.witness.mobile} each.`}</span>}</Us>
                       {done && <Me>{(d.labels || {})[a[d.key]] || a[d.key]}</Me>}
                     </div>
                   );

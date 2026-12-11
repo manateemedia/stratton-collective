@@ -13,7 +13,7 @@ const faqs = [
   ["How does the inmate prove who they are?", "Their ID is usually in jail property. Each facility decides how it can be used. If no ID is available, Florida allows identification by credible witnesses in some cases."],
   ["What documents are signed in jail most often?", "Powers of attorney so family can manage money, cars or property, affidavits, vehicle title paperwork and consent forms for children."],
   ["Can you bring the document in?", "Usually yes, after the facility inspects it. Have the document ready and unsigned, and tell us who will receive the signed original."],
-  ["How much does a jail notary visit cost?", "$175 per visit for jails and prisons. That covers travel, check-in and wait time at the facility. Witnesses, if your document needs them, are $30 each."],
+  ["How much does a jail notary visit cost?", "$175 per visit for jails and prisons. That covers travel, check-in and wait time at the facility. Witnesses, if your document needs them, are $40 each."],
 ];
 
 export default function Page() {
