@@ -9,7 +9,7 @@ export const metadata = {
 
 const faqs = [
   ["Where will you meet me?", "Anywhere that works for you: your home, office, a coffee shop, a hospital room, an assisted living community or a jail. We serve Austin, Round Rock, Cedar Park, Pflugerville, Georgetown, Leander, Kyle, Buda, Lakeway, Bee Cave and Manor, and travel farther by appointment."],
-  ["Do you bring witnesses?", "Yes. Texas wills need two witnesses, and some banks and attorneys ask for witnesses on other documents. We bring them for $30 each."],
+  ["Do you bring witnesses?", "Yes. Texas wills need two witnesses, and some banks and attorneys ask for witnesses on other documents. We bring them for $40 each."],
   ["Can you print my documents?", "Yes. Email them before the appointment and we print up to 20 pages free."],
   ["What ID is accepted?", "A current driver license, state ID, passport or military ID. Texas also allows identification by a credible witness in some cases. Ask us if you are not sure."],
   ["Do you charge for travel?", "Travel is built into the appointment price, which depends on how soon you need us and how far we drive. You see it before you book."],

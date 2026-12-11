@@ -13,7 +13,7 @@ const faqs = [
   ["How fast can a notary come to the hospital?", "Within 1 hour at Dell Seton, St. David's Medical Center, St. David's South Austin, Ascension Seton Austin, Dell Children's and Heart Hospital of Austin, for requests between 6am and 10pm. Same day at most other hospitals. Kyle and outlying hospitals are scheduled ahead."],
   ["What if the patient cannot sign their name?", "Texas allows a signature by mark in some cases, and for some documents another person may sign at the patient's direction. Call us and we will explain what works for your document."],
   ["Can you notarize if the patient is sedated or confused?", "No. A notary must be satisfied the signer understands what they are signing. If they are not alert, we will come back when they are."],
-  ["Do you bring witnesses?", "Yes, when a document needs them, such as a will. Medical powers of attorney can be signed before a notary instead of two witnesses. Witnesses are $30 each."],
+  ["Do you bring witnesses?", "Yes, when a document needs them, such as a will. Medical powers of attorney can be signed before a notary instead of two witnesses. Witnesses are $40 each."],
   ["What if the patient's ID is in hospital property or lost?", "Ask the nurse to retrieve it from property. If it is lost, Texas allows identification by a credible witness in some cases. Tell us when you book."],
 ];
 
