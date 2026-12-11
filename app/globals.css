@@ -645,4 +645,5 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 }
 .cq-body { position: relative; }
 /* room below the current question so it can scroll up to the top of the chat */
+.cq-body-q::before { content: ""; flex: none; height: 42vh; }
 .cq-body-q::after { content: ""; flex: none; height: 60vh; }
