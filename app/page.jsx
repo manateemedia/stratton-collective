@@ -26,7 +26,7 @@ export default function Home() {
       <HomeHero />
       <Reviews />
       <ThatEasy />
-      <PlaceTiles />
+      <PlaceTiles local />
 
       <Split image={IMG.stampOnDoc} title="Mobile notary: we drive to you" tone="tone-mist">
         <p>Homes, offices, coffee shops, hospitals, senior living and jails across Austin, Round Rock, Cedar Park, Pflugerville, Georgetown and the rest of the metro. We bring the stamp, a printer and, when you need them, witnesses.</p>

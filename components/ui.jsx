@@ -3,7 +3,7 @@ import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/enterprise";
 import { TOWNS } from "@/lib/towns";
 import { SERVICES } from "@/lib/services";
-import { PLACE_HUBS, HOSPITALS, JAILS } from "@/lib/places";
+import { PLACE_HUBS, HOSPITALS, JAILS, AUSTIN_SPOTS } from "@/lib/places";
 import { IMG, img, srcSet } from "@/lib/images";
 import MobileMenu from "@/components/MobileMenu";
 import ReviewCarousel from "@/components/ReviewCarousel";
@@ -341,14 +341,35 @@ export function DocTiles({ title = "What are you signing?", limit }) {
   );
 }
 
-export function PlaceTiles({ title = "Where should we meet you?", lead = "Your home, your office, a coffee shop or a parking lot. And when someone can't leave, we come to the hospital bed, the care home or the jail visiting room." }) {
+// local: the home page version, with Austin favorites between the everyday places and the hospital, jail and care home tiles.
+export function PlaceTiles({ local = false, title = local ? "Where in Austin should we meet you?" : "Where should we meet you?", lead = local ? "Your porch, your office, or your favorite Austin spot. And when someone can't leave, we come to the hospital bed, the care home or the jail visiting room." : "Your home, your office, a coffee shop or a parking lot. And when someone can't leave, we come to the hospital bed, the care home or the jail visiting room." }) {
+  const hubs = local ? PLACE_HUBS.filter((h) => !["notary-at-coffee-shop", "notary-in-parking-lot"].includes(h.slug)) : PLACE_HUBS;
+  const spots = local ? AUSTIN_SPOTS : [];
+  const Spot = (sp) => sp.image ? (
+    <a key={sp.title} href="#chat" data-cq-open className="tile">
+      <Photo image={sp.image} ratio={0.7} sizes="(max-width: 700px) 50vw, 25vw" />
+      <span className="tile-label">{sp.title}</span>
+    </a>
+  ) : (
+    <a key={sp.title} href="#chat" data-cq-open className="tile tile-text">
+      <span className="tile-text-h">{sp.title}</span>
+      <span>{sp.note}</span>
+    </a>
+  );
   return (
     <section className="band tone-mist">
       <div className="wrap">
         <h2>{title}</h2>
         <p className="muted section-lead">{lead}</p>
         <div className="tiles">
-          {PLACE_HUBS.map((h) => (
+          {hubs.slice(0, 2).map((h) => (
+            <Link key={h.slug} href={`/${h.slug}`} className="tile">
+              <Photo image={h.image} ratio={0.7} sizes="(max-width: 700px) 100vw, 33vw" />
+              <span className="tile-label">{h.title}</span>
+            </Link>
+          ))}
+          {spots.map(Spot)}
+          {hubs.slice(2).map((h) => (
             <Link key={h.slug} href={`/${h.slug}`} className="tile">
               <Photo image={h.image} ratio={0.7} sizes="(max-width: 700px) 100vw, 33vw" />
               <span className="tile-label">{h.title}</span>
