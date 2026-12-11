@@ -5,6 +5,7 @@ import { useEffect } from "react";
 // ?via=fb marks a tap from a Facebook post of the sticker, so it is not counted as a scan of a printed one.
 export default function ScanPing() {
   useEffect(() => {
+    if (navigator.webdriver) return; // automated browser (link checkers), not a person
     try {
       const key = "gnv_scan_ping";
       const last = Number(localStorage.getItem(key) || 0);

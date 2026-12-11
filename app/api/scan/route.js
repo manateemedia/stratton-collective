@@ -1,5 +1,6 @@
 import { SITE } from "@/lib/site";
 import { STICKERS } from "@/lib/infoEmail";
+import { isMetaNetwork } from "@/lib/metaNetwork";
 
 // "Someone opened the sticker page" alert. We can't know who they are, only roughly where
 // (city from Vercel), what kind of phone, when, and which sticker design. Nothing is stored.
@@ -22,6 +23,9 @@ function device(ua) {
 export async function POST(req) {
   const ua = req.headers.get("user-agent") || "";
   if (!ua || BOT.test(ua)) return Response.json({ ok: true });
+  // Facebook's own servers open every posted link while pretending to be phones. No alert for those.
+  const ip = req.headers.get("x-real-ip") || req.headers.get("x-vercel-forwarded-for") || req.headers.get("x-forwarded-for") || "";
+  if (isMetaNetwork(ip)) return Response.json({ ok: true });
   let d = {};
   try { d = await req.json(); } catch {}
   const key = process.env.RESEND_API_KEY || process.env.resend_api_key;
