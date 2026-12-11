@@ -4,6 +4,11 @@ const nextConfig = {
   async redirects() {
     // Permanent (301) redirects from old Squarespace URLs so rankings carry over.
     return [
+      // Short links for social posts of the Gainesville stickers. They open that sticker's landing page
+      // and mark the visit as a Facebook tap. Temporary redirects so they can be re-pointed later.
+      { source: "/chomp", destination: "/book?s=chomp&via=fb", permanent: false },
+      { source: "/swamp", destination: "/book?s=swamp&via=fb", permanent: false },
+      { source: "/later", destination: "/book?s=later&via=fb", permanent: false },
       { source: "/home", destination: "/", permanent: true },
       { source: "/apostile", destination: "/apostille", permanent: true },
       { source: "/newberryflorida", destination: "/newberry-florida", permanent: true },
