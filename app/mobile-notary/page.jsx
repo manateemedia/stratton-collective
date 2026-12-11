@@ -9,7 +9,7 @@ export const metadata = {
 
 const faqs = [
   ["Where will you meet me?", "Anywhere that works for you: your home, office, a coffee shop, a hospital room, an assisted living community or a jail. We serve Homosassa, Crystal River, Inverness, Lecanto, Beverly Hills, Citrus Springs, Hernando and Weeki Wachee, and travel farther by appointment."],
-  ["Do you bring witnesses?", "Yes. Florida wills, powers of attorney and deeds need two witnesses. We bring them for $30 each."],
+  ["Do you bring witnesses?", "Yes. Florida wills, powers of attorney and deeds need two witnesses. We bring them for $40 each."],
   ["Can you print my documents?", "Yes. Email them before the appointment and we print up to 20 pages free."],
   ["What ID is accepted?", "A current driver license, state ID, passport or military ID. Florida also allows identification by a credible witness in some cases. Ask us if you are not sure."],
   ["Do you charge for travel?", "Travel is built into the appointment price, which depends on how soon you need us and how far we drive. You see it before you book."],

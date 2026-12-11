@@ -12,7 +12,7 @@ export const metadata = {
 
 const faqs = [
   ["How fast can a mobile notary get to me in Homosassa?", "Most days we can be there the same day, often within a few hours. For emergencies within 20 miles of Homosassa we offer service within the hour. Call or text to confirm."],
-  ["How much does a mobile notary cost in Homosassa?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat within 20 miles. Witnesses are $30 each in person."],
+  ["How much does a mobile notary cost in Homosassa?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat within 20 miles. Witnesses are $40 each in person."],
   ["What do I need to bring?", "A current government photo ID such as a driver license or passport, and your documents unsigned. Do not sign before we arrive. If your document needs witnesses, we can bring them."],
   ["Can you come to the hospital?", "Yes. We visit patients at TGH Crystal River, HCA Florida Citrus Hospital in Inverness, HCA Florida Oak Hill and the TGH hospitals in Brooksville and Spring Hill, plus nursing homes and assisted living. The signer must be alert and able to understand what they are signing."],
   ["Can I get notarized online instead?", "Yes. Florida allows online notarization by a commissioned Florida online notary over live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],

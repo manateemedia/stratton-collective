@@ -11,12 +11,12 @@ const groups = [
   ["Booking and pricing", [
     ["How do I book?", "Book online any time, or call or text (352) 443-6272. We confirm within the hour during business hours."],
     ["What are your hours?", "7 days a week, 6am to 10pm. Emergency visits within the hour are available within 20 miles of Homosassa."],
-    ["How much does it cost?", "From $75 scheduled, from $125 next day, $200 flat same day and $275 flat within the hour. Witnesses are $30 each in person."],
+    ["How much does it cost?", "From $75 scheduled, from $125 next day, $200 flat same day and $275 flat within the hour. Witnesses are $40 each in person."],
   ]],
   ["The appointment", [
     ["What ID do I need?", "A current, government issued photo ID with your signature, such as a driver license, state ID, passport or military ID."],
     ["Should I sign before you arrive?", "No. Most documents must be signed in front of the notary. Wait until we are there."],
-    ["Do you provide witnesses?", "Yes, for $30 each in person or $15 each online."],
+    ["Do you provide witnesses?", "Yes, for $40 each in person or $20 each online."],
     ["Can you notarize for a family member?", "We can notarize for anyone who is not related to us and who can show ID and understand the document."],
   ]],
   ["What a notary does", [
