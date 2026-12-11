@@ -79,6 +79,11 @@ export default function ChatQuiz({ site }) {
   useEffect(() => {
     try { const c = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().replace("#", ""); if (/^[0-9a-f]{6}$/i.test(c)) setInk(c); } catch {}
     try { const me = JSON.parse(localStorage.getItem("cq_me") || "null"); if (me) { setName(me.name || ""); setEmail(me.email || ""); setSavedPhone(me.phone || ""); } } catch {}
+    // The shareable link (/quiz), or any page address ending in ?chat=1, opens the chat straight away.
+    if (location.pathname === "/quiz" || new URLSearchParams(location.search).has("chat")) {
+      setOpen(true); markSeen(); t0.current = Date.now(); track("chat_open", { page_path: location.pathname, source: "share_link" });
+      return;
+    }
     if (seen()) return;
     const t = setTimeout(() => setTease(true), 400);
     return () => clearTimeout(t);
