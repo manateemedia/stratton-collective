@@ -35,6 +35,14 @@ const markSeen = () => { try { sessionStorage.setItem("cq_seen", "1"); } catch {
 const isOnline = (tz) => {
   try { const h = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(new Date())); return h >= 6 || h < 1; } catch { return true; }
 };
+// "Is this legal?" facts by state (SITE.region). Florida: online notarization law in force since January 1, 2020
+// (Chapter 117 Part II, Florida Statutes). Texas: in force since July 1, 2018 (Government Code Chapter 406,
+// Subchapter C). In both, the notary must be in that state and the signer can be anywhere.
+// Online sessions on each site are done by notaries commissioned in that site's state (Nicolette, Dec 11, 2026).
+const LEGAL = {
+  FL: { state: "Florida", since: "January 1, 2020", law: "Chapter 117, Florida Statutes" },
+  TX: { state: "Texas", since: "July 1, 2018", law: "Chapter 406, Texas Government Code" },
+};
 const STEP_NO = { kind: 1, how: 1, when: 2, contact: 3, price: 3, details: 4, book: 4 };
 const Icon = ({ d }) => <svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
 const CAR = "M5 20v-5l3-7h16l3 7v5M5 20h22M5 20v4h4v-4M23 20v4h4v-4M8 15h16M9.5 17.5h.1M22.5 17.5h.1";
@@ -180,6 +188,7 @@ export default function ChatQuiz({ site }) {
   const cur = details[di];
   const past = (s) => ORDER.indexOf(step) > ORDER.indexOf(s);
   const first = name.trim().split(" ")[0];
+  const legal = LEGAL[site.region] || LEGAL.FL;
   // What it will cost, said once right after name and email, so nobody reaches the $25 deposit without having
   // seen a price. Numbers come from PRICING in lib/site.js (the same ones the pricing page shows).
   const tier = (n) => ((site.prices || []).find((x) => x.name === n) || {}).price || "";
@@ -315,12 +324,11 @@ export default function ChatQuiz({ site }) {
               <>
                 <Me>How does online work?</Me>
                 <Us>It&apos;s simple:<br />1. Pick a time and upload your document.<br />2. Join the video call from your phone or computer with your photo ID.<br />3. You sign on screen, we notarize, and your document is emailed back in minutes.</Us>
-                {/* Facts only: Florida's online notarization law, Chapter 117 Part II, in force since January 1, 2020.
-                    Do not add legal advice here. Check with Nicolette before changing this wording. */}
+                {/* Facts only, from LEGAL at the top of this file. No legal advice here. Check with Nicolette before changing this wording. */}
                 {askedLegal && (
                   <>
                     <Me>Is this legal?</Me>
-                    <Us><b>Yes, it&apos;s completely legal.</b> Florida law has allowed online notarization since January 1, 2020 (Chapter 117, Florida Statutes). A registered Florida online notary checks your photo ID, watches you sign on a live video call, and the call is recorded as the law requires. The notary is in Florida, and you can be anywhere.</Us>
+                    <Us><b>Yes, it&apos;s completely legal.</b> {legal.state} law has allowed online notarization since {legal.since} ({legal.law}). A commissioned {legal.state} online notary checks your photo ID, watches you sign on a live video call, and keeps a secure record of the session, as the law requires. The notary is in {legal.state}, and you can be anywhere.</Us>
                     <Us>One tip: if an office or company asked you for this document, it&apos;s worth confirming they accept online notarization.</Us>
                   </>
                 )}
