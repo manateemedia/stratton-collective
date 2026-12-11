@@ -73,6 +73,7 @@ export default function ChatQuiz({ site }) {
   const cal = useRef(null);
   const [calH, setCalH] = useState(0);
   const [booked, setBooked] = useState(false);
+  const [askedLegal, setAskedLegal] = useState(false);
   const [online, setOnline] = useState(true);
   useEffect(() => {
     const check = () => setOnline(isOnline(site.tz || "America/New_York"));
@@ -165,7 +166,7 @@ export default function ChatQuiz({ site }) {
     const blockH = end.offsetTop + end.offsetHeight - target.offsetTop;
     const top = target.offsetTop - Math.max(14, (b.clientHeight - blockH) / 2);
     b.scrollTo({ top: Math.max(0, top), behavior: last >= 0 ? "smooth" : "auto" });
-  }, [step, di, typing, open]);
+  }, [step, di, typing, open, askedLegal]);
 
   const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
   const cur = details[di];
@@ -189,7 +190,7 @@ export default function ChatQuiz({ site }) {
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); };
+  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); };
   const post = (answers, final) => fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
@@ -306,9 +307,19 @@ export default function ChatQuiz({ site }) {
               <>
                 <Me>How does online work?</Me>
                 <Us>It&apos;s simple:<br />1. Pick a time and upload your document.<br />2. Join the video call from your phone or computer with your photo ID.<br />3. You sign on screen, we notarize, and your document is emailed back in minutes.</Us>
+                {/* Facts only: Florida's online notarization law, Chapter 117 Part II, in force since January 1, 2020.
+                    Do not add legal advice here. Check with Nicolette before changing this wording. */}
+                {askedLegal && (
+                  <>
+                    <Me>Is this legal?</Me>
+                    <Us><b>Yes, it&apos;s completely legal.</b> Florida law has allowed online notarization since January 1, 2020 (Chapter 117, Florida Statutes). A registered Florida online notary checks your photo ID, watches you sign on a live video call, and the call is recorded as the law requires. The notary is in Florida, and you can be anywhere.</Us>
+                    <Us>One tip: if an office or company asked you for this document, it&apos;s worth confirming they accept online notarization.</Us>
+                  </>
+                )}
                 <Opts>
                   <button onClick={() => pick("kind", "online", "when")}>Great, let&apos;s do online</button>
                   <button onClick={() => pick("kind", "mobile", "when")}>I&apos;d rather meet in person</button>
+                  {!askedLegal && <button onClick={() => { setAskedLegal(true); track("chat_answer", { question: "legal", answer: "asked" }); }}>Is this legal?</button>}
                 </Opts>
               </>
             )}
