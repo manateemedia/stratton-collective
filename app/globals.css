@@ -575,7 +575,7 @@ body.menu-open .to-top { display: none; }
 .cq-launch-t small { font-size: .74rem; font-weight: 700; color: #16794a; }
 .cq-faces { position: relative; display: inline-flex; flex: none; }
 .cq-faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #dfe3f0; }
-.cq-faces img + img { margin-left: -14px; }
+.cq-faces img + img { margin-left: -16px; }
 .cq-faces-sm img { width: 38px; height: 38px; }
 .cq-dot { position: absolute; right: -1px; bottom: 1px; width: 13px; height: 13px; border-radius: 50%; background: #22b566; border: 2px solid #fff; }
 .cq-dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #22b566; animation: cq-pulse 2s ease-out infinite; }
