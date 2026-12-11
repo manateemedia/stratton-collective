@@ -27,7 +27,7 @@ const DETAILS = [
     fields: [{ ph: "Street address (number and street)", auto: "address-line1", req: "Please add the street address." }, { ph: "City", auto: "address-level2", req: "Please add the city." }, { ph: "Apt, suite or hospital room number (optional)", auto: "address-line2" }] },
   { key: "phone", q: "Last one: what is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
 ];
-const ORDER = ["kind", "how", "when", "contact", "details", "book"];
+const ORDER = ["kind", "how", "when", "contact", "price", "details", "book"];
 const track = (name, params) => { try { window.gtag && window.gtag("event", name, params || {}); } catch {} };
 const seen = () => { try { return sessionStorage.getItem("cq_seen") === "1"; } catch { return false; } };
 const markSeen = () => { try { sessionStorage.setItem("cq_seen", "1"); } catch {} };
@@ -141,22 +141,38 @@ export default function ChatQuiz({ site }) {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
-  // Keep the current question at eye level: after each answer, scroll so the newest question sits at the
-  // top of the chat (earlier answers scroll up out of the way), instead of pinning everything to the bottom.
+  // Keep the current question in the middle of the screen: after each answer, scroll so the newest question
+  // and its answer buttons sit centred in the chat (earlier answers scroll up out of the way). The empty space
+  // above and below that makes this possible comes from .cq-body-q::before and ::after in globals.css.
   useEffect(() => {
     const b = body.current;
     if (!b) return;
     const msgs = [...b.querySelectorAll(".cq-msg")];
     let last = -1;
     msgs.forEach((m, i) => { if (m.classList.contains("cq-me")) last = i; });
-    const target = msgs[last + 1];
-    b.scrollTo({ top: target && last >= 0 ? target.offsetTop - 14 : 0, behavior: last >= 0 ? "smooth" : "auto" });
-  }, [step, di, open]);
+    const target = msgs[last + 1] || msgs[0];
+    const boxes = b.querySelectorAll(".cq-msg, .cq-opts, .cq-form, .cq-cal, .cq-fine");
+    const end = boxes[boxes.length - 1];
+    if (!target || !end) return;
+    if (step === "book") return b.scrollTo({ top: target.offsetTop - 14, behavior: "smooth" });
+    const blockH = end.offsetTop + end.offsetHeight - target.offsetTop;
+    const top = target.offsetTop - Math.max(14, (b.clientHeight - blockH) / 2);
+    b.scrollTo({ top: Math.max(0, top), behavior: last >= 0 ? "smooth" : "auto" });
+  }, [step, di, typing, open]);
 
   const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
   const cur = details[di];
   const past = (s) => ORDER.indexOf(step) > ORDER.indexOf(s);
   const first = name.trim().split(" ")[0];
+  // What it will cost, said once right after name and email, so nobody reaches the $25 deposit without having
+  // seen a price. Numbers come from PRICING in lib/site.js (the same ones the pricing page shows).
+  const tier = (n) => ((site.prices || []).find((x) => x.name === n) || {}).price || "";
+  const low = (x) => x.replace(/^From/, "from");
+  const priceLine = a.kind === "online"
+    ? `Online notarization is ${low(site.onlinePrice || "from $50")}.`
+    : a.when === "Today" ? `Same-day visits are ${low(tier("Same day"))}, or ${low(tier("Emergency"))} if you need us within the hour.`
+    : a.when === "Tomorrow" ? `Next-day visits are ${low(tier("Next day"))}.`
+    : `Visits are ${low(tier("Basic"))} with 72 hours notice, or ${low(tier("Next day"))} for next day.`;
   // Who shows in the bubble on this site: SITE.chatTeam in lib/site.js (file names in public/team, without "-sm.jpg").
   const team = site.team && site.team.length ? site.team : ["nicolette", "tara"];
   const cap = team.map((t) => t[0].toUpperCase() + t.slice(1));
@@ -194,7 +210,7 @@ export default function ChatQuiz({ site }) {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErr("Please check your email address.");
     setErr("");
     try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: savedPhone })); } catch {}
-    setDi(0); setStep("details");
+    setDi(0); setStep("price");
     post(a, false);
   };
   const answer = (value) => {
@@ -298,8 +314,10 @@ export default function ChatQuiz({ site }) {
             {past("contact") && (
               <>
                 <Me>{name.trim()}</Me>
-                <Us>Nice to meet you, {first}! Just {details.length} quick questions so we can do your notarization properly, then you pick your time.</Us>
-                {details.map((d, i) => {
+                <Us>Nice to meet you, {first}! So there are no surprises: <b>{priceLine}</b> The $25 deposit you pay today goes toward that total. <a href="/pricing" target="_blank" rel="noopener">See all prices</a></Us>
+                {step === "price" && <Opts><button onClick={() => { setStep("details"); track("chat_answer", { question: "price", answer: "ok" }); }}>Sounds good, keep going</button></Opts>}
+                {past("price") && <><Me>Sounds good</Me><Us>Great. Just {details.length} quick questions so we can do your notarization properly, then you pick your time.</Us></>}
+                {past("price") && details.map((d, i) => {
                   const done = step === "book" || i < di;
                   if (!done && i !== di) return null;
                   return (
