@@ -86,6 +86,8 @@ export default function ChatQuiz({ site }) {
   const [booked, setBooked] = useState(false);
   const [askedLegal, setAskedLegal] = useState(false);
   const [showPrices, setShowPrices] = useState(false);
+  const [priceQ, setPriceQ] = useState("");   // "" | "open" | "sent"
+  const [qText, setQText] = useState("");
   const [online, setOnline] = useState(true);
   useEffect(() => {
     const check = () => setOnline(isOnline(site.tz || "America/New_York"));
@@ -197,7 +199,7 @@ export default function ChatQuiz({ site }) {
     const blockH = end.offsetTop + end.offsetHeight - target.offsetTop;
     const top = target.offsetTop - Math.max(14, (b.clientHeight - blockH) / 2);
     b.scrollTo({ top: Math.max(0, top), behavior: last >= 0 ? "smooth" : "auto" });
-  }, [step, di, typing, open, askedLegal, showPrices]);
+  }, [step, di, typing, open, askedLegal, showPrices, priceQ]);
 
   const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
   const cur = details[di];
@@ -225,7 +227,7 @@ export default function ChatQuiz({ site }) {
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); };
+  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); setPriceQ(""); setQText(""); };
   const post = (answers, final) => fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
@@ -406,10 +408,32 @@ export default function ChatQuiz({ site }) {
                     </Us>
                   </>
                 )}
+                {/* A question about the price: point them to a call first, or let them send it (we already have their name and email). */}
+                {priceQ && (
+                  <>
+                    <Me>I have a question about pricing</Me>
+                    <Us>Happy to help. The fastest way is to call us at <a href={site.phoneHref}>{site.phone}</a>. Or type your question here and we&apos;ll reply to {email.trim()}{site.email ? <>, or email <a href={`mailto:${site.email}`}>{site.email}</a></> : null}.</Us>
+                    {priceQ === "sent" && <Us><b>Got it, thank you!</b> We&apos;ll get back to you shortly. You can keep booking in the meantime.</Us>}
+                  </>
+                )}
+                {step === "price" && priceQ === "open" && (
+                  <form className="cq-form" onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!qText.trim()) return setErr("Please type your question.");
+                    setErr(""); setPriceQ("sent"); track("chat_answer", { question: "price", answer: "sent_question" });
+                    fetch("/api/chat-lead", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+                      body: JSON.stringify({ ...a, name, email, question: qText, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }) }).catch(() => {});
+                  }} noValidate>
+                    <textarea rows={3} placeholder="Your question about pricing" aria-label="Your question about pricing" value={qText} onChange={(e) => setQText(e.target.value)} />
+                    {err && <p className="cq-err" role="alert">{err}</p>}
+                    <button type="submit">Send my question</button>
+                  </form>
+                )}
                 {step === "price" && (
                   <Opts>
                     <button onClick={() => { setStep("details"); track("chat_answer", { question: "price", answer: "ok" }); }}>Sounds good, keep going</button>
                     {!showPrices && <button onClick={() => { setShowPrices(true); track("chat_answer", { question: "price", answer: "see_all" }); }}>See all prices</button>}
+                    {showPrices && !priceQ && <button onClick={() => { setPriceQ("open"); track("chat_answer", { question: "price", answer: "has_question" }); }}>I have a question about pricing</button>}
                   </Opts>
                 )}
                 {past("price") && <><Me>Sounds good</Me><Us>Great. Just {details.length} quick questions so we can do your notarization properly, then you pick your time.</Us></>}
