@@ -80,7 +80,7 @@ export function Header() {
           </div>
         </nav>
         <a className="nav-phone" href={SITE.phoneHref}>{SITE.phone}</a>
-        <a className="btn btn-ink nav-cta" href={SITE.bookMobile}>Book a notary</a>
+        <a className="btn btn-ink nav-cta" href="#chat" data-cq-open>Book a notary</a>
         <MobileMenu phone={SITE.phone} phoneHref={SITE.phoneHref} bookHref={SITE.bookMobile} />
       </div>
     </header>
@@ -153,7 +153,8 @@ export function StickyBook() {
   return (
     <div className="sticky-book" role="region" aria-label="Quick booking">
       <a className="btn btn-line" href={SITE.phoneHref}>Call or text</a>
-      <a className="btn btn-ink" href={SITE.bookMobile}>Book a notary</a>
+      {/* Opens the chat quiz, which asks in person or online first (see components/ChatQuiz.jsx) */}
+      <a className="btn btn-ink" href="#chat" data-cq-open>Book a notary</a>
     </div>
   );
 }
