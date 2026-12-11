@@ -11,7 +11,7 @@ export function GET() {
   const lines = [
     `# ${SITE.legalName}`,
     "",
-    `> Mobile and online notary based in Homosassa, Florida, part of Stratton Collective (founded by Nicolette Stratton). Head notary ${SITE.notaryName}, a commissioned Florida notary public (Commission ${SITE.notaryId}, bonded and insured), who travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across Citrus County and the Nature Coast, and notarizes online by live video anywhere. Open 7 days, 8am to 8pm.`,
+    `> Mobile and online notary based in Homosassa, Florida, part of Stratton Collective (founded by Nicolette Stratton). Head notary ${SITE.notaryName}, a commissioned Florida notary public (Commission ${SITE.notaryId}, bonded and insured), who travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across Citrus County and the Nature Coast, and notarizes online by live video anywhere. Open 7 days, 6am to 10pm.`,
     "",
     `Phone (call or text): ${SITE.phone}`,
     `Email: ${SITE.email}`,
@@ -28,7 +28,7 @@ export function GET() {
     `- [Mobile notary](${u("/mobile-notary")}): how in-person visits work, pricing`,
     `- [Online notary](${u("/online-notary")}): Florida online notarization by video`,
     `- [Pricing](${u("/pricing")})`,
-    `- [For law firms and attorneys](${u("/law-firms")}): firms upload documents and client contact info; we contact the client, the client joins online any time 8am to 8pm with no appointment, and completed documents go back to the firm portal and by email`,
+    `- [For law firms and attorneys](${u("/law-firms")}): firms upload documents and client contact info; we contact the client, the client joins online any time 6am to 10pm with no appointment, and completed documents go back to the firm portal and by email`,
     `- [Enterprise accounts](${u("/enterprise")}): the same process and pricing for law firms, title companies, mortgage lenders, car dealerships, construction companies, real estate brokerages, property managers, banks and credit unions, insurance agencies, hospitals and senior living, and HR and staffing companies`,
     `- [For construction companies](${u("/construction-companies")}): lien releases, affidavits and contracts signed online or on the job site`,
     `- [For car dealerships](${u("/car-dealerships")}): remote and out of state buyers sign title and power of attorney paperwork online or at delivery`,

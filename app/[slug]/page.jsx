@@ -99,7 +99,7 @@ function TownPage({ t }) {
   const faqs = [
     [`Do you really come to ${t.name}?`, `Yes. We travel to homes, offices, hospitals and senior living in ${t.name} and across ${t.county}. Travel cost depends on distance and shows before you book.`],
     [`Can I get a same day notary in ${t.name}?`, "Most days, yes. Call or text for the fastest answer, or book online and we will confirm within the hour."],
-    [`Is there a notary open on weekends near ${t.name}?`, "Yes. We work 7 days a week, 8am to 8pm."],
+    [`Is there a notary open on weekends near ${t.name}?`, "Yes. We work 7 days a week, 6am to 10pm."],
     ["Is there an online option?", "Yes. Florida online notarization by live video is available 7 days a week from anywhere."],
   ];
   return (
@@ -130,7 +130,7 @@ function PlacePage({ p }) {
   const faqs = hosp
     ? [
         [`Is there a notary inside ${p.name}?`, `Some hospitals have staff notaries, but their hours are limited and many are not allowed to notarize personal documents like powers of attorney or wills for patients. A mobile notary comes to the bedside at ${p.name} on your schedule, including evenings and weekends.`],
-        [`How fast can a notary get to ${p.short}?`, p.withinHour ? `Within 1 hour. ${p.short} is minutes from us, so for requests between 8am and 8pm we can be in the patient's room within the hour. Call or text for the fastest response.` : p.city === "Homosassa" ? "Often within the hour for emergencies and the same day for most requests. Call or text for the quickest answer." : "Visits outside Homosassa are scheduled ahead. Call and we will tell you the soonest time."],
+        [`How fast can a notary get to ${p.short}?`, p.withinHour ? `Within 1 hour. ${p.short} is minutes from us, so for requests between 6am and 10pm we can be in the patient's room within the hour. Call or text for the fastest response.` : p.city === "Homosassa" ? "Often within the hour for emergencies and the same day for most requests. Call or text for the quickest answer." : "Visits outside Homosassa are scheduled ahead. Call and we will tell you the soonest time."],
         ["Do you bring witnesses?", "Yes, when a document needs them, such as a will. Florida powers of attorney and healthcare surrogate forms also need two witnesses. Witnesses are $30 each."],
         ["What if the patient is not alert?", "We can only notarize when the signer understands what they are signing. We will come back when they are more alert."],
         ["What does the patient need?", "A government photo ID (ask the nurse if it is in hospital property) and the unsigned document. Email it to us and we print it."],

@@ -177,7 +177,7 @@ export function Icon({ name, size = 18 }) {
 export function PhoneIcon() { return <Icon name="phone" size={18} />; }
 
 export function Facts({ light = false }) {
-  const items = [["clock", "7 days, 8am to 8pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Florida commissioned, bonded"]];
+  const items = [["clock", "7 days, 6am to 10pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Florida commissioned, bonded"]];
   return (
     <ul className={`facts ${light ? "facts-light" : ""}`}>
       {items.map(([i, t]) => <li key={t}><Icon name={i} size={17} />{t}</li>)}
@@ -218,7 +218,7 @@ export function HomeHero() {
             <span className="stars" aria-hidden>★★★★★</span>
             <span><strong>Florida commissioned</strong> notary, bonded and insured</span>
           </p>
-          <p className="hero-note">Open 7 days, 8am to 8pm. Emergency visits within the hour.</p>
+          <p className="hero-note">Open 7 days, 6am to 10pm. Emergency visits within the hour.</p>
         </div>
         <div className="needs-card">
           <p className="needs-title">What do you need notarized?</p>

@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 const faqs = [
-  ["How fast can a notary come to the hospital?", "Within 1 hour at TGH Crystal River and HCA Florida Citrus Hospital, for requests between 8am and 8pm. Same day at HCA Florida Oak Hill, TGH Brooksville and TGH Spring Hill most days."],
+  ["How fast can a notary come to the hospital?", "Within 1 hour at TGH Crystal River and HCA Florida Citrus Hospital, for requests between 6am and 10pm. Same day at HCA Florida Oak Hill, TGH Brooksville and TGH Spring Hill most days."],
   ["What if the patient cannot sign their name?", "Florida allows a signature by mark in some cases, and for some documents another person may sign at the patient's direction. Call us and we will explain what works for your document."],
   ["Can you notarize if the patient is sedated or confused?", "No. A notary must be satisfied the signer understands what they are signing. If they are not alert, we will come back when they are."],
   ["Do you bring witnesses?", "Yes. Florida wills, powers of attorney and healthcare surrogate forms need two witnesses, and hospital staff usually are not allowed to sign. We bring our own for $30 each."],

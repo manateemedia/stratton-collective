@@ -56,7 +56,7 @@ def doc(c):
 <h2>Online Notary</h2><p class="lead">{c["online"]}</p>
 {row("Online session","$50","1 signer, up to 2 stamps",True)}{row("Each additional stamp","$10")}{row("Each additional signer","$10")}{row("Online witness","$15 each")}
 <div class="deal"><div class="k">HIGH VOLUME DISCOUNT</div><h3>{c["rate"]}</h3><div class="pr"><span>$35</span><small>per online session<br>(regularly $50)</small></div>
-<ul><li>For {c["who"]} booking 10 or more sessions a week</li><li>One flat rate for every repeat session</li><li>Same 1 signer, 2 stamp session; add-ons as listed</li><li>One monthly invoice for the {c["one"]}</li><li>Booking 7 days a week, 8am to 8pm</li></ul>
+<ul><li>For {c["who"]} booking 10 or more sessions a week</li><li>One flat rate for every repeat session</li><li>Same 1 signer, 2 stamp session; add-ons as listed</li><li>One monthly invoice for the {c["one"]}</li><li>Booking 7 days a week, 6am to 10pm</li></ul>
 <p>Prefer a set monthly price? See our monthly plans on the next page.</p></div>
 </div><div><h2>Mobile Notary</h2><p class="lead">{c["mobile"]}</p>
 {row("Basic","from $75","72 hours notice")}{row("Next day","from $125","Within 24 hours")}{row("Same day","$200 flat","Within 4 to 8 hours")}{row("Emergency","$275 flat","Within the hour")}
@@ -76,7 +76,7 @@ LEAD2="One set price each month, a bank of online sessions, and a lower cost per
 def ind(who,Who,one,rate,mid,sub,online,mobile):
     return dict(who=who,Who=Who,one=one,rate=rate,mid=mid,plansub=sub,online=online,mobile=mobile,planlead=LEAD2,
       addons=[("In-person witness","$30 each"),("Printing","Free to 20 pages"),("Full loan signing packages","Call for quote"),("Your portal: upload, status, returns","Included")],
-      inc=["Each session covers 1 signer and up to 2 stamps","ID check, recording and digital seal","We contact and remind your signers","Priority booking, 7 days a week, 8am to 8pm",f"One monthly invoice for the {one}","Unused sessions roll over one month"],
+      inc=["Each session covers 1 signer and up to 2 stamps","ID check, recording and digital seal","We contact and remind your signers","Priority booking, 7 days a week, 6am to 10pm",f"One monthly invoice for the {one}","Unused sessions roll over one month"],
       mobvisit=row("Mobile visits","Mobile rates"))
 SIG="Your signers sign from anywhere by secure video. ID check, recording and digital seal included."
 DOCS={
@@ -84,7 +84,7 @@ DOCS={
   online="Sign from anywhere by secure video. ID check, recording and digital seal included.",mobile="We come to the home, office, hospital, care facility or coffee shop.",
   planlead="One set price each month, a bank of online sessions, and a lower cost per session than booking one at a time ($50).",
   addons=[("In-person witness","$30 each"),("Jail and prison visits","$175"),("Printing","Free to 20 pages"),("Loan signings, apostille help","Call for quote")],
-  inc=["Each session covers 1 signer and up to 2 stamps","ID check, recording and digital seal","Priority booking, 7 days a week, 8am to 8pm","One monthly invoice for the firm","Unused sessions roll over one month"]),
+  inc=["Each session covers 1 signer and up to 2 stamps","ID check, recording and digital seal","Priority booking, 7 days a week, 6am to 10pm","One monthly invoice for the firm","Unused sessions roll over one month"]),
 "title-companies-pricing":ind("title companies","Title companies","title company","Title company rate","CLOSING","Online notary plans for title companies",SIG,"We come to your office or your signers: home, work, hospital or care facility."),
 "car-dealerships-pricing":ind("dealerships","Dealerships","dealership","Dealership rate","DEALER","Online notary plans for car dealerships","Your buyers sign from anywhere by secure video. ID check, recording and digital seal included.","We come to the dealership or your buyers: home, work, hospital or care facility."),
 "construction-companies-pricing":ind("companies","Companies","company","Construction company rate","CONTRACTOR","Online notary plans for construction companies",SIG,"We come to the job site, your office or your signers: home, work, hospital or care facility."),

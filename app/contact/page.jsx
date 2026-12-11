@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Contact a Homosassa Notary | Call or Text (352) 443-6272",
-  description: "Call or text (352) 443-6272 or email us. Open 7 days, 8am to 8pm. Book a mobile or online notary in Homosassa, FL.",
+  description: "Call or text (352) 443-6272 or email us. Open 7 days, 6am to 10pm. Book a mobile or online notary in Homosassa, FL.",
   alternates: { canonical: "/contact" },
 };
 

@@ -17,7 +17,7 @@ const faqs = [
   ["Can you come to the hospital?", "Yes. We visit patients at TGH Crystal River, HCA Florida Citrus Hospital in Inverness, HCA Florida Oak Hill and the TGH hospitals in Brooksville and Spring Hill, plus nursing homes and assisted living. The signer must be alert and able to understand what they are signing."],
   ["Can I get notarized online instead?", "Yes. Florida allows online notarization by a commissioned Florida online notary over live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],
   ["Are you licensed, bonded and insured?", `Yes. ${SITE.commissionText}`],
-  ["Is there a notary open on weekends in Homosassa?", "Yes. We are open 7 days a week, 8am to 8pm, including weekends and most holidays."],
+  ["Is there a notary open on weekends in Homosassa?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
 ];
 
 export default function Home() {
