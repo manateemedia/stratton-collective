@@ -368,13 +368,15 @@ export function PlaceTiles({ local = false, title = local ? "Where in Austin sho
               <span className="tile-label">{h.title}</span>
             </Link>
           ))}
-          {spots.map(Spot)}
+          {spots.filter((sp) => sp.image).map(Spot)}
           {hubs.slice(2).map((h) => (
             <Link key={h.slug} href={`/${h.slug}`} className="tile">
               <Photo image={h.image} ratio={0.7} sizes="(max-width: 700px) 100vw, 33vw" />
               <span className="tile-label">{h.title}</span>
             </Link>
           ))}
+          {/* tiles without a photo sit together at the end, next to "Other place" */}
+          {spots.filter((sp) => !sp.image).map(Spot)}
           <Link href="/contact" className="tile tile-text">
             <span className="tile-text-h">Other place</span>
             <span>Church, school, a friend's house, a job site. Tell us where and we'll be there.</span>
