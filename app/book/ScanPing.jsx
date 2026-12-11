@@ -15,7 +15,7 @@ export default function ScanPing() {
     const q = new URLSearchParams(window.location.search);
     fetch("/api/scan", {
       method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ s: q.get("s") || "", ref: q.get("ref") || "", via: q.get("via") || "", from: document.referrer || "" }),
+      body: JSON.stringify({ s: q.get("s") || "", ref: q.get("ref") || "", via: q.get("via") || "", p: q.get("p") || "", from: document.referrer || "" }),
     }).catch(() => {});
   }, []);
   return null;

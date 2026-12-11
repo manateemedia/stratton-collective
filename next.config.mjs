@@ -1,3 +1,5 @@
+import { POSTS, postDest } from "./lib/posts.js";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
@@ -6,6 +8,8 @@ const nextConfig = {
     return [
       // Short links for social posts of the Gainesville stickers. They open that sticker's landing page
       // and mark the visit as a Facebook tap. Temporary redirects so they can be re-pointed later.
+      // Short links for the other social posts (lib/posts.js). Link posts with a preview card have their own route instead.
+      ...Object.keys(POSTS).filter((k) => !POSTS[k].card).map((k) => ({ source: `/${k}`, destination: postDest(k), permanent: false })),
       { source: "/chomp", destination: "/book?s=chomp&via=fb", permanent: false },
       { source: "/swamp", destination: "/book?s=swamp&via=fb", permanent: false },
       { source: "/later", destination: "/book?s=later&via=fb", permanent: false },

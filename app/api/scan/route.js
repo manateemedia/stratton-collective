@@ -1,5 +1,6 @@
 import { SITE } from "@/lib/site";
 import { STICKERS } from "@/lib/infoEmail";
+import { POSTS } from "@/lib/posts";
 import { isMetaNetwork } from "@/lib/metaNetwork";
 
 // "Someone opened the sticker page" alert. We can't know who they are, only roughly where
@@ -36,12 +37,13 @@ export async function POST(req) {
   const region = req.headers.get("x-vercel-ip-country-region") || "";
   const where = [city, region].filter(Boolean).join(", ") || "Unknown location";
   const when = new Date().toLocaleString("en-US", { timeZone: "America/Chicago", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-  const what = s ? STICKERS[s] : "No sticker named (typed link)";
+  const post = POSTS[clean(d.p, 40)] ? POSTS[clean(d.p, 40)].label : "";
+  const what = post || (s ? STICKERS[s] : "No sticker named (typed link)");
   const dev = device(ua);
   const from = clean(d.from, 200);
   const via = VIA[clean(d.via, 10)] || "";
 
-  const rows = [["Sticker", what], ["How", via ? `Tapped the link in a ${via}` : "Scanned a printed sticker (or typed the link)"], ["When", `${when} (Central)`], ["Near", where], ["Device", dev], ["Came from", from && !from.includes("strattoncollective.org") ? from : ""]]
+  const rows = [[post ? "Post" : "Sticker", what], ["How", via ? `Tapped the link in a ${via}` : "Scanned a printed sticker (or typed the link)"], ["When", `${when} (Central)`], ["Near", where], ["Device", dev], ["Came from", from && !from.includes("strattoncollective.org") ? from : ""]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:3px 12px 3px 0;color:#666">${k}</td><td><b>${esc(v)}</b></td></tr>`).join("");
 
   await fetch("https://api.resend.com/emails", {
