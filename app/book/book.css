@@ -127,4 +127,3 @@
 /* The sticker landing page has its own booking buttons and calendar, so the site-wide
    bottom bar (Call or text / Book a notary) is hidden here. It was covering the calendar on phones. */
 body:has(.bk) .sticky-book { display: none; }
-@media (max-width: 899px) { body:has(.bk) .to-top { bottom: calc(24px + env(safe-area-inset-bottom)); } }
