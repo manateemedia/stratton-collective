@@ -81,6 +81,7 @@ export default function ChatQuiz({ site }) {
   const t0 = useRef(0);
   const body = useRef(null);
   const cal = useRef(null);
+  const fromLink = useRef(false);   // opened from a Calendly booking link: the site already counted that click
   const [calH, setCalH] = useState(0);
   const [booked, setBooked] = useState(false);
   const [askedLegal, setAskedLegal] = useState(false);
@@ -149,19 +150,30 @@ export default function ChatQuiz({ site }) {
   // Any link marked data-cq-open (the floating "Book a notary" button, the header button) opens the chat.
   useEffect(() => {
     const onClick = (e) => {
-      const el = e.target.closest && e.target.closest("[data-cq-open]");
+      if (!e.target.closest) return;
+      let el = e.target.closest("[data-cq-open]");
+      let kind = el ? el.getAttribute("data-cq-kind") : null;
+      // Every "Book a mobile notary" / "Book an online notary" button on the site is a link to one of the two
+      // Calendly pages. Those open this quiz instead, already set to in person or online (Nicolette, Dec 11).
+      // Not touched: links inside the quiz itself and the "Open the booking page" fallback on the sticker page.
+      if (!el) {
+        const link = e.target.closest("a[href]");
+        if (link && !link.closest(".cq, .bk-picker, [data-cq-skip]")) {
+          const href = link.getAttribute("href") || "";
+          if (site.bookMobile && href.startsWith(site.bookMobile)) { el = link; kind = "mobile"; fromLink.current = true; }
+          else if (site.bookOnline && href.startsWith(site.bookOnline)) { el = link; kind = "online"; fromLink.current = true; }
+        }
+      }
       if (!el) return;
       e.preventDefault();
       setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now();
-      // A link can say what was already chosen, so the quiz does not ask it again:
       // data-cq-kind="mobile" or "online" skips the first question, data-cq-place="Zilker Park" remembers the spot.
-      const kind = el.getAttribute("data-cq-kind");
       if (kind === "mobile" || kind === "online") {
-        setA({ kind, when: "", place: el.getAttribute("data-cq-place") || "" });
-        setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false);
+        setA({ kind, when: "", place: el.getAttribute("data-cq-place") || "", preset: true });
+        setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false);
         setStep("when");
       }
-      track("chat_open", { page_path: location.pathname, source: kind ? "place_tile" : "book_button" });
+      track("chat_open", { page_path: location.pathname, source: fromLink.current ? "book_link" : kind ? "place_tile" : "book_button" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -253,7 +265,7 @@ export default function ChatQuiz({ site }) {
     if (di + 1 < details.length) return setDi(di + 1);
     if (cur.key === "phone") { try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: v })); } catch {} }
     setStep("book");
-    track("click_book", { link_url: base, page_path: location.pathname, source: "chat" });
+    if (!fromLink.current) track("click_book", { link_url: base, page_path: location.pathname, source: "chat" });
     post(next, true);
   };
   // Questions marked multi (the document list): tap as many as apply, plus an optional typed "Something else".
@@ -327,7 +339,9 @@ export default function ChatQuiz({ site }) {
                 <p className="cq-guar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z" fill="currentColor" /><path d="M8 12.2l2.8 2.8L16.2 9.6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg><span><b>{GUAR.name}</b><span>{GUAR.short}</span></span></p>
               </div>
             ) : (
-              <Us>Hi! Thanks for choosing {site.name}. <b>Would you like us to come to you, or sign online by video?</b></Us>
+              a.preset
+                ? <Us>Hi! Thanks for choosing {site.name}. {a.place ? `We can meet you at ${a.place}.` : a.kind === "online" ? "Let's book your online notarization." : "Let's book your mobile notary visit."}</Us>
+                : <Us>Hi! Thanks for choosing {site.name}. <b>Would you like us to come to you, or sign online by video?</b></Us>
             )}
             {step === "how" && (
               <>
@@ -350,7 +364,7 @@ export default function ChatQuiz({ site }) {
             )}
             {past("how") && a.kind && (
               <>
-                <Me>{a.kind === "online" ? "Online by video" : a.place ? `Meet me at ${a.place}` : "Come to me"}</Me>
+                {!a.preset && <Me>{a.kind === "online" ? "Online by video" : "Come to me"}</Me>}
                 <Us><b>When do you need your documents notarized?</b></Us>
               </>
             )}
