@@ -63,7 +63,7 @@ export default async function Page({ params }) {
               <p className="aside-h">Need this notarized?</p>
               <p className="small">We come to you anywhere in Alachua County, or sign online.</p>
               <a className="btn btn-call" href={SITE.phoneHref}>Call or text {SITE.phone}</a>
-              <a className="btn btn-line" href={SITE.bookMobile}>Book online</a>
+              <a className="btn btn-line" href="#chat" data-cq-open>Book a notary</a>
             </div>
             <div className="aside-box">
               <p className="aside-h">Related</p>

@@ -64,7 +64,7 @@ export default function MobileMenu({ phone, phoneHref, bookHref }) {
             </nav>
             <div className="mmenu-cta">
               <a className="btn btn-call" href={phoneHref}>Call or text {phone}</a>
-              <a className="btn btn-ink" href={bookHref}>Book a notary</a>
+              <a className="btn btn-ink" href="#chat" data-cq-open onClick={() => setOpen(false)}>Book a notary</a>
             </div>
           </div>
         </div>
