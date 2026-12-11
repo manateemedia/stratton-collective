@@ -3,7 +3,37 @@ import { Hero, Split, Steps, Faq, Breadcrumbs, JsonLd, Photo } from "@/component
 import AccountForm from "@/components/AccountForm";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
-import { INDUSTRIES, PRICING, STATE, GENERIC, industry, pdfFor, planName } from "@/lib/enterprise";
+import { INDUSTRIES, PRICING, STATE, GENERIC, TRIAL, industry, pdfFor, planName } from "@/lib/enterprise";
+
+// The free trial band. Says why it is free: so they can see how well it works.
+export function FreeTrial({ org = "business", people = "people", href }) {
+  return (
+    <section className="trial" id="free-trial">
+      <div className="wrap">
+        <p className="kicker">Try us first</p>
+        <h2>{TRIAL.headline}.</h2>
+        <p>{TRIAL.why(org)} Send us three real signings. Watch how we take care of your {people}, how fast the documents come back and how little your team has to do. Then decide.</p>
+        <p className="small">{TRIAL.fine}</p>
+        {href && <Link className="btn btn-paper" href={href}>Start with 3 free signings</Link>}
+      </div>
+    </section>
+  );
+}
+
+// What happens after the form: a setup call they book themselves, next day at the earliest.
+export function SetupCallCta({ org, applyHref, label }) {
+  return (
+    <>
+      <p>Create your {org} account in about 3 minutes, then {SITE.bookSetup ? "book" : "call or text us to book"} your 15 minute setup call for as soon as tomorrow. Need to start today? Call or text and we will fit you in.</p>
+      <div className="cta-row">
+        <Link className="btn btn-ink" href={applyHref}>{label || `Create your ${org} account`}</Link>
+        {SITE.bookSetup
+          ? <a className="btn btn-line" href={SITE.bookSetup}>Book your setup call</a>
+          : <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>}
+      </div>
+    </>
+  );
+}
 
 // Shared pieces for the enterprise pages (one config per industry in lib/enterprise.js).
 
@@ -18,7 +48,7 @@ export function applyMetadata(slug) {
   const i = industry(slug);
   return {
     title: `Create a ${tc(i.org)} Account | Online Notary for ${tc(i.nav)}`,
-    description: `Create your ${i.label}'s account for online and mobile notarizations. Tell us about your ${i.org}, the documents you send and your expected volume. We contact every ${i.org} within 72 hours.`,
+    description: `Create your ${i.label}'s account for online and mobile notarizations. Tell us about your ${i.org}, the documents you send and your expected volume. Your first 3 signings are free, and your setup call can be as soon as tomorrow.`,
     alternates: { canonical: `/${i.slug}/apply` },
   };
 }
@@ -29,6 +59,7 @@ export function EnterprisePricing({ slug, tone = "", hub = false }) {
     <section className={`band ${tone}`} id="pricing">
       <div className="wrap">
         <h2>{hub ? "One simple price list" : `Simple ${i.org} pricing`}</h2>
+        <p><b>{TRIAL.headline}.</b> Pricing starts with your fourth.</p>
         <p className="muted narrow-p">Same pricing for every business account. Each online session covers {PRICING.covers}, with ID check, recording and digital seal included.</p>
         <div className="ent-price">
           <div className="ent-rate">
@@ -73,10 +104,12 @@ export function IndustryPage({ slug }) {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: `Notary services for ${i.nav.toLowerCase()}`, serviceType: "Remote online notarization and mobile notary", provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "Country", name: "United States" }, audience: { "@type": "BusinessAudience", name: i.nav } }} />
       <Hero kicker={i.kicker} title={i.title} lead={i.lead} image={IMG[i.image]} showBook={false}>
         <div className="cta-row" style={{ marginTop: 8 }}>
-          <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Create your {i.org} account</Link>
+          <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Start with 3 free signings</Link>
           <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
         </div>
       </Hero>
+
+      <FreeTrial org={i.org} people={i.people} href={`/${i.slug}/apply`} />
 
       <section className="band">
         <div className="wrap">
@@ -103,16 +136,13 @@ export function IndustryPage({ slug }) {
 
       <EnterprisePricing slug={slug} />
 
-      <Faq items={i.faqs} title={`Questions ${i.nav.toLowerCase()} ask`} />
+      <Faq items={[...i.faqs, ["Why are the first 3 signings free?", `${TRIAL.why(i.org)} You send three real signings, see how we handle your ${i.people} and how fast everything comes back, and then decide. ${TRIAL.fine}`], ["How do we get started?", `Create your ${i.org} account in about 3 minutes, then book a 15 minute setup call for as soon as tomorrow. If you need to start the same day, call or text ${SITE.phone} and we will fit you in.`]]} title={`Questions ${i.nav.toLowerCase()} ask`} />
 
       <section className="band tone-mist">
         <div className="wrap narrow">
           <h2>Ready to send your first {i.people === "signers" ? "signer" : i.people.slice(0, -1)}?</h2>
-          <p>Create your {i.org} account in about 3 minutes. We review every account and contact you within 72 hours.</p>
-          <div className="cta-row">
-            <Link className="btn btn-ink" href={`/${i.slug}/apply`}>Create your {i.org} account</Link>
-            <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
-          </div>
+          <p><b>{TRIAL.headline}.</b> {TRIAL.why(i.org)}</p>
+          <SetupCallCta org={i.org} applyHref={`/${i.slug}/apply`} />
           <p className="disclaimer">A notary who is not an attorney cannot give legal advice or prepare legal documents. You prepare the documents; we notarize them. {STATE} commissioned notary, bonded and insured.</p>
         </div>
       </section>
@@ -130,9 +160,9 @@ export function ApplyPage({ slug }) {
           <div className="fa-intro">
             <p className="kicker">For {i.nav.toLowerCase()}</p>
             <h1>Create your {i.org} account</h1>
-            <p className="lead">Tell us about your {i.org} and the documents you send. It takes about 3 minutes. Every account is reviewed by our team, and we contact you within 72 hours to finish setup.</p>
+            <p className="lead">Tell us about your {i.org} and the documents you send. It takes about 3 minutes. Next you pick a time for a 15 minute setup call, as soon as tomorrow, and your first 3 signings are free.</p>
           </div>
-          <AccountForm slug={slug} phone={SITE.phone} phoneHref={SITE.phoneHref} email={SITE.email} siteName={SITE.name} />
+          <AccountForm slug={slug} bookSetup={SITE.bookSetup} phone={SITE.phone} phoneHref={SITE.phoneHref} email={SITE.email} siteName={SITE.name} />
         </div>
       </section>
     </>
@@ -155,6 +185,7 @@ export function EnterpriseHub() {
           <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
         </div>
       </Hero>
+      <FreeTrial href="#industries" />
       <section className="band" id="industries">
         <div className="wrap">
           <h2>Who we work with</h2>

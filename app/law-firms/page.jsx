@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Hero, Split, Steps, Faq, Breadcrumbs, JsonLd } from "@/components/ui";
+import { FreeTrial, SetupCallCta } from "@/components/Enterprise";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
@@ -39,10 +40,11 @@ export default function Page() {
         showBook={false}
       >
         <div className="cta-row" style={{ marginTop: 8 }}>
-          <Link className="btn btn-ink" href="/law-firms/apply">Create your firm account</Link>
+          <Link className="btn btn-ink" href="/law-firms/apply">Start with 3 free signings</Link>
           <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
         </div>
       </Hero>
+      <FreeTrial org="firm" people="clients" href="/law-firms/apply" />
 
       <section className="band">
         <div className="wrap">
@@ -82,11 +84,8 @@ export default function Page() {
       <section className="band tone-mist">
         <div className="wrap narrow">
           <h2>Ready to send your first client?</h2>
-          <p>Create your firm account in about 3 minutes. We review every account and contact you within 72 hours.</p>
-          <div className="cta-row">
-            <Link className="btn btn-ink" href="/law-firms/apply">Create your firm account</Link>
-            <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
-          </div>
+          <p><b>Your first 3 signings are free.</b> We want you to see how well this works for your firm before you pay anything.</p>
+          <SetupCallCta org="firm" applyHref="/law-firms/apply" />
           <p className="disclaimer">A notary who is not an attorney cannot give legal advice or prepare legal documents. Your firm prepares the documents; we notarize them.</p>
         </div>
       </section>
