@@ -35,10 +35,14 @@ const markSeen = () => { try { sessionStorage.setItem("cq_seen", "1"); } catch {
 const isOnline = (tz) => {
   try { const h = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(new Date())); return h >= 6 || h < 1; } catch { return true; }
 };
+const STEP_NO = { kind: 1, how: 1, when: 2, contact: 3, price: 3, details: 4, book: 4 };
+const Icon = ({ d }) => <svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
+const CAR = "M5 20v-5l3-7h16l3 7v5M5 20h22M5 20v4h4v-4M23 20v4h4v-4M8 15h16M9.5 17.5h.1M22.5 17.5h.1";
+const VIDEO = "M4 9h16v14H4zM20 14l8-4v12l-8-4M9 27h6";
 const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : v.trim(); };
 
-const Faces = ({ small, online, team }) => (
-  <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
+const Faces = ({ small, big, online, team }) => (
+  <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${big ? "cq-faces-lg" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
     {team.map((id) => <img key={id} src={`/team/${id}-sm.jpg`} alt="" width="44" height="44" />)}
     <i className="cq-dot" />
   </span>
@@ -153,8 +157,10 @@ export default function ChatQuiz({ site }) {
     const target = msgs[last + 1] || msgs[0];
     const boxes = b.querySelectorAll(".cq-msg, .cq-opts, .cq-form, .cq-cal, .cq-fine");
     const end = boxes[boxes.length - 1];
-    if (!target || !end) return;
-    if (step === "book") return b.scrollTo({ top: target.offsetTop - 14, behavior: "smooth" });
+    // (Never "return b.scrollTo(...)" from an effect: newer browsers return a promise from scrollTo, and React
+    // would try to call it as the effect's clean-up and crash the page.)
+    if (!target || !end) { b.scrollTo({ top: 0 }); return; }
+    if (step === "book") { b.scrollTo({ top: target.offsetTop - 14, behavior: "smooth" }); return; }
     const blockH = end.offsetTop + end.offsetHeight - target.offsetTop;
     const top = target.offsetTop - Math.max(14, (b.clientHeight - blockH) / 2);
     b.scrollTo({ top: Math.max(0, top), behavior: last >= 0 ? "smooth" : "auto" });
@@ -264,19 +270,33 @@ export default function ChatQuiz({ site }) {
       )}
       {open && (
         <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-label={`Book with ${site.name}`}>
-          <div className="cq-head">
-            <Faces small online={online} team={team} />
-            <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"} · {site.name}</small></div>
+          <div className={`cq-head ${step === "kind" ? "cq-head-min" : ""}`}>
+            {step !== "kind" && <Faces small online={online} team={team} />}
+            {step !== "kind" && <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"} · {site.name}</small></div>}
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
-          <div className={`cq-body ${step === "book" ? "" : "cq-body-q"}`} ref={body}>
-            <Us>Hi! Thanks for stopping by. {online ? "" : "We're back online at 6am, but you can book right here, right now. "}<b>Would you like us to come to you, or sign online by video?</b></Us>
-            {step === "kind" && (
-              <Opts>
-                <button onClick={() => pick("kind", "mobile", "when")}>Come to me</button>
-                <button onClick={() => pick("kind", "online", "when")}>Online by video</button>
-                <button onClick={() => setStep("how")}>Open to online. How does it work?</button>
-              </Opts>
+          <div className="cq-prog" role="progressbar" aria-label="Booking progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step === "book" ? 100 : step === "details" ? 75 + Math.round((di / Math.max(1, details.length)) * 20) : STEP_NO[step] * 25 - 15}><i style={{ width: `${step === "book" ? 100 : step === "details" ? 75 + Math.round((di / Math.max(1, details.length)) * 20) : STEP_NO[step] * 25 - 15}%` }} /></div>
+          <div className={`cq-body ${step === "book" ? "" : step === "kind" ? "cq-body-intro" : "cq-body-q"}`} ref={body}>
+            {step === "kind" ? (
+              <div className="cq-intro">
+                <p className="cq-step">Step 1 of 4</p>
+                <Faces big online={online} team={team} />
+                <span className={`cq-pill ${online ? "" : "cq-off"}`}>{online ? "Online now" : "Back online at 6am. Book any time."}</span>
+                <h2 className="cq-hello">Hi! Thanks for choosing {site.name}.</h2>
+                <p className="cq-ask">Would you like us to come to you, or sign online by video?</p>
+                <div className="cq-tiles">
+                  <button className="cq-tile cq-tile-a" onClick={() => pick("kind", "mobile", "when")}>
+                    <Icon d={CAR} /><b>Come to me</b><span className="cq-tile-p">{tier("Basic") || "From $75"}</span><small>Home, office or hospital</small>
+                  </button>
+                  <button className="cq-tile cq-tile-b" onClick={() => pick("kind", "online", "when")}>
+                    <Icon d={VIDEO} /><b>Online by video</b><span className="cq-tile-p">{site.onlinePrice || "From $50"}</span><small>Phone or computer</small>
+                  </button>
+                </div>
+                <button className="cq-how" onClick={() => setStep("how")}>Open to online. How does it work?</button>
+                <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>
+              </div>
+            ) : (
+              <Us>Hi! Thanks for choosing {site.name}. <b>Would you like us to come to you, or sign online by video?</b></Us>
             )}
             {step === "how" && (
               <>
@@ -366,6 +386,7 @@ export default function ChatQuiz({ site }) {
             )}
           </div>
           {step !== "kind" && <button className="cq-restart" onClick={restart}>Start over</button>}
+          {step === "kind" && site.reviews && <p className="cq-foot"><span aria-hidden="true">★★★★★</span> <b>{site.rating}</b> from {site.reviews} Google reviews</p>}
         </div>
       )}
     </div>
