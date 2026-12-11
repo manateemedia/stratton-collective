@@ -14,11 +14,13 @@ import { useEffect, useRef, useState } from "react";
 // added, removed or reordered, update chatSlots to match or the wrong boxes get filled.
 const KIND = { mobile: "In person, we come to you", online: "Online by video" };
 const WHEN = ["Today", "Tomorrow", "This week", "Just planning ahead"];
+// For the two dropdown questions, opts are the exact option text in Calendly (that is what fills the form);
+// labels are the shorter wording shown on the buttons. If an option is reworded in Calendly, change it here too.
 const DETAILS = [
   { key: "doc", q: "What are we notarizing?", opts: ["Power of attorney", "Will or trust", "Deed", "Vehicle title", "Affidavit"], other: "Something else", otherAsk: "No problem. What is the document called?", ph: "Name of the document" },
   { key: "pages", q: "About how many pages?", opts: ["1 to 5", "6 to 20", "More than 20", "Not sure"] },
-  { key: "printed", only: "mobile", q: "Do you have the documents printed?", opts: ["Yes, printed and ready", "No, please print them for me"] },
-  { key: "witnesses", q: "Do your documents need witnesses?", opts: ["Yes", "No", "Not sure"] },
+  { key: "printed", only: "mobile", q: "Do you have the documents printed?", opts: ["I have the documents printed", "I need you the notary to print the documents"], labels: { "I have the documents printed": "Yes, they're printed", "I need you the notary to print the documents": "No, please print them for me" } },
+  { key: "witnesses", q: "Do your documents need witnesses?", opts: ["Yes, please provide witnesses for me", "Yes, but I have my own witnesses that are not related to the signers", "No, my documents do not need witnesses", "Not sure"], labels: { "Yes, please provide witnesses for me": "Yes, please bring witnesses", "Yes, but I have my own witnesses that are not related to the signers": "Yes, and I have my own (not related to the signers)", "No, my documents do not need witnesses": "No witnesses needed" } },
   { key: "signers", q: "How many people are signing? (not counting the notary)", opts: ["1", "2", "3", "4 or more"], labels: { 1: "Just me" } },
   { key: "address", only: "mobile", q: "Where should we meet you? Add the room number if you are at a hospital.", input: true, ph: "Street address, city", auto: "street-address" },
   { key: "phone", q: "Last one: what is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
@@ -220,7 +222,7 @@ export default function ChatQuiz({ site }) {
                   return (
                     <div key={d.key} className="cq-q">
                       <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b></Us>
-                      {done && <Me>{a[d.key]}</Me>}
+                      {done && <Me>{(d.labels || {})[a[d.key]] || a[d.key]}</Me>}
                       {!done && typing && <><Me>{d.other}</Me><Us>{d.otherAsk}</Us></>}
                     </div>
                   );
