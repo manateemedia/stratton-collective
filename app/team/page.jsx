@@ -14,6 +14,7 @@ const TEAM = [
   { name: "Nicolette Stratton", role: "Founder and notary", area: "Gainesville and Alachua County · Online", photo: "/team/nicolette.jpg", bio: "[Two sentences: how long you have been a notary and what you do best.]" },
   { name: "Tara Lindberg", role: "Head notary", area: "Homosassa and Citrus County", photo: "/team/tara.jpg", bio: "[Two sentences about Tara: years as a notary and the signings she handles most.]" },
   { name: "Chad", role: "Florida notary", area: "[City or county Chad covers]", photo: "/team/chad.jpg", bio: "[Two sentences about Chad: years as a notary and the signings he handles most.]" },
+  { name: "Ross McWhinney", role: "Florida notary", area: "Homosassa and Citrus County", photo: "/team/ross.jpg", bio: "[Two sentences about Ross: years as a notary and the signings he handles most.]" },
   { name: "Sharon Shawnee", role: "Online witness and administrative support", area: "Online signings, all locations", photo: "/team/sharon.jpg", bio: "[Two sentences about Sharon: she serves as the witness on online signings and keeps appointments and paperwork moving.]" },
 ];
 
