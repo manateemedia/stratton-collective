@@ -37,11 +37,9 @@ const isOnline = (tz) => {
 };
 const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : v.trim(); };
 
-const Faces = ({ small, online }) => (
+const Faces = ({ small, online, team }) => (
   <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
-    <img src="/team/nicolette-sm.jpg" alt="" width="44" height="44" />
-    <img src="/team/tara-sm.jpg" alt="" width="44" height="44" />
-    <img src="/team/chad-sm.jpg" alt="" width="44" height="44" />
+    {team.map((id) => <img key={id} src={`/team/${id}-sm.jpg`} alt="" width="44" height="44" />)}
     <i className="cq-dot" />
   </span>
 );
@@ -144,6 +142,10 @@ export default function ChatQuiz({ site }) {
   const cur = details[di];
   const past = (s) => ORDER.indexOf(step) > ORDER.indexOf(s);
   const first = name.trim().split(" ")[0];
+  // Who shows in the bubble on this site: SITE.chatTeam in lib/site.js (file names in public/team, without "-sm.jpg").
+  const team = site.team && site.team.length ? site.team : ["nicolette", "tara"];
+  const cap = team.map((t) => t[0].toUpperCase() + t.slice(1));
+  const names = cap.length > 1 ? `${cap.slice(0, -1).join(", ")} and ${cap[cap.length - 1]}` : cap[0];
 
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
@@ -219,21 +221,21 @@ export default function ChatQuiz({ site }) {
       {!open && tease && (
         <div className="cq-tease" role="status" onClick={start}>
           <button className="cq-tease-x" aria-label="Dismiss" onClick={closeTease}>×</button>
-          <b>Hi, we&apos;re Nicolette, Tara and Chad 👋</b>
+          <b>Hi, we&apos;re {names} 👋</b>
           <span>{online ? "Need something notarized? A few quick taps and you're booked." : "We're back online at 6am, but you can book your notary right now in a few quick taps."}</span>
         </div>
       )}
       {!open && (
         <button className="cq-launch" onClick={start} aria-haspopup="dialog" aria-label={`Chat with us to book a notary. ${online ? "We are online now." : "We are back online at 6am."}`}>
-          <Faces online={online} />
+          <Faces online={online} team={team} />
           <span className={`cq-launch-t ${online ? "" : "cq-off"}`}><b>{online ? "Chat with us" : "Book a notary"}</b><small>{online ? "Online now" : "Back online at 6am"}</small></span>
         </button>
       )}
       {open && (
         <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-label={`Book with ${site.name}`}>
           <div className="cq-head">
-            <Faces small online={online} />
-            <div className="cq-head-t"><b>Nicolette, Tara and Chad</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"} · {site.name}</small></div>
+            <Faces small online={online} team={team} />
+            <div className="cq-head-t"><b>{names}</b><small><i className={`cq-dot-in ${online ? "" : "cq-off"}`} /> {online ? "Online now" : "Back online at 6am"} · {site.name}</small></div>
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
           <div className="cq-body" ref={body}>
