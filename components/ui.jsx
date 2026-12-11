@@ -346,12 +346,12 @@ export function PlaceTiles({ local = false, title = local ? "Where in Austin sho
   const hubs = local ? PLACE_HUBS.filter((h) => !["notary-at-coffee-shop", "notary-in-parking-lot"].includes(h.slug)) : PLACE_HUBS;
   const spots = local ? AUSTIN_SPOTS : [];
   const Spot = (sp) => sp.image ? (
-    <a key={sp.title} href="#chat" data-cq-open className="tile">
+    <a key={sp.title} href="#chat" data-cq-open data-cq-kind="mobile" data-cq-place={sp.title} className="tile">
       <Photo image={sp.image} ratio={0.7} sizes="(max-width: 700px) 50vw, 25vw" />
       <span className="tile-label">{sp.title}</span>
     </a>
   ) : (
-    <a key={sp.title} href="#chat" data-cq-open className="tile tile-text">
+    <a key={sp.title} href="#chat" data-cq-open data-cq-kind="mobile" data-cq-place={sp.title} className="tile tile-text">
       <span className="tile-text-h">{sp.title}</span>
       <span>{sp.note}</span>
     </a>
