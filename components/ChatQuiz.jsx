@@ -117,7 +117,7 @@ export default function ChatQuiz({ site }) {
             {step === "how" && (
               <>
                 <Me>How does online work?</Me>
-                <Us>It&apos;s simple, and legal in all 50 states:<br />1. Pick a time and upload your document.<br />2. Join the video call from your phone or computer with your photo ID.<br />3. You sign on screen, we notarize, and your document is emailed back in minutes.</Us>
+                <Us>It&apos;s simple:<br />1. Pick a time and upload your document.<br />2. Join the video call from your phone or computer with your photo ID.<br />3. You sign on screen, we notarize, and your document is emailed back in minutes.</Us>
                 <Opts>
                   <button onClick={() => pick("kind", "online", "when")}>Great, let&apos;s do online</button>
                   <button onClick={() => pick("kind", "mobile", "when")}>I&apos;d rather meet in person</button>
