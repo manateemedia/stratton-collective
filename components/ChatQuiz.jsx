@@ -302,7 +302,7 @@ export default function ChatQuiz({ site }) {
           <div className={`cq-body ${step === "book" ? "" : step === "kind" ? "cq-body-intro" : "cq-body-q"}`} ref={body}>
             {step === "kind" ? (
               <div className="cq-intro">
-                <p className="cq-step">Step 1 of 4</p>
+                <p className="cq-step">Book in about 2 minutes</p>
                 <Faces big online={online} team={team} />
                 <span className={`cq-pill ${online ? "" : "cq-off"}`}>{online ? "Online now" : "Back online at 6am. Book any time."}</span>
                 <h2 className="cq-hello">Hi! Thanks for choosing {site.name}.</h2>
