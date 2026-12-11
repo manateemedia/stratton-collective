@@ -705,3 +705,9 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .cq-prog-bar { display: block; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .cq-prog-bar i { display: block; height: 100%; border-radius: 999px; background: var(--seal); transition: width .35s ease; }
 .cq-prog > i { display: none; }
+/* guarantee badge on the first screen: centred, two lines, brass outline like a seal */
+.cq-guar { align-self: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: #fff; border: 1.5px solid var(--brass, #a9813a); box-shadow: 0 6px 16px -12px rgba(26,33,80,.5); }
+.cq-guar svg { width: 26px; height: 26px; color: var(--brass, #a9813a); }
+.cq-guar > span { display: grid; line-height: 1.25; text-align: left; }
+.cq-guar > span b { font-size: .92rem; color: var(--ink-deep); }
+.cq-guar > span span { font-size: .84rem; color: var(--muted); }
