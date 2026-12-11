@@ -11,7 +11,7 @@ const faqs = [
   ["Can you notarize for a resident with dementia?", "Only if the resident understands what they are signing at the time we meet. If we have doubts we will not notarize, which protects the family from challenges later. Morning visits often work best."],
   ["Do you coordinate with facility staff?", "Yes. We check in at the front desk, follow visitor rules and work around meals, therapy and medication times."],
   ["Can family members sign from out of town?", "Yes. They can join by video with online notarization while we are with the resident in person, or sign separately."],
-  ["Do you bring witnesses?", "Yes, if your document needs them. Facility staff are often not allowed to witness, so we bring our own for $30 each. Florida powers of attorney, wills and healthcare surrogate forms all need two witnesses."],
+  ["Do you bring witnesses?", "Yes, if your document needs them. Facility staff are often not allowed to witness, so we bring our own for $40 each. Florida powers of attorney, wills and healthcare surrogate forms all need two witnesses."],
 ];
 
 export default function Page() {

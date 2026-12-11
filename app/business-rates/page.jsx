@@ -9,7 +9,7 @@ const SESSION = { price: "$50", covers: "1 signer, up to 2 stamps" };
 const ONLINE_ADDONS = [
   ["Each additional stamp", "$10"],
   ["Each additional signer", "$10"],
-  ["Online witness", "$15 each"],
+  ["Online witness", "$20 each"],
 ];
 const FIRM_RATE = { price: "$35", minimum: "10 or more sessions a week" };
 const PLANS = [
@@ -132,7 +132,7 @@ export default function Page() {
             </div>
             <div>
               <h3>How billing works</h3>
-              <p>Billed on the 1st of each month. Month to month: cancel or change plans with 30 days notice. Add-ons ($10 per extra stamp, $10 per extra signer, $15 per online witness) are added to the monthly invoice.</p>
+              <p>Billed on the 1st of each month. Month to month: cancel or change plans with 30 days notice. Add-ons ($10 per extra stamp, $10 per extra signer, $20 per online witness) are added to the monthly invoice.</p>
               <p>Not ready for a plan? Firms booking {FIRM_RATE.minimum} pay a flat {FIRM_RATE.price} per session instead.</p>
             </div>
           </div>
