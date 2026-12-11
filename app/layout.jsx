@@ -72,7 +72,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <StickyBook />
         <BackToTop />
-        <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, answerSlot: SITE.chatAnswerSlot || "" }} />
+        <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, slots: SITE.chatSlots || {} }} />
         <JsonLd data={business} />
       </body>
     </html>

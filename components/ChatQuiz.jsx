@@ -1,27 +1,56 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Chat-style booking helper in the bottom right corner of every page. A few tap-through questions
-// (in person or online, when), then name and email, then the Calendly calendar
-// with the name and email already filled in. The name and email boxes are marked up for the phone's own
-// autofill (one tap fills both), and a returning visitor's details are remembered on their device. The answers are emailed to us at the name and email step
-// (app/api/chat-lead), so we can follow up even if the visitor never picks a time.
-// Nicolette, Dec 11 2026: always shows "Online now" (a virtual assistant watches the inbox around the clock).
-// To pass the quiz answers into Calendly as well, add one question to each Calendly event and set
-// SITE.chatAnswerSlot in lib/site.js to its position ("a1" for the first question, "a2" for the second...).
+// Chat-style booking quiz in the bottom right corner of every page. One question at a time:
+// in person or online, when, name and email (the lead is emailed to us here), then the details we need
+// for the appointment (document, pages, printed, witnesses, address, phone), then the Calendly calendar
+// with everything already filled in, so the visitor only picks a time and pays the $25 deposit.
+// The answers are emailed to us twice (app/api/chat-lead): once at the name and email step and once with
+// every detail, so we can follow up even if the visitor never pays.
+// Nicolette, Dec 11 2026: always shows "Online now" (a virtual assistant watches the inbox around the clock),
+// and the chat never pushes people to call or text instead of booking.
+// Calendly fills its form from the link by question position (a1 = first question, a2 = second...).
+// The positions for each booking link live in SITE.chatSlots in lib/site.js. If a Calendly question is
+// added, removed or reordered, update chatSlots to match or the wrong boxes get filled.
 const KIND = { mobile: "In person, we come to you", online: "Online by video" };
 const WHEN = ["Today", "Tomorrow", "This week", "Just planning ahead"];
+const DETAILS = [
+  { key: "doc", q: "What are we notarizing?", opts: ["Power of attorney", "Will or trust", "Deed", "Vehicle title", "Affidavit"], other: "Something else", otherAsk: "No problem. What is the document called?", ph: "Name of the document" },
+  { key: "pages", q: "About how many pages?", opts: ["1 to 5", "6 to 20", "More than 20", "Not sure"] },
+  { key: "printed", only: "mobile", q: "Do you have the documents printed?", opts: ["Yes, printed and ready", "No, please print them for me"] },
+  { key: "witnesses", q: "Do your documents need witnesses?", opts: ["Yes", "No", "Not sure"] },
+  { key: "address", only: "mobile", q: "Where should we meet you? Add the room number if you are at a hospital.", input: true, ph: "Street address, city", auto: "street-address" },
+  { key: "phone", q: "Last one: what is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
+];
+const ORDER = ["kind", "how", "when", "contact", "details", "book"];
 const track = (name, params) => { try { window.gtag && window.gtag("event", name, params || {}); } catch {} };
 const seen = () => { try { return sessionStorage.getItem("cq_seen") === "1"; } catch { return false; } };
 const markSeen = () => { try { sessionStorage.setItem("cq_seen", "1"); } catch {} };
+const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `+1${d}` : v.trim(); };
+
+const Faces = ({ small }) => (
+  <span className={`cq-faces ${small ? "cq-faces-sm" : ""}`} aria-hidden="true">
+    <img src="/team/nicolette-sm.jpg" alt="" width="44" height="44" />
+    <img src="/team/tara-sm.jpg" alt="" width="44" height="44" />
+    <img src="/team/chad-sm.jpg" alt="" width="44" height="44" />
+    <i className="cq-dot" />
+  </span>
+);
+const Us = ({ children }) => <div className="cq-msg cq-us">{children}</div>;
+const Me = ({ children }) => <div className="cq-msg cq-me">{children}</div>;
+const Opts = ({ children }) => <div className="cq-opts">{children}</div>;
 
 export default function ChatQuiz({ site }) {
   const [open, setOpen] = useState(false);
   const [tease, setTease] = useState(false);
   const [step, setStep] = useState("kind");
   const [a, setA] = useState({ kind: "", when: "" });
+  const [di, setDi] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const [draft, setDraft] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [savedPhone, setSavedPhone] = useState("");
   const [hp, setHp] = useState("");
   const [err, setErr] = useState("");
   const [ink, setInk] = useState("262f6b");
@@ -30,7 +59,7 @@ export default function ChatQuiz({ site }) {
 
   useEffect(() => {
     try { const c = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().replace("#", ""); if (/^[0-9a-f]{6}$/i.test(c)) setInk(c); } catch {}
-    try { const me = JSON.parse(localStorage.getItem("cq_me") || "null"); if (me) { setName(me.name || ""); setEmail(me.email || ""); } } catch {}
+    try { const me = JSON.parse(localStorage.getItem("cq_me") || "null"); if (me) { setName(me.name || ""); setEmail(me.email || ""); setSavedPhone(me.phone || ""); } } catch {}
     if (seen()) return;
     const t = setTimeout(() => setTease(true), 400);
     return () => clearTimeout(t);
@@ -42,49 +71,72 @@ export default function ChatQuiz({ site }) {
     window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("keydown", onKey); document.body.classList.remove("cq-open"); };
   }, [open]);
-  useEffect(() => { if (body.current) body.current.scrollTop = body.current.scrollHeight; }, [step, open]);
+  // Any link marked data-cq-open (the floating "Book a notary" button, the header button) opens the chat.
+  useEffect(() => {
+    const onClick = (e) => {
+      const el = e.target.closest && e.target.closest("[data-cq-open]");
+      if (!el) return;
+      e.preventDefault();
+      setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now();
+      track("chat_open", { page_path: location.pathname, source: "book_button" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+  useEffect(() => { if (body.current) body.current.scrollTop = body.current.scrollHeight; }, [step, di, typing, open]);
+
+  const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
+  const cur = details[di];
+  const past = (s) => ORDER.indexOf(step) > ORDER.indexOf(s);
+  const first = name.trim().split(" ")[0];
 
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setErr(""); };
+  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setErr(""); };
+  const post = (answers, final) => fetch("/api/chat-lead", {
+    method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+    body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
+  }).catch(() => {});
 
-  const summary = `${KIND[a.kind] || ""} · When: ${a.when}`;
   const base = a.kind === "online" ? site.bookOnline : site.bookMobile;
   const calUrl = () => {
     const q = new URLSearchParams({ name: name.trim(), email: email.trim() });
-    if (site.answerSlot) q.set(site.answerSlot, `From the website chat: ${summary}`);
+    const slots = (site.slots || {})[a.kind] || {};
+    for (const d of DETAILS) if (slots[d.key] && a[d.key]) q.set(slots[d.key], a[d.key]);
     return `${base}?${q.toString()}`;
   };
   const embedUrl = () => `${calUrl()}&embed_domain=${encodeURIComponent(typeof location === "undefined" ? "" : location.hostname)}&embed_type=Inline&hide_gdpr_banner=1&primary_color=${ink}`;
 
-  const submit = (e) => {
+  const submitContact = (e) => {
     e.preventDefault();
     if (!name.trim()) return setErr("Please add your name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErr("Please check your email address.");
     setErr("");
-    try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim() })); } catch {}
+    try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: savedPhone })); } catch {}
+    setDi(0); setStep("details");
+    post(a, false);
+  };
+  const answer = (value) => {
+    const v = cur.key === "phone" ? usPhone(value) : value.trim();
+    const next = { ...a, [cur.key]: v };
+    setA(next); setTyping(false); setDraft(""); setErr("");
+    track("chat_answer", { question: cur.key, answer: cur.input ? "(typed)" : v });
+    if (di + 1 < details.length) return setDi(di + 1);
+    if (cur.key === "phone") { try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: v })); } catch {} }
     setStep("book");
     track("click_book", { link_url: base, page_path: location.pathname, source: "chat" });
-    // Fire and forget: the visitor goes straight to the calendar while the lead email sends.
-    fetch("/api/chat-lead", {
-      method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ name, email, kind: a.kind, when: a.when, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
-    }).catch(() => {});
+    post(next, true);
+  };
+  const submitTyped = (e) => {
+    e.preventDefault();
+    const v = (draft || (cur.key === "phone" ? savedPhone : "")).trim();
+    if (!v) return setErr("Please fill this in.");
+    if (cur.key === "phone" && v.replace(/\D/g, "").length < 10) return setErr("Please check the phone number.");
+    answer(v);
   };
 
-  const Faces = ({ small }) => (
-    <span className={`cq-faces ${small ? "cq-faces-sm" : ""}`} aria-hidden="true">
-      <img src="/team/nicolette-sm.jpg" alt="" width="44" height="44" />
-      <img src="/team/tara-sm.jpg" alt="" width="44" height="44" />
-      <img src="/team/chad-sm.jpg" alt="" width="44" height="44" />
-      <i className="cq-dot" />
-    </span>
-  );
-  const Us = ({ children }) => <div className="cq-msg cq-us">{children}</div>;
-  const Me = ({ children }) => <div className="cq-msg cq-me">{children}</div>;
-  const Opts = ({ children }) => <div className="cq-opts">{children}</div>;
-  const past = (s) => ["kind", "how", "when", "contact", "book"].indexOf(step) > ["kind", "how", "when", "contact", "book"].indexOf(s);
+  const showInput = cur && (cur.input || typing);
 
   return (
     <div className="cq">
@@ -92,7 +144,7 @@ export default function ChatQuiz({ site }) {
         <div className="cq-tease" role="status" onClick={start}>
           <button className="cq-tease-x" aria-label="Dismiss" onClick={closeTease}>×</button>
           <b>Hi, we&apos;re Nicolette, Tara and Chad 👋</b>
-          <span>Need something notarized? Answer 2 quick questions and pick your time.</span>
+          <span>Need something notarized? A few quick taps and you&apos;re booked.</span>
         </div>
       )}
       {!open && (
@@ -134,24 +186,57 @@ export default function ChatQuiz({ site }) {
               </>
             )}
             {step === "when" && <Opts>{WHEN.map((w) => <button key={w} onClick={() => pick("when", w, "contact")}>{w}</button>)}</Opts>}
-            {past("when") && a.when && <Me>{a.when}</Me>}
-            {step === "contact" && (
+            {past("when") && a.when && (
               <>
-                {a.when === "Today" && <Us>We can do today. Pick a time online, and if you need us within the hour, please also call <a href={site.phoneHref}>{site.phone}</a> so we can make sure we arrive on time.</Us>}
-                <Us>{a.when === "Today" ? "" : "Perfect. "}<b>Who should we put the appointment under?</b> Then you&apos;ll pick your time.</Us>
-                <form className="cq-form" onSubmit={submit} noValidate autoComplete="on">
-                  <input type="text" name="name" id="cq-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-                  <input type="email" name="email" id="cq-email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                  <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="cq-hp" value={hp} onChange={(e) => setHp(e.target.value)} />
-                  {err && <p className="cq-err" role="alert">{err}</p>}
-                  <button type="submit">Pick my time</button>
-                  <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>
-                </form>
+                <Me>{a.when}</Me>
+                {a.when === "Today" && <Us>We can do today. Pick a time now, and if you need us within the hour, please also call <a href={site.phoneHref}>{site.phone}</a> so we can make sure we arrive on time.</Us>}
+                <Us><b>Who should we put the appointment under?</b></Us>
               </>
+            )}
+            {step === "contact" && (
+              <form className="cq-form" onSubmit={submitContact} noValidate autoComplete="on">
+                <input type="text" name="name" id="cq-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
+                <input type="email" name="email" id="cq-email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="cq-hp" value={hp} onChange={(e) => setHp(e.target.value)} />
+                {err && <p className="cq-err" role="alert">{err}</p>}
+                <button type="submit">Next</button>
+              </form>
+            )}
+            {past("contact") && (
+              <>
+                <Me>{name.trim()}</Me>
+                <Us>Nice to meet you, {first}! Just {details.length} quick questions so we can do your notarization properly, then you pick your time.</Us>
+                {details.map((d, i) => {
+                  const done = step === "book" || i < di;
+                  if (!done && i !== di) return null;
+                  return (
+                    <div key={d.key} className="cq-q">
+                      <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b></Us>
+                      {done && <Me>{a[d.key]}</Me>}
+                      {!done && typing && <><Me>{d.other}</Me><Us>{d.otherAsk}</Us></>}
+                    </div>
+                  );
+                })}
+              </>
+            )}
+            {step === "details" && cur && !showInput && (
+              <Opts>
+                {cur.opts.map((o) => <button key={o} onClick={() => answer(o)}>{o}</button>)}
+                {cur.other && <button onClick={() => setTyping(true)}>{cur.other}</button>}
+              </Opts>
+            )}
+            {step === "details" && cur && showInput && (
+              <form className="cq-form" onSubmit={submitTyped} noValidate autoComplete="on" key={cur.key}>
+                <input type={cur.type || "text"} name={cur.auto || cur.key} autoComplete={cur.auto || "off"} inputMode={cur.type === "tel" ? "tel" : undefined} placeholder={cur.ph} aria-label={cur.ph} autoFocus
+                  value={draft || (cur.key === "phone" && !draft ? savedPhone : "")} onChange={(e) => { setDraft(e.target.value); if (cur.key === "phone") setSavedPhone(""); }} />
+                {err && <p className="cq-err" role="alert">{err}</p>}
+                <button type="submit">{di + 1 < details.length ? "Next" : "Pick my time"}</button>
+                {di + 1 === details.length && <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>}
+              </form>
             )}
             {step === "book" && (
               <>
-                <Us>Thanks, {name.trim().split(" ")[0]}! Pick a time below. After that we have a few quick questions about your documents so we can do your notarization properly, then the $25 deposit books it. Your name and email are already filled in.</Us>
+                <Us>That&apos;s everything, {first}! <b>Pick a time below.</b> Your answers are already filled in, so you just confirm them and pay the $25 deposit to book.</Us>
                 <iframe title="Pick a time" src={embedUrl()} className="cq-cal" />
                 <p className="cq-fine">Calendar not loading? <a href={calUrl()}>Open the booking page</a>.</p>
               </>
