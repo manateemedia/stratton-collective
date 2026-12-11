@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Hero, Pricing, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
-import { IMG } from "@/lib/images";
+import { Pricing, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
 
 export const metadata = {
   title: "Mobile Notary Prices Austin | From $75, Same Day $200",
@@ -12,7 +11,13 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Pricing", path: "/pricing" }]} />
-      <Hero kicker="Pricing" title="Simple, upfront notary pricing" lead="You pay for how soon you need us. No surprise fees, and the price shows before you confirm." image={IMG.inkStamps} />
+      <section className="price-head">
+        <div className="wrap">
+          <p className="kicker">Pricing</p>
+          <h1>Simple, upfront notary pricing</h1>
+          <p className="lead">You pay for how soon you need us. No surprise fees, and the price shows before you confirm.</p>
+        </div>
+      </section>
       <Pricing title="Mobile notary fees" />
       <section className="band" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans. <a href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a>.</p></div></section>
       <Faq items={[
