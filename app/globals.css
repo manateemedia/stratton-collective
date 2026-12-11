@@ -617,3 +617,6 @@ body.menu-open .to-top { display: none; }
 body.menu-open .cq, body.cq-open .to-top { display: none; }
 @media (max-width: 640px) { body.cq-open .sticky-book { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cq-dot::after, .cq-msg, .cq-opts, .cq-tease, .cq-panel { animation: none; } }
+
+/* phone home page: breathing room and a divider between the review line and "What do you need notarized?" */
+@media (max-width: 700px) { .needs-card { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); border-radius: 0; } }
