@@ -11,10 +11,10 @@ export const metadata = {
 };
 
 const TEAM = [
-  { name: "Nicolette Stratton", role: "Founder and notary", area: "Gainesville and Alachua County · Online", photo: "/team/nicolette.jpg", bio: "[Two sentences: how long you have been a notary and what you do best.]", book: true },
-  { name: "Tara Lindberg", role: "Head notary", area: "Homosassa and Citrus County", photo: "/team/tara.jpg", bio: "[Two sentences about Tara: years as a notary and the signings she handles most.]", book: true },
-  { name: "Chad [Last name]", role: "Florida notary", area: "[City or county Chad covers]", photo: "/team/chad.jpg", bio: "[Two sentences about Chad: years as a notary and the signings he handles most.]", book: true },
-  { name: "Sharon [Last name]", role: "Online witness and administrative support", area: "Online signings, all locations", photo: "/team/sharon.jpg", bio: "[Two sentences about Sharon: she serves as the witness on online signings and keeps appointments and paperwork moving.]" },
+  { name: "Nicolette Stratton", role: "Founder and notary", area: "Gainesville and Alachua County · Online", photo: "/team/nicolette.jpg", bio: "[Two sentences: how long you have been a notary and what you do best.]" },
+  { name: "Tara Lindberg", role: "Head notary", area: "Homosassa and Citrus County", photo: "/team/tara.jpg", bio: "[Two sentences about Tara: years as a notary and the signings she handles most.]" },
+  { name: "Chad", role: "Florida notary", area: "[City or county Chad covers]", photo: "/team/chad.jpg", bio: "[Two sentences about Chad: years as a notary and the signings he handles most.]" },
+  { name: "Sharon Shawnee", role: "Online witness and administrative support", area: "Online signings, all locations", photo: "/team/sharon.jpg", bio: "[Two sentences about Sharon: she serves as the witness on online signings and keeps appointments and paperwork moving.]" },
 ];
 
 export default function Page() {
@@ -37,7 +37,6 @@ export default function Page() {
                 <p className="tm-role">{p.role}</p>
                 <p className="tm-area">{p.area}</p>
                 <p className="tm-bio">{p.bio}</p>
-                {p.book && <a className="btn btn-line tm-btn" href={SITE.bookMobile}>Book with {p.name.split(" ")[0]}</a>}
               </div>
             </article>
           ))}
