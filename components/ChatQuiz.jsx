@@ -43,6 +43,8 @@ const LEGAL = {
   FL: { state: "Florida", since: "January 1, 2020", law: "Chapter 117, Florida Statutes" },
   TX: { state: "Texas", since: "July 1, 2018", law: "Chapter 406, Texas Government Code" },
 };
+// The consumer guarantee. Keep the name and wording in step with GUARANTEE in components/Offer.jsx (site pages).
+const GUAR = { name: "Done Right Guarantee", short: "Done right, or we fix it free." };
 const STEP_NO = { kind: 1, how: 1, when: 2, contact: 3, price: 3, details: 4, book: 4 };
 const Icon = ({ d }) => <svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
 const CAR = "M5 20v-5l3-7h16l3 7v5M5 20h22M5 20v4h4v-4M23 20v4h4v-4M8 15h16M9.5 17.5h.1M22.5 17.5h.1";
@@ -317,6 +319,7 @@ export default function ChatQuiz({ site }) {
                 </div>
                 <button className="cq-how" onClick={() => setStep("how")}>Open to online. How does it work?</button>
                 <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>
+                <p className="cq-guar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z" fill="currentColor" /><path d="M8 12.2l2.8 2.8L16.2 9.6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg><span><b>{GUAR.name}.</b> {GUAR.short}</span></p>
               </div>
             ) : (
               <Us>Hi! Thanks for choosing {site.name}. <b>Would you like us to come to you, or sign online by video?</b></Us>
@@ -367,6 +370,7 @@ export default function ChatQuiz({ site }) {
               <>
                 <Me>{name.trim()}</Me>
                 <Us>Nice to meet you, {first}! So there are no surprises: <b>{priceLine}</b> The $25 deposit you pay today goes toward that total.</Us>
+                <Us><b>And it&apos;s covered by our {GUAR.name}:</b> if anything is wrong with your notarization, we fix it free.</Us>
                 {/* The full price list opens right here in the chat. Do not link out to /pricing: people lost their place in the booking (Nicolette, Dec 11). */}
                 {showPrices && (
                   <>
@@ -395,7 +399,7 @@ export default function ChatQuiz({ site }) {
                   if (!done && i !== di) return null;
                   return (
                     <div key={d.key} className="cq-q">
-                      <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b>{d.fee && site.witness && <span className="cq-sub">{a.kind === "online" ? `If you need us to provide them, online witnesses are ${site.witness.online} each.` : `If you need us to bring them, witnesses are ${site.witness.mobile} each.`}</span>}</Us>
+                      <Us><small className="cq-count">{i + 1} of {details.length}</small><b>{d.q}</b>{d.fee && site.witness && <span className="cq-sub">{a.kind === "online" ? `If you need us to provide them, online witnesses are ${site.witness.online} each. Each witness is another person who joins your video call.` : `If you need us to bring them, witnesses are ${site.witness.mobile} each. Each witness is another person who comes out to your signing, so with two witnesses that's three of us at your door.`}</span>}</Us>
                       {done && <Me>{(d.labels || {})[a[d.key]] || a[d.key]}</Me>}
                     </div>
                   );
@@ -431,7 +435,7 @@ export default function ChatQuiz({ site }) {
             )}
             {step === "book" && (
               <>
-                <Us>That&apos;s everything, {first}. No more questions! 🎉 <b>{a.when === "Today" ? "Tap a time for today" : a.when === "Tomorrow" ? "Tap a time for tomorrow" : "Tap a day and time"} below.</b> Your answers are already filled in, so all that&apos;s left is the $25 deposit to book.</Us>
+                <Us>That&apos;s everything, {first}. No more questions! 🎉 <b>{a.when === "Today" ? "Tap a time for today" : a.when === "Tomorrow" ? "Tap a time for tomorrow" : "Tap a day and time"} below.</b> Your answers are already filled in, so all that&apos;s left is the $25 deposit to book. Every booking is covered by our {GUAR.name}.</Us>
                 {booked && <Us>You&apos;re booked! 🎉 A confirmation is on its way to {email.trim()}.</Us>}
                 <iframe ref={cal} title="Pick a time" src={embedUrl()} className="cq-cal" style={calH ? { height: calH + 24 } : undefined} />
                 <p className="cq-fine">Calendar not loading? <a href={calUrl()}>Open the booking page</a>.</p>
