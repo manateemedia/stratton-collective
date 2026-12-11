@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 // Chat-style booking helper in the bottom right corner of every page. A few tap-through questions
 // (in person or online, when, how many documents), then name and email, then the Calendly calendar
-// with the name and email already filled in. The answers are emailed to us at the name and email step
+// with the name and email already filled in. The name and email boxes are marked up for the phone's own
+// autofill (one tap fills both), and a returning visitor's details are remembered on their device. The answers are emailed to us at the name and email step
 // (app/api/chat-lead), so we can follow up even if the visitor never picks a time.
 // Nicolette, Dec 11 2026: always shows "Online now" (a virtual assistant watches the inbox around the clock).
 // To pass the quiz answers into Calendly as well, add one question to each Calendly event and set
@@ -30,6 +31,7 @@ export default function ChatQuiz({ site }) {
 
   useEffect(() => {
     try { const c = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().replace("#", ""); if (/^[0-9a-f]{6}$/i.test(c)) setInk(c); } catch {}
+    try { const me = JSON.parse(localStorage.getItem("cq_me") || "null"); if (me) { setName(me.name || ""); setEmail(me.email || ""); } } catch {}
     if (seen()) return;
     const t = setTimeout(() => setTease(true), 5000);
     return () => clearTimeout(t);
@@ -62,6 +64,7 @@ export default function ChatQuiz({ site }) {
     if (!name.trim()) return setErr("Please add your name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErr("Please check your email address.");
     setErr("");
+    try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim() })); } catch {}
     setStep("book");
     track("click_book", { link_url: base, page_path: location.pathname, source: "chat" });
     // Fire and forget: the visitor goes straight to the calendar while the lead email sends.
@@ -75,6 +78,7 @@ export default function ChatQuiz({ site }) {
     <span className={`cq-faces ${small ? "cq-faces-sm" : ""}`} aria-hidden="true">
       <img src="/team/nicolette-sm.jpg" alt="" width="44" height="44" />
       <img src="/team/tara-sm.jpg" alt="" width="44" height="44" />
+      <img src="/team/chad-sm.jpg" alt="" width="44" height="44" />
       <i className="cq-dot" />
     </span>
   );
@@ -88,7 +92,7 @@ export default function ChatQuiz({ site }) {
       {!open && tease && (
         <div className="cq-tease" role="status" onClick={start}>
           <button className="cq-tease-x" aria-label="Dismiss" onClick={closeTease}>×</button>
-          <b>Hi, we&apos;re Nicolette and Tara 👋</b>
+          <b>Hi, we&apos;re Nicolette, Tara and Chad 👋</b>
           <span>Need something notarized? Answer 3 quick questions and pick your time.</span>
         </div>
       )}
@@ -102,7 +106,7 @@ export default function ChatQuiz({ site }) {
         <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-label={`Book with ${site.name}`}>
           <div className="cq-head">
             <Faces small />
-            <div className="cq-head-t"><b>Nicolette and Tara</b><small><i className="cq-dot-in" /> Online now · {site.name}</small></div>
+            <div className="cq-head-t"><b>Nicolette, Tara and Chad</b><small><i className="cq-dot-in" /> Online now · {site.name}</small></div>
             <button className="cq-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
           <div className="cq-body" ref={body}>
@@ -150,9 +154,9 @@ export default function ChatQuiz({ site }) {
             {step === "contact" && (
               <>
                 <Us>Perfect. <b>Last step: who should we put the appointment under?</b> Then you&apos;ll pick your time.</Us>
-                <form className="cq-form" onSubmit={submit} noValidate>
-                  <input type="text" autoComplete="name" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-                  <input type="email" autoComplete="email" inputMode="email" placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <form className="cq-form" onSubmit={submit} noValidate autoComplete="on">
+                  <input type="text" name="name" id="cq-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
+                  <input type="email" name="email" id="cq-email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                   <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="cq-hp" value={hp} onChange={(e) => setHp(e.target.value)} />
                   {err && <p className="cq-err" role="alert">{err}</p>}
                   <button type="submit">Pick my time</button>
