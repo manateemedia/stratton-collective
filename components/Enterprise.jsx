@@ -39,7 +39,7 @@ export function EnterprisePricing({ slug, tone = "", hub = false }) {
               <li>For {i.orgs} booking {PRICING.rateMin}</li>
               <li>One flat rate for every repeat session</li>
               <li>One monthly invoice for the {i.org}</li>
-              <li>Booking 7 days a week, 8am to 8pm</li>
+              <li>Booking 7 days a week, 6am to 10pm</li>
             </ul>
           </div>
           <div className="ent-plans">
@@ -146,7 +146,7 @@ export function EnterpriseHub() {
       <Hero
         kicker="Enterprise accounts"
         title="Your documents notarized. Your people taken care of."
-        lead="Upload documents and your signers' contact info. We reach out, handle every question and reminder, and they sign online any time from 8am to 8pm with no appointment, or we come to them. Completed documents come back to your portal and your inbox."
+        lead="Upload documents and your signers' contact info. We reach out, handle every question and reminder, and they sign online any time from 6am to 10pm with no appointment, or we come to them. Completed documents come back to your portal and your inbox."
         image={IMG.officeMeeting}
         showBook={false}
       >
@@ -177,13 +177,13 @@ export function EnterpriseHub() {
           <Steps items={[
             ["You upload", "Add the documents and each signer's name, phone and email to your portal."],
             ["We reach out", "We text and email each signer, tell them what to have ready, answer questions and send reminders."],
-            ["They sign", "Online any time from 8am to 8pm, 7 days a week, no appointment. Or we come to them."],
+            ["They sign", "Online any time from 6am to 10pm, 7 days a week, no appointment. Or we come to them."],
             ["You get everything back", "Completed documents go back to your portal and are emailed to you."],
           ]} />
         </div>
       </section>
       <Split image={IMG.laptopCall} title="Your people sign from anywhere" tone="">
-        <p>Clients, borrowers, owners, patients and employees join a secure video call from a phone or laptop any time from 8am to 8pm, 7 days a week. No appointment, no trip across town.</p>
+        <p>Clients, borrowers, owners, patients and employees join a secure video call from a phone or laptop any time from 6am to 10pm, 7 days a week. No appointment, no trip across town.</p>
       </Split>
       <Split image={IMG.twoWomenSigning} title="Or we come to them" flip tone="tone-mist">
         <p>Need paper originals, witnesses or a bedside signing? A mobile notary meets your signer at home, at the office, on a job site or in a hospital room.</p>

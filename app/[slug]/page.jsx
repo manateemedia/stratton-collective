@@ -98,7 +98,7 @@ function TownPage({ t }) {
   const faqs = [
     [`Do you really come to ${t.name}?`, `Yes. We travel to homes, offices, hospitals and senior living in ${t.name} and across ${t.county}. Travel cost depends on distance and shows before you book.`],
     [`Can I get a same day notary in ${t.name}?`, "Most days, yes. Call or text for the fastest answer, or book online and we will confirm within the hour."],
-    [`Is there a notary open on weekends near ${t.name}?`, "Yes. We work 7 days a week, 8am to 8pm."],
+    [`Is there a notary open on weekends near ${t.name}?`, "Yes. We work 7 days a week, 6am to 10pm."],
     ["Is there an online option?", "Yes. Florida online notarization by live video is available 7 days a week from anywhere."],
   ];
   return (

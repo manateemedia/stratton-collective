@@ -16,7 +16,7 @@ const faqs = [
   ["What do I need to bring?", "A current government photo ID such as a driver license or passport, and your documents unsigned. Do not sign before we arrive. If your document needs witnesses, we can bring them."],
   ["Can you come to the hospital?", "Yes. We visit patients at UF Health Shands, North Florida Regional, the Malcom Randall VA and senior living communities. The signer must be alert and able to understand what they are signing."],
   ["Can I get notarized online instead?", "Yes. Florida allows remote online notarization by live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],
-  ["Is there a notary open on weekends in Gainesville?", "Yes. We are open 7 days a week, 8am to 8pm, including weekends and most holidays."],
+  ["Is there a notary open on weekends in Gainesville?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
 ];
 
 export default function Home() {
