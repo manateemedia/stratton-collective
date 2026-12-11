@@ -580,6 +580,9 @@ body.menu-open .to-top { display: none; }
 .cq-dot { position: absolute; right: -1px; bottom: 1px; width: 13px; height: 13px; border-radius: 50%; background: #22b566; border: 2px solid #fff; }
 .cq-dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #22b566; animation: cq-pulse 2s ease-out infinite; }
 @keyframes cq-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.1); opacity: 0; } }
+.cq-faces.cq-off .cq-dot, .cq-dot-in.cq-off { background: #9aa0b4; }
+.cq-faces.cq-off .cq-dot::after { display: none; }
+.cq-launch-t.cq-off small { color: var(--muted); }
 .cq-dot-in { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; margin-right: 3px; }
 .cq-tease { position: fixed; right: 16px; bottom: calc(var(--cq-b) + 66px); z-index: 70; width: min(290px, calc(100vw - 32px)); display: grid; gap: 4px; padding: 14px 34px 14px 16px; border-radius: 16px 16px 4px 16px; background: #fff; color: var(--text); font-size: .92rem; line-height: 1.4; cursor: pointer; box-shadow: 0 14px 36px -10px rgba(20,24,60,.5), 0 0 0 1px var(--line); animation: cq-in .3s ease-out; }
 .cq-tease b { color: var(--ink-deep); }
