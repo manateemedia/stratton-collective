@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomeHero, ThatEasy, Split, PlaceTiles, Reviews, Pricing, Faq, CtaBand, AreaLinks } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
   title: { absolute: "Mobile Notary Austin TX | Same Day, 7 Days | The ATX Notary" },
@@ -15,6 +16,7 @@ const faqs = [
   ["How much does a mobile notary cost in Austin?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat within 20 miles. Witnesses are $30 each in person."],
   ["What do I need to bring?", "A current government photo ID such as a driver license or passport, and your documents unsigned. Do not sign before we arrive. If your document needs witnesses, we can bring them."],
   ["Can you come to the hospital?", "Yes. We visit patients at Dell Seton, St. David's, Ascension Seton, Dell Children's, Heart Hospital of Austin and senior living communities. The signer must be alert and able to understand what they are signing."],
+  GUARANTEE.faq,
   ["Can I get notarized online instead?", "Yes. Texas allows online notarization by a commissioned Texas online notary over live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],
   ["Are you licensed, bonded and insured?", `Yes. ${SITE.commissionText}`],
   ["Is there a notary open on weekends in Austin?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
@@ -26,6 +28,7 @@ export default function Home() {
       <HomeHero />
       <Reviews />
       <ThatEasy />
+      <Guarantee />
       <PlaceTiles />
 
       <Split image={IMG.stampOnDoc} title="Mobile notary: we drive to you" tone="tone-mist">
@@ -53,6 +56,8 @@ export default function Home() {
           <Link className="btn btn-line" href="/hospital-notary-austin">All hospitals we visit</Link>
         </div>
       </Split>
+
+      <ValueStack />
 
       <Pricing tone="tone-mist" />
 
