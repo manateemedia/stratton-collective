@@ -1,5 +1,6 @@
 import { Hero, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
+import { GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
   title: "Notary Questions Answered | Gainesville Mobile Notary FAQ",
@@ -12,6 +13,8 @@ const groups = [
     ["How do I book?", "Book online any time, or call or text (352) 443-6272. We confirm within the hour during business hours."],
     ["What are your hours?", "7 days a week, 6am to 10pm. Emergency visits within the hour are available within 20 miles of Gainesville."],
     ["How much does it cost?", "From $75 scheduled, from $125 next day, $200 flat same day and $275 flat within the hour. Witnesses are $40 each in person."],
+    ["How much is an online notarization?", "$50 per session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $20."],
+    GUARANTEE.faq,
   ]],
   ["The appointment", [
     ["What ID do I need?", "A current, government issued photo ID with your signature, such as a driver license, state ID, passport or military ID."],

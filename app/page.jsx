@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomeHero, ThatEasy, Split, DocTiles, PlaceTiles, Reviews, Pricing, Steps, Faq, CtaBand, AreaLinks, BookButtons } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
   title: { absolute: "Mobile Notary Gainesville FL | Same Day, 7 Days | Stratton Collective" },
@@ -15,6 +16,7 @@ const faqs = [
   ["How much does a mobile notary cost in Gainesville?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat within 20 miles. Witnesses are $40 each in person."],
   ["What do I need to bring?", "A current government photo ID such as a driver license or passport, and your documents unsigned. Do not sign before we arrive. If your document needs witnesses, we can bring them."],
   ["Can you come to the hospital?", "Yes. We visit patients at UF Health Shands, North Florida Regional, the Malcom Randall VA and senior living communities. The signer must be alert and able to understand what they are signing."],
+  GUARANTEE.faq,
   ["Can I get notarized online instead?", "Yes. Florida allows remote online notarization by live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],
   ["Is there a notary open on weekends in Gainesville?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
 ];
@@ -25,6 +27,7 @@ export default function Home() {
       <HomeHero />
       <Reviews />
       <ThatEasy />
+      <Guarantee />
       <PlaceTiles />
 
       <Split image={IMG.stampOnDoc} title="Mobile notary: we drive to you" tone="tone-mist">
@@ -54,6 +57,8 @@ export default function Home() {
         </div>
       </Split>
 
+
+      <ValueStack />
 
       <Pricing tone="tone-mist" />
 
