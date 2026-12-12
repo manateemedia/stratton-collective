@@ -752,3 +752,7 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .cq-tile-photo { aspect-ratio: auto; height: 100%; }
   .cq-guar { flex: none; padding: 4px 0 8px; }
 }
+/* Done Right Guarantee section: green badge, heading label and check marks, matching the quiz (Nicolette, Dec 11) */
+.offer-g .offer-g-badge { color: #1b8a52; }
+.offer-g .kicker { color: #12683f; }
+.offer-g .offer-check { color: #1b8a52; }
