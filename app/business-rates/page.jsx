@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Hero, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
+import { FreeTrial } from "@/components/Enterprise";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
@@ -46,6 +47,7 @@ export default function Page() {
       >
         <p style={{ marginTop: 8 }}><a className="btn btn-ink" href="/the-homosassa-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a> <Link className="btn btn-line" href="/law-firms">How it works for firms</Link></p>
       </Hero>
+      <FreeTrial org="firm or business" people="clients" href="/enterprise#industries" />
 
       <section className="band">
         <div className="wrap price-wrap">

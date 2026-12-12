@@ -1,5 +1,6 @@
 import { Hero, Split, Reviews, Steps, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
+import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
@@ -9,6 +10,8 @@ export const metadata = {
 };
 
 const faqs = [
+  ["How much does online notarization cost?", "$50 per session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $20."],
+  GUARANTEE.faq,
   ["What is an online notary?", "A Florida commissioned online notary who notarizes your document over a secure live video call instead of in person."],
   ["Is online notarization legal?", "Yes. Florida law allows online notarization by notaries appointed by the Governor of Florida as online notaries. Most documents work this way. A few, like wills, have extra rules, so ask us first."],
   ["What do I need?", "A phone or computer with a camera and microphone, a steady internet connection, a valid government photo ID and your document as a PDF."],
@@ -22,7 +25,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Online Notary", path: "/online-notary" }]} />
-      <Hero primary="online" kicker="Remote online notarization" title="Get notarized online in minutes" lead="A live video session with a Florida commissioned online notary. Sign from home, work or anywhere in the world." image={IMG.videoCall} />
+      <Hero primary="online" kicker="Remote online notarization" title="Notarized from your phone in about 15 minutes" lead="A live video session with a Florida commissioned online notary. Sign from home, work or anywhere in the world. $50 for one signer and up to two stamps." image={IMG.videoCall} />
       <Reviews />
       <section className="band">
         <div className="wrap">
@@ -44,6 +47,8 @@ export default function Page() {
         </ul>
         <a className="btn btn-ink" href={SITE.bookOnline}>Book online notary</a>
       </Split>
+      <ValueStack only="Online" title="Everything you get with an online session" />
+      <Guarantee tone="tone-mist" />
       <Faq items={faqs} />
       <CtaBand title="Ready to sign online?" />
     </>

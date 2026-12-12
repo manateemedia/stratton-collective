@@ -48,7 +48,7 @@ export async function POST(req) {
     ["Signers per document", f.signers], ["Witnesses needed", f.witnesses], ["Where clients are", f.clients],
     ["Expected signings a month", f.volume], ["Want to start", f.start], ["Billing interest", f.billing], ["Notes", f.notes],
   ].filter(([, v]) => v);
-  const html = `<h2>New ${esc(ind.label)} account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: contact within 72 hours.</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
+  const html = `<h2>New ${esc(ind.label)} account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: first 3 signings free, and a 15 minute setup call (they book it or call or text us; next day at the earliest, same day if they ask).</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
   const ok = await send(key, { from: `Account signups <signups@${FROM_DOMAIN}>`, to: [TO, ...(SITE.leadCopyTo || [])], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New ${ind.label} account: ${f.firm} (${SITE.name})`, html, text });
@@ -57,7 +57,7 @@ export async function POST(req) {
   if (!maybeSpam) await send(key, {
     from: `${SITE.name} <hello@${FROM_DOMAIN}>`, to: [f.email], reply_to: TO,
     subject: `We received your ${ind.label} account request`,
-    text: `Hi ${f.name},\n\nThanks for creating a ${ind.label} account with ${SITE.name} for ${f.firm}. Your account is under review, and we will contact you within 72 hours to finish setting it up.\n\nQuestions in the meantime? Call or text ${SITE.phone} or reply to this email.\n\n${SITE.name}\n${SITE.url}`,
+    text: `Hi ${f.name},\n\nThanks for creating a ${ind.label} account with ${SITE.name} for ${f.firm}. Your next step is a 15 minute setup call, as soon as tomorrow. ${SITE.bookSetup ? `Pick a time here: ${SITE.bookSetup}` : `Call or text ${SITE.phone} to pick a time.`} Need to start today? Call or text ${SITE.phone} and we will fit you in.\n\nYour first 3 signings are free. We want you to see how well this works for ${f.firm} before you pay anything.\n\nQuestions in the meantime? Call or text ${SITE.phone} or reply to this email.\n\n${SITE.name}\n${SITE.url}`,
   });
   return Response.json({ ok: true });
 }
