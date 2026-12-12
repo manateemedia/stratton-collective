@@ -711,3 +711,5 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 @media (max-width: 640px) { .cq-side { margin-bottom: calc(10px + env(safe-area-inset-bottom)); } }
 /* Inner pages: no book and call buttons under the headline where the floating bar already shows them */
 @media (max-width: 899px) { .hero-book { display: none; } }
+.cq-apay { font-size: .9rem; color: var(--text); }
+.cq-apay a { font-weight: 700; }
