@@ -89,6 +89,8 @@ export default function ChatQuiz({ site }) {
   const [showPrices, setShowPrices] = useState(false);
   const [priceQ, setPriceQ] = useState("");   // "" | "open" | "sent"
   const [qText, setQText] = useState("");
+  const [apple, setApple] = useState(false);  // iPhone, iPad or Mac: offer the Apple Pay route
+  useEffect(() => { setApple(/iPhone|iPad|Macintosh/.test(navigator.userAgent)); }, []);
   const [msg, setMsg] = useState("");         // "" | "open" | "sent": the "just send a message" side door
   const [mText, setMText] = useState("");
   const [online, setOnline] = useState(true);
@@ -244,7 +246,14 @@ export default function ChatQuiz({ site }) {
   const calUrl = () => {
     const q = new URLSearchParams({ name: name.trim(), email: email.trim() });
     const slots = (site.slots || {})[a.kind] || {};
-    for (const d of DETAILS) if (slots[d.key] && a[d.key]) q.set(slots[d.key], a[d.key]);
+    // slots.maps turns a quiz answer into that booking form's own dropdown wording (the online form words its
+    // witness options differently). An answer with no match is left for them to pick on the form.
+    for (const d of DETAILS) {
+      if (!slots[d.key] || !a[d.key]) continue;
+      const m = (slots.maps || {})[d.key];
+      const v = m ? m[a[d.key]] : a[d.key];
+      if (v) q.set(slots[d.key], v);
+    }
     // Today or Tomorrow: open Calendly straight on that day's list of times, so there is no date to pick.
     if (a.when === "Today" || a.when === "Tomorrow") {
       const d = new Date(); if (a.when === "Tomorrow") d.setDate(d.getDate() + 1);
@@ -521,6 +530,8 @@ export default function ChatQuiz({ site }) {
                 <Us>That&apos;s everything, {first}. No more questions! 🎉 <b>{a.when === "Today" ? "Tap a time for today" : a.when === "Tomorrow" ? "Tap a time for tomorrow" : "Tap a day and time"} below.</b> Your answers are already filled in, so all that&apos;s left is the $25 deposit to book. Every booking is covered by our {GUAR.name}.</Us>
                 {booked && <Us>You&apos;re booked! 🎉 A confirmation is on its way to {email.trim()}.</Us>}
                 <iframe ref={cal} title="Pick a time" src={embedUrl()} className="cq-cal" style={calH ? { height: calH + 24 } : undefined} />
+                {/* Apple Pay never shows inside an embedded Calendly, only on the full booking page (Nicolette confirmed Dec 11 it shows there). */}
+                {apple && <p className="cq-fine cq-apay"><a href={calUrl()} target="_blank" rel="noopener" onClick={() => track("chat_answer", { question: "pay", answer: "apple_pay_link" })}>Prefer Apple Pay? Finish on the full booking page</a>. Your answers stay filled in.</p>}
                 <p className="cq-fine">Calendar not loading? <a href={calUrl()}>Open the booking page</a>.</p>
               </>
             )}
