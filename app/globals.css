@@ -745,3 +745,13 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .offer-stack { grid-template-columns: 1fr 1fr; }
   .offer-stack.is-one { grid-template-columns: minmax(0, 620px); }
 }
+/* Quiz first screen on phones: keep the whole Done Right Guarantee above the reviews bar (it was cut off on a real
+   iPhone, Dec 11). The two photo tiles give up height first; everything else keeps its size. */
+@media (max-width: 640px) {
+  .cq-intro { flex: 1 1 0; min-height: 440px; gap: 10px; }
+  .cq-faces-lg img { width: 64px; height: 64px; }
+  .cq-faces-lg img + img { margin-left: -16px; }
+  .cq-tiles { flex: 1 1 0; min-height: 112px; max-height: 54vw; }
+  .cq-tile-photo { aspect-ratio: auto; height: 100%; }
+  .cq-guar { flex: none; padding: 4px 0 8px; }
+}
