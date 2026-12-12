@@ -44,7 +44,7 @@ function confetti() {
   })(start);
 }
 
-export default function AccountForm({ slug = "law-firms", phone, phoneHref, email, siteName }) {
+export default function AccountForm({ slug = "law-firms", bookSetup = "", phone, phoneHref, email, siteName }) {
   const cfg = industry(slug);
   const F = cfg.form;
   const [f, setF] = useState({ practice: [], docs: [], consent: false });
@@ -66,9 +66,12 @@ export default function AccountForm({ slug = "law-firms", phone, phoneHref, emai
     return (
       <div className="fa-done" role="status">
         <p className="kicker">Account created</p>
-        <h1>Your account is under review</h1>
-        <p className="lead">Thanks{f.name ? `, ${f.name.split(" ")[0]}` : ""}. We have your details for {f.firm || `your ${cfg.org}`}. We will contact you within 72 hours to finish setting up your {cfg.org}'s account.</p>
-        <p>We also sent a confirmation to {f.email}. Need us sooner? Call or text <a href={phoneHref}>{phone}</a>.</p>
+        <h1>One last step: your setup call</h1>
+        <p className="lead">Thanks{f.name ? `, ${f.name.split(" ")[0]}` : ""}. We have your details for {f.firm || `your ${cfg.org}`}. A 15 minute setup call gets your {cfg.org} ready to send its first signer, and your first 3 signings are free.</p>
+        {bookSetup
+          ? <><p><a className="btn btn-ink" href={bookSetup}>Book your setup call</a></p><p>The calendar opens tomorrow. Need to start today? Call or text <a href={phoneHref}>{phone}</a> and we will fit you in.</p></>
+          : <p>Call or text <a href={phoneHref}>{phone}</a> to pick a time, as soon as tomorrow. Need to start today? Tell us and we will fit you in.</p>}
+        <p>We also sent a confirmation to {f.email}.</p>
       </div>
     );
   }
@@ -141,7 +144,7 @@ export default function AccountForm({ slug = "law-firms", phone, phoneHref, emai
         <p className="fa-error" role="alert">Something went wrong sending your request. Please <a href={`mailto:${email}?subject=${encodeURIComponent(`${cfg.Org} account request`)}&body=${mailBody}`}>email it to us</a> or call <a href={phoneHref}>{phone}</a>.</p>
       )}
       <button className="btn btn-ink fa-submit" type="submit" disabled={state === "sending"}>{state === "sending" ? "Creating your account..." : `Create ${cfg.org} account`}</button>
-      <p className="small muted">Accounts are reviewed by our team. We contact every {cfg.org} within 72 hours.</p>
+      <p className="small muted">Next step after this form: a 15 minute setup call, as soon as tomorrow. Your first 3 signings are free.</p>
     </form>
   );
 }

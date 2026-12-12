@@ -7,6 +7,7 @@ import { PLACE_HUBS, HOSPITALS, JAILS, AUSTIN_SPOTS } from "@/lib/places";
 import { IMG, img, srcSet } from "@/lib/images";
 import MobileMenu from "@/components/MobileMenu";
 import ReviewCarousel from "@/components/ReviewCarousel";
+import { GuaranteeLine, GUARANTEE } from "@/components/Offer";
 
 export function JsonLd({ data }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
@@ -219,8 +220,8 @@ export function HomeHero() {
       </div>
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
-          <h1>Need a notary today? We come to you.</h1>
-          <p className="lead">Home, office, hospital bed or jail, anywhere in the Austin area. Or sign online in minutes.</p>
+          <h1>Notarized today, at your door.</h1>
+          <p className="lead">Home, office, hospital bed or jail, anywhere in the Austin area. Or online from your phone in about 15 minutes, $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>
@@ -229,7 +230,7 @@ export function HomeHero() {
             <span className="stars" aria-hidden>★★★★★</span>
             <span><strong>Texas commissioned</strong> notary, bonded and insured</span>
           </p>
-          <p className="hero-note">Open 7 days, 6am to 10pm. Emergency visits within the hour.</p>
+          <p className="hero-note">{GUARANTEE.short} Open 7 days, 6am to 10pm. Emergency visits within the hour.</p>
         </div>
         <div className="needs-card">
           <p className="needs-title">What do you need notarized?</p>
@@ -290,6 +291,7 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", showBook 
           {lead && <p className="lead">{lead}</p>}
           {/* Hidden on phones and tablets, where the floating Call or text / Book a notary bar is always on screen (Nicolette, Dec 11). */}
           {showBook && <div className="hero-book"><BookButtons primary={primary} /><a className="call-link" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a></div>}
+          {showBook && <GuaranteeLine />}
           {children}
         </div>
         <div className="hero-media">
@@ -467,10 +469,10 @@ export function Faq({ items, title = "Questions people ask" }) {
     <section className="band">
       <div className="wrap narrow">
         <h2>{title}</h2>
-        {items.map(([q, a]) => (
+        {items.map(([q, a, link]) => (
           <details className="faq" key={q}>
             <summary>{q}</summary>
-            <p>{a}</p>
+            <p>{a}{link && <> <a href={link.href} download={link.download}>{link.label}</a></>}</p>
           </details>
         ))}
       </div>

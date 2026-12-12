@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Pricing, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
+import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
   title: "Mobile Notary Prices Austin | From $75, Same Day $200",
@@ -19,10 +20,13 @@ export default function Page() {
         </div>
       </section>
       <Pricing title="Mobile notary fees" />
-      <section className="band" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans. <a href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a>.</p></div></section>
+      <section className="band" style={{ paddingTop: 0, paddingBottom: 56 }}><div className="wrap narrow"><p><strong>Law firm or business?</strong> See our <Link href="/business-rates">law firm and business rates</Link>: online sessions, a flat firm rate and monthly plans. <a href="/the-atx-notary-pricing-menu.pdf" download>Download the pricing menu (PDF)</a>.</p></div></section>
+      <ValueStack tone="tone-mist" />
+      <Guarantee />
       <Faq items={[
         ["Why does a mobile notary cost more than a bank?", "Texas law caps the notary fee itself, for example $10 for an acknowledgment. Mobile service is a separate fee that covers driving to you, your schedule, printing, witnesses and evening or weekend availability."],
-        ["How much is online notarization?", "Online pricing shows when you book. It is often the most affordable option when you do not need us in person."],
+        ["How much is online notarization?", "$50 per online session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $20. Every price is on the pricing menu.", { href: "/the-atx-notary-pricing-menu.pdf", label: "See the pricing menu (PDF)", download: true }],
+        GUARANTEE.faq,
         ["Do you charge per signature?", "The appointment covers the visit. Very large packages or many signers may cost more, and we will tell you before you book."],
         ["What payment do you take?", "Card at booking. Law firms and businesses can be invoiced monthly. See the law firm and business rates page for online session rates and monthly plans."],
       ]} />
