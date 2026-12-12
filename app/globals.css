@@ -759,9 +759,9 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .offer-g .offer-g-badge { color: #1b8a52; }
 .offer-g .kicker { color: #12683f; }
 .offer-g .offer-check { color: #1b8a52; }
-/* Guarantee section: badge, label, headline and lead centred like a seal; the check list and small print stay left */
-.offer-g .offer-g-in { grid-template-columns: 1fr; justify-items: center; gap: 14px; margin-left: auto; margin-right: auto; }
-.offer-g .offer-g-badge, .offer-g .kicker, .offer-g h2, .offer-g .offer-g-lead { text-align: center; }
-.offer-g .offer-g-lead { margin-left: auto; margin-right: auto; }
-.offer-g .offer-list { max-width: 560px; margin-left: auto; margin-right: auto; }
-.offer-g .small.muted { max-width: 560px; margin-left: auto; margin-right: auto; }
+/* Guarantee section: the shield sits in a green circle, centred on top with "The Done Right Guarantee" under it.
+   The headline, paragraph, check list and small print stay left-aligned (Nicolette, Dec 11). */
+.offer-g .offer-g-in { grid-template-columns: 1fr; gap: 14px; }
+.offer-g .offer-g-badge { justify-self: center; width: 118px; height: 118px; border-radius: 50%; background: #e7f5ec; border: 3px solid #1b8a52; display: grid; place-items: center; }
+.offer-g .offer-g-badge svg { width: 66px; height: 66px; }
+.offer-g .kicker { text-align: center; font-size: 1.05rem; margin-bottom: 18px; }
