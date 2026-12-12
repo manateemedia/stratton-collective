@@ -756,3 +756,9 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .offer-g .offer-g-badge { color: #1b8a52; }
 .offer-g .kicker { color: #12683f; }
 .offer-g .offer-check { color: #1b8a52; }
+/* Guarantee section: badge, label, headline and lead centred like a seal; the check list and small print stay left */
+.offer-g .offer-g-in { grid-template-columns: 1fr; justify-items: center; gap: 14px; margin-left: auto; margin-right: auto; }
+.offer-g .offer-g-badge, .offer-g .kicker, .offer-g h2, .offer-g .offer-g-lead { text-align: center; }
+.offer-g .offer-g-lead { margin-left: auto; margin-right: auto; }
+.offer-g .offer-list { max-width: 560px; margin-left: auto; margin-right: auto; }
+.offer-g .small.muted { max-width: 560px; margin-left: auto; margin-right: auto; }
