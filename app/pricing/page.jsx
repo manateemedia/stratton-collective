@@ -25,7 +25,7 @@ export default function Page() {
       <Guarantee />
       <Faq items={[
         ["Why does a mobile notary cost more than a bank?", "Florida caps the notary fee at $10 per notarial act. Mobile service covers driving to you, your schedule, printing, witnesses and evening or weekend availability."],
-        ["How much is online notarization?", "$50 per online session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $20. Every price is on the pricing menu.", { href: "/stratton-collective-pricing-menu.pdf", label: "See the pricing menu (PDF)", download: true }],
+        ["How much is online notarization?", "Starting at $50 per online session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $20. Every price is on the pricing menu.", { href: "/stratton-collective-pricing-menu.pdf", label: "See the pricing menu (PDF)", download: true }],
         GUARANTEE.faq,
         ["Do you charge per signature?", "The appointment covers the visit. Very large packages or many signers may cost more, and we will tell you before you book."],
         ["What payment do you take?", "Card at booking. Law firms and businesses can be invoiced monthly. See the law firm and business rates page for online session rates and monthly plans."],
