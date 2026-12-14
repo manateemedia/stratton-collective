@@ -213,7 +213,7 @@ export function HomeHero() {
       </div>
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
-          <h1>Notarized today, at your door in Gainesville.</h1>
+          <h1>Notarized today, at your door.</h1>
           <p className="lead">Home, office, hospital bed or jail, anywhere in Alachua County. Or online from your phone in about 15 minutes, starting at $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>

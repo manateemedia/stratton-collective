@@ -22,6 +22,7 @@ export async function generateMetadata({ params }) {
 }
 
 const LABELS = Object.fromEntries([
+  ...GUIDES.map((x) => [`/guides/${x.slug}`, x.title.split(":")[0].split("(")[0].trim()]),
   ...SERVICES.map((s) => [`/${s.slug}`, s.short]),
   ["/pricing", "Pricing"], ["/mobile-notary", "Mobile notary"], ["/online-notary", "Online notary"], ["/faq", "Notary FAQ"],
   ["/uf-employees", "UF employee forms"], ["/hospital-notary-gainesville", "Hospital notary"], ["/nursing-home-notary-gainesville", "Nursing home notary"],
