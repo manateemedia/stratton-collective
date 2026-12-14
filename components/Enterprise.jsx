@@ -39,7 +39,7 @@ export function SetupCallCta({ org, applyHref, label }) {
 
 export function industryMetadata(slug) {
   const i = industry(slug);
-  return { title: i.metaTitle, description: i.metaDesc, alternates: { canonical: `/${i.slug}` } };
+  return { title: i.metaTitle, description: i.metaDesc, alternates: { canonical: `https://strattoncollective.org/${i.slug}` } };
 }
 
 const tc = (t) => t.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -50,6 +50,7 @@ export function applyMetadata(slug) {
     title: `Create a ${tc(i.org)} Account | Online Notary for ${tc(i.nav)}`,
     description: `Create your ${i.label}'s account for online and mobile notarizations. Tell us about your ${i.org}, the documents you send and your expected volume. Your first 3 signings are free, and your setup call can be as soon as tomorrow.`,
     alternates: { canonical: `/${i.slug}/apply` },
+    robots: { index: false, follow: true },
   };
 }
 
