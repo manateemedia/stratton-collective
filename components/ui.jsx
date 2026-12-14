@@ -131,6 +131,7 @@ export function Footer() {
           <p className="footer-h">Company</p>
           <ul>
             <li><Link href="/about">About us</Link></li>
+            <li><Link href="/team">Our team</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
@@ -145,6 +146,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-legal">
+        <p>Stratton Collective also serves Austin, Texas as <a href="https://theatxnotary.com">The ATX Notary</a> and Citrus County, Florida as <a href="https://thehomosassanotary.com">The Homosassa Notary</a>.</p>
         <p>© {new Date().getFullYear()} Stratton Collective, Gainesville, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
@@ -211,7 +213,7 @@ export function HomeHero() {
       </div>
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
-          <h1>Notarized today, at your door.</h1>
+          <h1>Notarized today, at your door in Gainesville.</h1>
           <p className="lead">Home, office, hospital bed or jail, anywhere in Alachua County. Or online from your phone in about 15 minutes, starting at $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
@@ -423,7 +425,7 @@ export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
           <ul>
             {ADDONS.map((a) => <li key={a}>{a}</li>)}
           </ul>
-          <p className="small muted">Same day and emergency rates apply within 20 miles of Gainesville. Florida law caps the notary fee itself at $10 per notarial act; the rest covers travel, time and printing.</p>
+          <p className="small muted">We cover all of Alachua County. Same day and emergency flat rates apply within 20 miles of Gainesville; Lake City, Jacksonville and other longer trips are by appointment, with the price confirmed before you book. Florida law caps the notary fee itself at $10 per notarial act; the rest covers travel, time and printing.</p>
           <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
         </div>
       </div>

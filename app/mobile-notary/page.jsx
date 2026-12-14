@@ -10,7 +10,8 @@ export const metadata = {
 
 const faqs = [
   GUARANTEE.faq,
-  ["Where will you meet me?", "Anywhere that works for you: your home, office, a coffee shop, a hospital room, an assisted living community or a jail. We serve all of Alachua County and travel farther by appointment."],
+  ["Where will you meet me?", "Anywhere that works for you: your home, office, a coffee shop, a hospital room, an assisted living community or a jail. We cover all of Alachua County. Same day and emergency flat rates apply within 20 miles of Gainesville. Lake City, Jacksonville and other longer trips are by appointment, and we confirm the price before you book."],
+  ["What if I need a notary after 10pm?", "We are open 6am to 10pm, 7 days a week. After 10pm, text (352) 443-6272 or use the chat on this page and we will answer when we open at 6am."],
   ["Do you bring witnesses?", "Yes. Many Florida documents, like powers of attorney, wills and deeds, need two witnesses. We bring them for $40 each."],
   ["Can you print my documents?", "Yes. Email them before the appointment and we print up to 20 pages free."],
   ["What ID is accepted?", "A current driver license, state ID, passport or military ID. Florida accepts some other forms too. Ask us if you are not sure."],

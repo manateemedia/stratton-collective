@@ -40,7 +40,7 @@ export default async function Page({ params }) {
       <Breadcrumbs items={[{ name: "Guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
-        image: img(g.image, 1200, 630), datePublished: GUIDE_DATE, dateModified: GUIDE_DATE,
+        image: img(g.image, 1200, 630), datePublished: g.updated || GUIDE_DATE, dateModified: g.updated || GUIDE_DATE,
         author: { "@type": "Person", name: "Nicolette Stratton", jobTitle: "Florida Notary Public", url: `${SITE.url}/about` },
         publisher: { "@id": `${SITE.url}/#business` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}`,
       }} />
@@ -48,7 +48,7 @@ export default async function Page({ params }) {
       <article className="band">
         <div className="wrap guide-layout">
           <div className="prose guide-body">
-            <p className="byline">By Nicolette Stratton, Florida notary public · Updated November 2026</p>
+            <p className="byline">By Nicolette Stratton, Florida notary public · Updated {g.updated ? "December 2026" : "November 2026"}</p>
             {g.sections.map((s) => (
               <section key={s.h}>
                 <h2>{s.h}</h2>
@@ -56,6 +56,16 @@ export default async function Page({ params }) {
                 {s.ul && <ul>{s.ul.map((li) => <li key={li}>{li}</li>)}</ul>}
               </section>
             ))}
+            {g.sources && (
+              <section>
+                <h2>Sources</h2>
+                <ul>{g.sources.map(([label, href]) => <li key={href}><a href={href} rel="noopener">{label}</a></li>)}</ul>
+              </section>
+            )}
+            <div className="author-box">
+              <img src="/team/nicolette-sm.jpg" alt="" width={64} height={64} loading="lazy" />
+              <p><strong>Nicolette Stratton</strong> is the founder of Stratton Collective and a commissioned notary public in Florida and Texas. Her team handles mobile and online notarizations across Alachua County every day. <Link href="/team">Meet the team</Link>.</p>
+            </div>
             <p className="note">This guide is general information, not legal advice. A Florida notary who is not an attorney cannot give legal advice. Laws change, so confirm details with the agency receiving your document or a Florida attorney.</p>
           </div>
           <aside className="guide-aside">

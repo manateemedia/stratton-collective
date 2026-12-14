@@ -755,3 +755,8 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .cq-tile-photo { aspect-ratio: auto; height: 100%; }
   .cq-guar { flex: none; padding: 4px 0 8px; }
 }
+
+/* Guide author box */
+.author-box { display: flex; gap: 16px; align-items: center; margin: 32px 0 20px; padding: 18px 20px; background: var(--mist); border-radius: 10px; }
+.author-box img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+.author-box p { margin: 0; font-size: .98rem; }

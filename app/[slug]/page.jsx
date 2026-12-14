@@ -113,6 +113,15 @@ function TownPage({ t }) {
         ))}
         <p className="muted small">Places we often go in and around {t.name}: {t.places.join(", ")}.</p>
       </Split>
+      {t.local && (
+        <section className="band tone-mist">
+          <div className="wrap cards">
+            <div className="card-plain"><h3>Getting to you in {t.name}</h3><p>{t.local.drive}</p></div>
+            <div className="card-plain"><h3>Where {t.name} documents are recorded</h3><p>{t.local.record}</p></div>
+            <div className="card-plain"><h3>Signing online from {t.name}</h3><p>If you would rather not wait for a visit, Florida online notarization works from any phone or computer in {t.name}, 7 days a week, starting at $50.</p></div>
+          </div>
+        </section>
+      )}
       <DocTiles title={`Documents we notarize in ${t.name}`} />
       <Pricing tone="tone-mist" />
       <Faq items={faqs} />

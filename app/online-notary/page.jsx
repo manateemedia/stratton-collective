@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Hero, Split, Reviews, Steps, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
@@ -49,6 +50,14 @@ export default function Page() {
       </Split>
       <ValueStack only="Online" title="Everything you get with an online session" />
       <Guarantee tone="tone-mist" />
+      <section className="band">
+        <div className="wrap prose">
+          <h2>Good to know before your online session</h2>
+          <p>Florida has allowed online notarization since January 1, 2020, under Chapter 117 of the Florida Statutes. Our step by step guide explains <Link href="/guides/how-online-notarization-works-in-florida">how online notarization works in Florida</Link>, and <Link href="/guides/what-id-do-i-need-for-a-notary-in-florida">which ID you need</Link>.</p>
+          <p>Signing a <Link href="/power-of-attorney-notary">power of attorney</Link>, a <Link href="/travel-consent-letter-notary">travel consent letter</Link> or <Link href="/uf-employees">UF employee forms</Link>? Those pages cover what to have ready. Not sure which notarization your document needs? Read <Link href="/guides/acknowledgment-vs-jurat-florida">acknowledgment vs. jurat</Link>.</p>
+          <p>Prefer to sign in person? A <Link href="/mobile-notary">mobile notary</Link> can come to you anywhere in Alachua County. See <Link href="/pricing">all prices</Link> or <Link href="/faq">common questions</Link>.</p>
+        </div>
+      </section>
       <Faq items={faqs} />
       <CtaBand title="Ready to sign online?" />
     </>
