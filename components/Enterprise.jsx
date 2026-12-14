@@ -50,6 +50,7 @@ export function applyMetadata(slug) {
     title: `Create a ${tc(i.org)} Account | Online Notary for ${tc(i.nav)}`,
     description: `Create your ${i.label}'s account for online and mobile notarizations. Tell us about your ${i.org}, the documents you send and your expected volume. Your first 3 signings are free, and your setup call can be as soon as tomorrow.`,
     alternates: { canonical: `/${i.slug}/apply` },
+    robots: { index: false, follow: true },
   };
 }
 

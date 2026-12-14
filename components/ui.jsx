@@ -154,6 +154,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-legal">
+        <p>The ATX Notary is part of <a href="https://strattoncollective.org">Stratton Collective</a>, which also serves Gainesville, Florida and, as <a href="https://thehomosassanotary.com">The Homosassa Notary</a>, Citrus County, Florida.</p>
         <p>© {new Date().getFullYear()} The ATX Notary, Austin, Texas. I am not an attorney licensed to practice law in Texas and may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
