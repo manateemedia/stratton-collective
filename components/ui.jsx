@@ -221,7 +221,7 @@ export function HomeHero() {
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
           <h1>Notarized today, at your door.</h1>
-          <p className="lead">Home, office, hospital bed or jail, anywhere in the Austin area. Or online from your phone in about 15 minutes, $50.</p>
+          <p className="lead">Home, office, hospital bed or jail, anywhere in the Austin area. Or online from your phone in about 15 minutes, starting at $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>

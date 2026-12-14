@@ -64,7 +64,7 @@ const STACK = [
   {
     kind: "Online",
     title: "Sign from your phone",
-    price: "$50",
+    price: "Starting at $50",
     priceNote: "1 signer, up to 2 stamps",
     href: SITE.bookOnline,
     cta: "Book an online notary",

@@ -61,7 +61,7 @@ export default function Page() {
               <tbody>
                 <tr>
                   <th scope="row">Online session<span>{SESSION.covers}</span></th>
-                  <td>{SESSION.price}</td>
+                  <td>Starting at {SESSION.price}</td>
                 </tr>
                 {ONLINE_ADDONS.map(([name, price]) => (
                   <tr key={name}>

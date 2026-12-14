@@ -34,7 +34,7 @@ export function GET() {
     `- [For car dealerships](${u("/car-dealerships")}): remote and out of state buyers sign title and power of attorney paperwork online or at delivery`,
     `- [For title companies](${u("/title-companies")}): closing documents signed online or with a mobile loan signing agent`,
     `- [For mortgage lenders](${u("/mortgage-lenders")}): borrowers sign online or with a mobile loan signing agent`,
-    `- [Law firm and business rates](${u("/business-rates")}): online notary sessions $50, flat $35 per session at 10+ sessions a week, monthly plans from $750`,
+    `- [Law firm and business rates](${u("/business-rates")}): online notary sessions starting at $50, flat $35 per session at 10+ sessions a week, monthly plans from $750`,
     `- [Reviews](${u("/reviews")})`,
     `- [FAQ](${u("/faq")})`,
     `- [Contact](${u("/contact")})`,
