@@ -23,6 +23,8 @@ export async function POST(req) {
   const kind = KIND[clean(d.kind, 20)] || "Not answered";
   const when = clean(d.when, 40);
   const final = d.final === true;
+  // The contact page form posts here too, with source "contact" (Dec 14, 2026).
+  const fromContact = clean(d.source, 20) === "contact";
   const rows = [["Name", name], ["Email", email], ["Wants", kind], ["Their message", clean(d.message, 2000)], ["Their pricing question", clean(d.question, 1200)], ["When", when], ["Place they tapped on the site", clean(d.place, 80)], ["Phone", clean(d.phone, 40)], ["Document", clean(d.doc, 120)], ["Pages", clean(d.pages, 40)], ["Printed", clean(d.printed, 60)], ["Witnesses", clean(d.witnesses, 20)], ["People signing", clean(d.signers, 20)], ["Address", clean(d.address, 300)], ["Page they were on", clean(d.page, 200)], ["City (approximate)", clean(decodeURIComponent(req.headers.get("x-vercel-ip-city") || ""), 80)]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   const hot = /today|tomorrow/i.test(when) ? "🔥 " : "";
@@ -30,11 +32,11 @@ export async function POST(req) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: `${SITE.city} chat leads <signups@${FROM_DOMAIN}>`,
+      from: `${SITE.city} ${fromContact ? "contact page" : "chat leads"} <signups@${FROM_DOMAIN}>`,
       to: [TO, ...(SITE.leadCopyTo || [])],
       reply_to: email,
-      subject: `${maybeSpam ? "[Possible spam] " : hot}Website chat ${clean(d.message, 10) ? "MESSAGE" : clean(d.question, 10) ? "PRICING QUESTION" : final ? "details" : "lead"}: ${name || email} (${kind}, ${when || "no date"})`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>${clean(d.message, 10) ? `Someone sent a message from the chat on ${esc(SITE.name)} instead of booking. Reply to this email to answer them.` : clean(d.question, 10) ? `Someone in the chat quiz on ${esc(SITE.name)} has a question about pricing. Reply to this email to answer them.` : final ? `Someone answered every question in the chat on ${esc(SITE.name)} and is now at the calendar and the $25 deposit. If no booking arrives from them soon, call, text or reply to follow up.` : `Someone started the chat quiz on ${esc(SITE.name)} and gave their name and email. A second email follows if they answer the rest of the questions.`}</p><table>${rows}</table></div>`,
+      subject: `${maybeSpam ? "[Possible spam] " : hot}${fromContact ? "Contact page" : "Website chat"} ${clean(d.message, 10) ? "MESSAGE" : clean(d.question, 10) ? "PRICING QUESTION" : final ? "details" : "lead"}: ${name || email} (${kind}, ${when || "no date"})`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>${clean(d.message, 10) ? `Someone sent a message from the ${fromContact ? "contact page" : "chat"} on ${esc(SITE.name)}${fromContact ? "" : " instead of booking"}. Reply to this email to answer them.` : clean(d.question, 10) ? `Someone in the chat quiz on ${esc(SITE.name)} has a question about pricing. Reply to this email to answer them.` : final ? `Someone answered every question in the chat on ${esc(SITE.name)} and is now at the calendar and the $25 deposit. If no booking arrives from them soon, call, text or reply to follow up.` : `Someone started the chat quiz on ${esc(SITE.name)} and gave their name and email. A second email follows if they answer the rest of the questions.`}</p><table>${rows}</table></div>`,
     }),
   });
   if (!r.ok) console.error("Resend send failed", r.status, (await r.text()).slice(0, 300));

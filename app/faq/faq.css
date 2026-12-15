@@ -1,0 +1,61 @@
+/* FAQ page (Dec 14, 2026). Uses the site palette from globals.css. */
+.fq-hero { padding: 44px 0 56px; background: linear-gradient(180deg, var(--mist), #fff 85%); }
+.fq-hero .lead { margin-bottom: 30px; }
+
+/* the four short answers */
+.fq-quick { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fq-quick a { display: grid; gap: 4px; height: 100%; padding: 20px 20px 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--brass); border-radius: 10px; text-decoration: none; color: var(--text); box-shadow: 0 16px 30px -26px rgba(26,33,80,.6); transition: transform .15s ease, border-color .15s ease; }
+.fq-quick a:hover { transform: translateY(-2px); border-color: var(--ink); border-top-color: var(--seal); }
+.fq-quick-l { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--seal); }
+.fq-quick-v { font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; color: var(--ink-deep); }
+.fq-quick-n { font-size: .92rem; color: var(--muted); }
+
+.fq-body { padding: 24px 0 88px; }
+.fq-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: start; }
+.fq-aside { position: sticky; top: 96px; display: grid; gap: 22px; }
+.fq-nav-h { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.fq-nav ul { list-style: none; padding: 0; margin: 0; }
+.fq-nav a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; color: var(--ink-deep); }
+.fq-nav a:hover { color: var(--seal); }
+.fq-nav a span { flex: none; min-width: 26px; padding: 1px 8px; border-radius: 999px; background: var(--mist); color: var(--muted); font-size: .82rem; text-align: center; }
+
+.fq-help { display: grid; gap: 10px; padding: 24px 22px; border-radius: 14px; background: var(--ink-deep); color: #dfe3f3; }
+.fq-help p { margin: 0; font-size: .96rem; }
+.fq-help-h { font-family: var(--serif); font-size: 1.35rem !important; color: #fff; }
+.fq-help-faces { display: flex; margin-bottom: 2px; }
+.fq-help-faces img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ink-deep); margin-left: -12px; }
+.fq-help-faces img:first-child { margin-left: 0; }
+.fq-help .btn { margin-top: 6px; }
+.fq-help .btn-call { min-height: 50px; font-size: 1rem; padding: 0 16px; box-shadow: none; }
+.fq-help .btn-line { border-color: rgba(255,255,255,.6); color: #fff; margin-top: 0; }
+.fq-help .btn-line:hover { background: rgba(255,255,255,.1); }
+
+.fq-group { scroll-margin-top: 96px; padding-top: 8px; }
+.fq-group + .fq-group { margin-top: 44px; }
+.fq-group h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); padding-bottom: 12px; margin-bottom: 0; border-bottom: 2px solid var(--ink); }
+.fq-group .faq summary { padding: 17px 36px 17px 0; }
+.fq-group .faq[open] { background: linear-gradient(90deg, var(--mist), transparent); margin: 0 -14px; padding: 0 14px; border-left: 3px solid var(--seal); }
+.fq-group .faq p { max-width: 62ch; }
+
+@media (max-width: 1000px) {
+  .fq-quick { grid-template-columns: repeat(2, 1fr); }
+  .fq-grid { grid-template-columns: 1fr; gap: 28px; }
+  .fq-aside { position: static; display: contents; }
+  .fq-nav { order: 1; }
+  .fq-main { order: 2; }
+  .fq-help { order: 3; max-width: 520px; }
+  .fq-nav-h { display: none; }
+  .fq-nav ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fq-nav a { padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: .95rem; }
+  .fq-nav a span { display: none; }
+}
+@media (max-width: 640px) {
+  .fq-hero { padding: 28px 0 36px; }
+  .fq-quick { gap: 10px; }
+  .fq-quick a { padding: 14px 14px 12px; }
+  .fq-quick-v { font-size: 1.3rem; }
+  .fq-quick-l { font-size: .72rem; }
+  .fq-quick-n { font-size: .85rem; }
+  .fq-body { padding: 12px 0 56px; }
+  .fq-group + .fq-group { margin-top: 32px; }
+}
