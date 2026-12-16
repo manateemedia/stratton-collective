@@ -6,6 +6,8 @@ import { TOWNS, townBySlug } from "@/lib/towns";
 import { SERVICES, serviceBySlug } from "@/lib/services";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import { CARE_FACILITIES, careBySlug, KIND } from "@/lib/carehomes";
+import { VenuePage } from "@/components/Venue";
 
 const TOWN_IMAGES = {
   "gainesville-florida": [IMG.centuryTower, IMG.twoWomenSigning],
@@ -22,7 +24,7 @@ const TOWN_IMAGES = {
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [...TOWNS, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY].map((x) => ({ slug: x.slug }));
+  return [...TOWNS, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY, ...CARE_FACILITIES].map((x) => ({ slug: x.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -31,6 +33,13 @@ export async function generateMetadata({ params }) {
   if (s) return { title: { absolute: `${s.title} | Stratton Collective` }, description: s.description, alternates: { canonical: `/${s.slug}` } };
   const ev = everydayBySlug(slug);
   if (ev) return { title: { absolute: `${ev.title} | Stratton Collective` }, description: ev.description, alternates: { canonical: `/${ev.slug}` } };
+  const cf = careBySlug(slug);
+  if (cf)
+    return {
+      title: { absolute: `${cf.name} Notary | ${KIND[cf.kind].label} Visits | Stratton Collective`.replace("Notary | Inpatient hospice Visits", "Notary | Hospice Visits") },
+      description: `Need a notary at ${cf.name}? We come to the ${KIND[cf.kind].resident}'s room at ${cf.address} and bring witnesses for powers of attorney, health care surrogates and wills. Call or text ${SITE.phone}.`,
+      alternates: { canonical: `/${cf.slug}` },
+    };
   const pl = placeBySlug(slug);
   if (pl) {
     const hosp = isHospital(pl);
@@ -56,8 +65,10 @@ export default async function Page({ params }) {
   if (s) return <ServicePage s={s} />;
   const ev = everydayBySlug(slug);
   if (ev) return <EverydayPage e={ev} />;
+  const cf = careBySlug(slug);
+  if (cf) return <VenuePage v={cf} />;
   const pl = placeBySlug(slug);
-  if (pl) return <PlacePage p={pl} />;
+  if (pl) return isHospital(pl) ? <VenuePage v={pl} /> : <PlacePage p={pl} />;
   const t = townBySlug(slug);
   if (t) return <TownPage t={t} />;
   notFound();

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, FacilityList, PlaceTiles } from "@/components/ui";
-import { CARE_HOMES } from "@/lib/places";
+import { careByKinds } from "@/lib/carehomes";
 import { IMG } from "@/lib/images";
 
 export const metadata = {
@@ -25,8 +25,8 @@ export default function Page() {
       <section className="band">
         <div className="wrap">
           <h2>Care communities we visit</h2>
-          <p className="muted section-lead">Don't see your facility? We go to every nursing home, rehab center and hospice in Alachua County.</p>
-          {Object.entries(CARE_HOMES).filter(([group]) => group !== "Assisted living and memory care").map(([group, items]) => (
+          <p className="muted section-lead">Pick a facility for directions, check-in tips and what families usually sign there. Don't see yours? We go to every nursing home, rehab center and hospice in Alachua County.</p>
+          {[["Skilled nursing and rehab", careByKinds("nursing")], ["Hospice", careByKinds("hospice")]].map(([group, items]) => (
             <div key={group} style={{ marginTop: 32 }}>
               <h3>{group}</h3>
               <FacilityList items={items} />

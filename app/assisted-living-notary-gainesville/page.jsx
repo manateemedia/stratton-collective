@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, FacilityList, PlaceTiles, JsonLd } from "@/components/ui";
-import { CARE_HOMES } from "@/lib/places";
+import { careByKinds } from "@/lib/carehomes";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
@@ -19,7 +19,7 @@ const faqs = [
 ];
 
 export default function Page() {
-  const communities = CARE_HOMES["Assisted living and memory care"];
+  const communities = careByKinds("ccrc", "assisted", "memory");
   return (
     <>
       <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: "Assisted living and memory care", path: "/assisted-living-notary-gainesville" }]} />
@@ -29,7 +29,7 @@ export default function Page() {
       <section className="band">
         <div className="wrap">
           <h2>Assisted living and memory care communities we visit</h2>
-          <p className="muted section-lead">Don't see the community? We go to every assisted living, memory care and adult family care home in Alachua County.</p>
+          <p className="muted section-lead">Pick a community for directions, check-in tips and what families usually sign there. Don't see yours? We go to every assisted living, memory care and adult family care home in Alachua County.</p>
           <FacilityList items={communities} />
           <p className="disclaimer">We are an independent mobile notary and are not affiliated with these communities.</p>
         </div>

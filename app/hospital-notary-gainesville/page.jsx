@@ -4,7 +4,7 @@ import { IMG } from "@/lib/images";
 
 export const metadata = {
   title: "Hospital Notary Gainesville FL | Bedside Notary at UF Health, HCA, VA",
-  description: "Same day bedside notary at UF Health Shands, HCA Florida North Florida Hospital, Malcom Randall VA, UF Health Shands Rehab and Lake City hospitals. Witnesses provided.",
+  description: "Same day bedside notary at UF Health Shands, Shands Children's, HCA Florida North Florida Hospital, Malcom Randall VA, UF Health Rehab Hospital, Select Specialty and Lake City hospitals. Witnesses provided.",
   alternates: { canonical: "/hospital-notary-gainesville" },
 };
 
