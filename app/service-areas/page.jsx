@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { Hero, CtaBand, Breadcrumbs, Photo } from "@/components/ui";
-import { TOWNS } from "@/lib/towns";
+import { Hero, CtaBand, Breadcrumbs } from "@/components/ui";
+import { COUNTIES, TOWNS } from "@/lib/towns";
 import { IMG } from "@/lib/images";
 
-const PICS = [IMG.officeMeeting, IMG.houseKeys, IMG.livingRoom, IMG.houseModel, IMG.seniorCouple, IMG.houseBlueprint, IMG.hospitalLobby, IMG.cafeTable, IMG.lastWill, IMG.businessDoc, IMG.signingTable];
-
 export const metadata = {
-  title: "Mobile Notary Service Areas | Austin, Travis, Williamson and Hays Counties",
-  description: "Mobile notary across Austin, Round Rock, Cedar Park, Pflugerville, Georgetown, Leander, Kyle, Buda, Lakeway, Bee Cave and Manor. Online notary anywhere.",
+  title: "Mobile Notary Service Areas | Travis, Williamson, Hays, Bastrop and Caldwell Counties",
+  description: `Mobile notary across the Austin metro: ${TOWNS.map((t) => t.name).slice(0, 12).join(", ")} and more. Same day flat rates within 20 miles of downtown Austin. Online notary anywhere.`,
   alternates: { canonical: "/service-areas" },
 };
 
@@ -15,16 +13,26 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }]} />
-      <Hero kicker="Service areas" title="Where we come to you" lead="Mobile notary across the Austin metro in Travis, Williamson and Hays counties, plus online notarization anywhere." image={IMG.houseKeys} />
+      <Hero kicker="Service areas" title="Where we come to you" lead={`Mobile notary in ${TOWNS.length} towns across five counties of the Austin metro, plus online notarization anywhere in Texas.`} image={IMG.houseKeys} />
       <section className="band">
-        <div className="wrap cards">
-          {TOWNS.map((t, i) => (
-            <Link key={t.slug} href={`/${t.slug}`} className="area-card">
-              <Photo image={PICS[i] || IMG.stampOnDoc} ratio={0.75} sizes="(max-width: 700px) 100vw, 33vw" />
-              <h3>{t.name}, TX</h3>
-              <p className="small muted">{t.county}</p>
-              <p className="small">{t.intro}</p>
-            </Link>
+        <div className="wrap">
+          <p className="sa-key"><span className="ct-town-r on">Same day flat rates</span> within 20 miles of downtown Austin <span className="ct-town-r">Scheduled visits</span> farther out, travel price confirmed first</p>
+          {COUNTIES.map((c) => (
+            <div className="sa-county" key={c.slug}>
+              <div className="sa-county-h">
+                <h2><Link href={`/${c.slug}`}>{c.name}</Link></h2>
+                <p className="small muted">County seat: {c.seat} · {c.towns.length} {c.towns.length === 1 ? "town" : "towns"}</p>
+              </div>
+              <div className="county-towns">
+                {c.towns.map((t) => (
+                  <Link key={t.slug} href={`/${t.slug}`} className="ct-town">
+                    <span className="ct-town-n">{t.name}</span>
+                    <span className="ct-town-m">{t.miles === 0 ? "Home base" : `About ${t.miles} miles`}</span>
+                    <span className={`ct-town-r ${t.flatRate ? "on" : ""}`}>{t.flatRate ? "Same day flat rates" : "Scheduled visits"}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>

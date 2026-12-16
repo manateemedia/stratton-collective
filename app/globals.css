@@ -752,3 +752,28 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .cq-tile-photo { aspect-ratio: auto; height: 100%; }
   .cq-guar { flex: none; padding: 4px 0 8px; }
 }
+
+/* Service areas by county (Dec 16, 2026) */
+.town-facts { padding: 28px 0 8px; }
+.tf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tf-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--brass, #b8913f); border-radius: 10px; padding: 18px 18px 14px; }
+.tf-card p { margin: 0; font-size: .95rem; color: #3b4055; }
+.tf-card .tf-h { font-family: var(--serif); font-size: 1.25rem; color: var(--ink-deep); margin-bottom: 6px; }
+.tf-more { margin: 16px 0 0; }
+.county-towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.ct-town { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-decoration: none; color: inherit; transition: border-color .15s ease, transform .15s ease; }
+.ct-town:hover { border-color: var(--ink); transform: translateY(-1px); }
+.ct-town-n { font-family: var(--serif); font-size: 1.2rem; color: var(--ink-deep); }
+.ct-town-m { font-size: .88rem; color: var(--muted); }
+.ct-town-r { justify-self: start; display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--mist); color: var(--muted); font-size: .76rem; font-weight: 700; }
+.ct-town-r.on { background: #e5f3ea; color: #1f6b3a; }
+.sa-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); margin: 0 0 8px; }
+.sa-key .ct-town-r + .ct-town-r, .sa-key .ct-town-r:not(:first-child) { margin-left: 10px; }
+.sa-county { margin-top: 36px; }
+.sa-county-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.sa-county-h h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.sa-county-h h2 a { color: inherit; text-decoration: none; }
+.sa-county-h h2 a:hover { text-decoration: underline; }
+.sa-county-h p { margin: 0; }
+.chip-county { font-weight: 700; }
+@media (max-width: 760px) { .tf-grid { grid-template-columns: 1fr; gap: 10px; } .county-towns { grid-template-columns: 1fr 1fr; gap: 10px; } .ct-town { padding: 12px; } .ct-town-n { font-size: 1.05rem; } }

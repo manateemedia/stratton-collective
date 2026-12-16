@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/enterprise";
-import { TOWNS } from "@/lib/towns";
+import { TOWNS, COUNTIES } from "@/lib/towns";
 import { SERVICES } from "@/lib/services";
 import { PLACE_HUBS, HOSPITALS, JAILS, AUSTIN_SPOTS } from "@/lib/places";
 import { IMG, img, srcSet } from "@/lib/images";
@@ -122,9 +122,10 @@ export function Footer() {
           </ul>
           <p className="footer-h">Service areas</p>
           <ul>
-            {TOWNS.map((t) => (
-              <li key={t.slug}><Link href={`/${t.slug}`}>Notary in {t.name}</Link></li>
+            {COUNTIES.map((c) => (
+              <li key={c.slug}><Link href={`/${c.slug}`}>{c.name}</Link></li>
             ))}
+            <li><Link href="/service-areas">All {TOWNS.length} towns</Link></li>
           </ul>
         </div>
         <div>
@@ -532,6 +533,9 @@ export function AreaLinks({ current }) {
           <div className="chips">
             {TOWNS.filter((t) => t.slug !== current).map((t) => (
               <Link className="chip" key={t.slug} href={`/${t.slug}`}>{t.name}</Link>
+            ))}
+            {COUNTIES.map((c) => (
+              <Link className="chip chip-county" key={c.slug} href={`/${c.slug}`}>{c.name}</Link>
             ))}
           </div>
         </div>

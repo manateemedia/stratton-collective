@@ -1,7 +1,7 @@
 import { GUIDES } from "@/lib/guides";
 import { SITE, PRICING, ADDONS } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
-import { TOWNS } from "@/lib/towns";
+import { TOWNS, COUNTIES } from "@/lib/towns";
 import { HOSPITALS, JAILS, EVERYDAY } from "@/lib/places";
 
 export const dynamic = "force-static";
@@ -54,6 +54,7 @@ export function GET() {
     ...GUIDES.map((g) => `- [${g.title}](${u("/guides/" + g.slug)}): ${g.description}`),
     "",
     "## Towns served",
+    ...COUNTIES.map((c) => `- [Mobile notary in ${c.name}, TX](${u("/" + c.slug)})`),
     ...TOWNS.map((t) => `- [Mobile notary in ${t.name}, TX](${u("/" + t.slug)})`),
     "",
   ];

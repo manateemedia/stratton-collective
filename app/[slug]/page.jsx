@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, AreaLinks, JsonLd, Bring, DocTiles, FacilityList, PlaceTiles } from "@/components/ui";
 import { HOSPITALS, JAILS, EVERYDAY, placeBySlug, isHospital, everydayBySlug, ONE_HOUR_PROMISE, ONE_HOUR_FINE_PRINT } from "@/lib/places";
-import { TOWNS, townBySlug } from "@/lib/towns";
+import { TOWNS, townBySlug, COUNTIES, countyBySlug, countyOf } from "@/lib/towns";
 import { SERVICES, serviceBySlug } from "@/lib/services";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
@@ -21,9 +21,12 @@ const TOWN_IMAGES = {
   "manor-texas": [IMG.houseKeys, IMG.manSigning],
 };
 
+const MORE_IMAGES = [IMG.houseKeys, IMG.livingRoom, IMG.signingTable, IMG.seniorCouple, IMG.officeMeeting, IMG.houseModel, IMG.cafeTable, IMG.penOnPaper, IMG.businessDoc, IMG.manSigning];
+const townImages = (t) => TOWN_IMAGES[t.slug] || (() => { const i = TOWNS.findIndex((x) => x.slug === t.slug); return [MORE_IMAGES[i % MORE_IMAGES.length], MORE_IMAGES[(i + 3) % MORE_IMAGES.length]]; })();
+
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [...TOWNS, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY].map((x) => ({ slug: x.slug }));
+  return [...TOWNS, ...COUNTIES, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY].map((x) => ({ slug: x.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -41,6 +44,13 @@ export async function generateMetadata({ params }) {
       alternates: { canonical: `/${pl.slug}` },
     };
   }
+  const co = countyBySlug(slug);
+  if (co)
+    return {
+      title: `Mobile Notary ${co.name}, TX | ${co.towns.map((x) => x.name).slice(0, 3).join(", ")} and More`,
+      description: `Mobile notary across ${co.name}, Texas: ${co.towns.map((x) => x.name).join(", ")}. Homes, offices, hospitals and senior living, 7 days a week. Online notary too. Call ${SITE.phone}.`,
+      alternates: { canonical: `/${co.slug}` },
+    };
   const t = townBySlug(slug);
   if (t)
     return {
@@ -59,6 +69,8 @@ export default async function Page({ params }) {
   if (ev) return <EverydayPage e={ev} />;
   const pl = placeBySlug(slug);
   if (pl) return <PlacePage p={pl} />;
+  const co = countyBySlug(slug);
+  if (co) return <CountyPage c={co} />;
   const t = townBySlug(slug);
   if (t) return <TownPage t={t} />;
   notFound();
@@ -95,7 +107,9 @@ function ServicePage({ s }) {
 }
 
 function TownPage({ t }) {
-  const [hero, side] = TOWN_IMAGES[t.slug] || [IMG.stampOnDoc, IMG.manSigning];
+  const [hero, side] = townImages(t);
+  const co = countyOf(t);
+  const jail = t.jail && placeBySlug(t.jail);
   const faqs = [
     [`Do you really come to ${t.name}?`, `Yes. We travel to homes, offices, hospitals and senior living in ${t.name} and across ${t.county}. Travel cost depends on distance and shows before you book.`],
     [`Can I get a same day notary in ${t.name}?`, "Most days, yes. Call or text for the fastest answer, or book online and we will confirm within the hour."],
@@ -104,9 +118,10 @@ function TownPage({ t }) {
   ];
   return (
     <>
-      <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: `${t.name}, TX`, path: `/${t.slug}` }]} />
+      <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, ...(co ? [{ name: co.name, path: `/${co.slug}` }] : []), { name: `${t.name}, TX`, path: `/${t.slug}` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${t.name}, TX`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${t.name}, TX` } }} />
       <Hero kicker={`${t.name}, ${t.county}`} title={`Mobile notary in ${t.name}, Texas`} lead={t.intro} image={hero} />
+      <TownFacts t={t} co={co} jail={jail} />
       <Reviews count={3} />
       <Split image={side} title={`How we help people in ${t.name}`}>
         {t.focus.map(([h, d]) => (
@@ -223,6 +238,78 @@ function EverydayPage({ e }) {
       <Faq items={faqs} />
       <PlaceTiles title="Other places we meet" />
       <CtaBand />
+    </>
+  );
+}
+
+// Local details for a town page (Dec 16, 2026): distance, road, travel rates, county seat, hospital or jail nearby.
+function TownFacts({ t, co, jail }) {
+  const cards = [
+    t.miles === 0
+      ? ["Home base", "We are based in Austin, so most visits here can be the same day."]
+      : [`About ${t.miles} miles`, `From downtown Austin, mostly by ${t.road}.`],
+    t.flatRate
+      ? ["Same day and emergency rates apply", "Inside our 20 mile area, so same day is $200 flat and within the hour is $275 flat."]
+      : ["Scheduled visits", "Outside our 20 mile flat-rate area. We confirm the travel price before you book, or you can sign online by video."],
+    [co ? `${co.name}` : t.county, co ? `Deeds and county records go to the ${co.name} clerk in ${co.seat}.` : `Part of ${t.county}.`],
+  ];
+  return (
+    <section className="band town-facts">
+      <div className="wrap">
+        <div className="tf-grid">
+          {cards.map(([h, p]) => (
+            <div className="tf-card" key={h}>
+              <p className="tf-h">{h}</p>
+              <p>{p}</p>
+            </div>
+          ))}
+        </div>
+        {(t.hospital || jail) && (
+          <p className="tf-more">
+            {t.hospital}{t.hospital && jail ? " " : ""}
+            {jail && <>Jail visits: <Link href={`/${jail.slug}`}>{jail.name}</Link>.</>}
+          </p>
+        )}
+        {co && <p className="tf-more small muted">Also in {co.name}: {co.towns.filter((x) => x.slug !== t.slug).map((x, i, arr) => <span key={x.slug}><Link href={`/${x.slug}`}>{x.name}</Link>{i < arr.length - 1 ? ", " : ""}</span>)}. <Link href={`/${co.slug}`}>All of {co.name}</Link>.</p>}
+      </div>
+    </section>
+  );
+}
+
+function CountyPage({ c }) {
+  const near = c.towns.filter((t) => t.flatRate).map((t) => t.name);
+  const faqs = [
+    [`Do you cover all of ${c.name}?`, `Yes. We come to homes, offices, hospitals and senior living in ${c.towns.map((t) => t.name).join(", ")} and the areas between. Travel cost depends on distance and shows before you book.`],
+    [`Where do I record a deed in ${c.name}?`, `Deeds and other real property records are filed with the ${c.name} Clerk, based in ${c.seat}. We notarize the signatures; recording is done by you, your title company or your attorney.`],
+    ["Do you offer same day visits?", near.length ? `Yes, inside our 20 mile area from downtown Austin (${near.join(", ")}): same day is $200 flat and within the hour is $275 flat. Farther towns are scheduled visits with the travel price confirmed first.` : "Most visits here are scheduled, with the travel price confirmed before you book. Online notarization by video is available the same day."],
+    ["Is there an online option?", "Yes. Texas online notarization by live video works from anywhere in the county, 7 days a week."],
+  ];
+  return (
+    <>
+      <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: c.name, path: `/${c.slug}` }]} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${c.name}, TX`, provider: { "@id": `${SITE.url}/#business` }, areaServed: [{ "@type": "AdministrativeArea", name: `${c.name}, TX` }, ...c.towns.map((t) => ({ "@type": "City", name: `${t.name}, TX` }))] }} />
+      <Hero kicker={`${c.name}, Texas`} title={`Mobile notary in ${c.name}`} lead={c.intro} image={IMG.houseKeys} />
+      <section className="band">
+        <div className="wrap">
+          <h2>Towns we serve in {c.name}</h2>
+          <div className="county-towns">
+            {c.towns.map((t) => (
+              <Link key={t.slug} href={`/${t.slug}`} className="ct-town">
+                <span className="ct-town-n">{t.name}</span>
+                <span className="ct-town-m">{t.miles === 0 ? "Home base" : `About ${t.miles} miles from downtown Austin`}</span>
+                <span className={`ct-town-r ${t.flatRate ? "on" : ""}`}>{t.flatRate ? "Same day flat rates" : "Scheduled visits"}</span>
+              </Link>
+            ))}
+          </div>
+          <p className="tf-more">County seat: {c.seat}. Deeds and county records go to the {c.name} Clerk there.</p>
+        </div>
+      </section>
+      <Reviews count={3} />
+      <DocTiles title={`Documents we notarize in ${c.name}`} />
+      <Pricing tone="tone-mist" />
+      <Faq items={faqs} />
+      <AreaLinks />
+      <CtaBand title={`Need a notary in ${c.name}?`} />
     </>
   );
 }
