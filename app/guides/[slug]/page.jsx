@@ -28,6 +28,8 @@ const LABELS = Object.fromEntries([
   ["/jail-notary-gainesville", "Jail notary"], ["/alachua-county-jail-notary", "Alachua County Jail"], ["/florida-state-prison-notary", "State prisons"],
   ["/notary-in-parking-lot", "Curbside notary"], ["/what-is-a-notary-how-does-an-online-notary-work", "How notarization works"],
   ["/guides/acknowledgment-vs-jurat-florida", "Acknowledgment vs. jurat guide"],
+  ["/assisted-living-notary-gainesville", "Assisted living notary"], ["/apostille", "Apostille help"],
+  ...GUIDES.map((x) => [`/guides/${x.slug}`, x.title.split(":")[0].replace(/\?$/, "")]),
 ]);
 
 export default async function Page({ params }) {

@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, FacilityList, PlaceTiles } from "@/components/ui";
 import { CARE_HOMES } from "@/lib/places";
 import { IMG } from "@/lib/images";
 
 export const metadata = {
-  title: "Nursing Home and Assisted Living Notary Gainesville FL",
-  description: "Mobile notary at Gainesville nursing homes, rehab centers, assisted living, memory care and hospice: Oak Hammock, Plaza, Park Meadows, Palm Garden, The Windsor and more.",
+  title: "Nursing Home and Rehab Notary Gainesville FL",
+  description: "Mobile notary at Gainesville nursing homes, rehab centers and hospice: Park Meadows, Plaza, Palm Garden, Terrace, Parklands, Oak Hammock and more. Witnesses brought for you.",
   alternates: { canonical: "/nursing-home-notary-gainesville" },
 };
 
@@ -18,19 +19,20 @@ const faqs = [
 export default function Page() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: "Nursing homes and assisted living", path: "/nursing-home-notary-gainesville" }]} />
-      <Hero kicker="Nursing home notary" title="Notary at nursing homes and assisted living in Gainesville" lead="We come to the resident's room, patiently and on their schedule. Witnesses included on request." image={IMG.seniorCouple} />
+      <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: "Nursing homes and rehab", path: "/nursing-home-notary-gainesville" }]} />
+      <Hero kicker="Nursing home notary" title="Notary at nursing homes and rehab centers in Gainesville" lead="We come to the resident's room, patiently and on their schedule. Witnesses included on request." image={IMG.seniorCouple} />
       <Reviews count={3} />
       <section className="band">
         <div className="wrap">
           <h2>Care communities we visit</h2>
-          <p className="muted section-lead">Don't see your facility? We go to every nursing home, rehab center, assisted living and adult family care home in Alachua County.</p>
-          {Object.entries(CARE_HOMES).map(([group, items]) => (
+          <p className="muted section-lead">Don't see your facility? We go to every nursing home, rehab center and hospice in Alachua County.</p>
+          {Object.entries(CARE_HOMES).filter(([group]) => group !== "Assisted living and memory care").map(([group, items]) => (
             <div key={group} style={{ marginTop: 32 }}>
               <h3>{group}</h3>
               <FacilityList items={items} />
             </div>
           ))}
+          <p>Assisted living or memory care? See <Link href="/assisted-living-notary-gainesville">assisted living notary</Link>.</p>
           <p className="disclaimer">We are an independent mobile notary and are not affiliated with these facilities.</p>
         </div>
       </section>
