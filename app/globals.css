@@ -672,8 +672,8 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 /* first screen: the two choices as photo tiles, like the place tiles on the home page (Nicolette, Dec 11) */
 .cq-tile-photo { position: relative; display: block; padding: 0; border: 0; overflow: hidden; aspect-ratio: 1 / 1.12; background: var(--ink-deep); color: #fff; border-radius: 12px; box-shadow: 0 12px 24px -14px rgba(26,33,80,.7); }
 .cq-tile-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cq-tile-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,60,0) 30%, rgba(20,24,60,.93)); }
-.cq-tile-t { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 1; display: flex; flex-direction: column; gap: 3px; text-align: left; }
+.cq-tile-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,60,.3) 0%, rgba(20,24,60,.62) 40%, rgba(20,24,60,.96) 100%); }
+.cq-tile-t { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 1; display: flex; flex-direction: column; gap: 3px; text-align: left; text-shadow: 0 1px 3px rgba(0,0,0,.75), 0 0 12px rgba(10,14,40,.55); }
 .cq-tile-photo b { color: #fff; font-size: 1.22rem; }
 .cq-tile-photo .cq-tile-p { color: #f3d58a; font-size: 1rem; }
 .cq-tile-photo small { color: #e4e7f5; }
