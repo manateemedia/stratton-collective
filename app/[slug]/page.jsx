@@ -220,7 +220,7 @@ function PlacePage({ p }) {
 
 function EverydayPage({ e }) {
   const faqs = [
-    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat within 20 miles of downtown Austin. Witnesses are $40 each."],
+    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat. Witnesses are $40 each."],
     ["How soon can you meet me?", "Most days, the same day. Call or text for the fastest answer, or book online and we confirm within the hour."],
     ["What do I need to bring?", "A current government photo ID for every signer and your documents, unsigned."],
   ];
@@ -242,66 +242,87 @@ function EverydayPage({ e }) {
   );
 }
 
-// Local details for a town page (Dec 16, 2026): distance, road, travel rates, county seat, hospital or jail nearby.
+// Local details for a town page (Dec 16, 2026). No distance from Austin: local notaries in each county take the work.
 function TownFacts({ t, co, jail }) {
-  const cards = [
-    t.miles === 0
-      ? ["Home base", "We are based in Austin, so most visits here can be the same day."]
-      : [`About ${t.miles} miles`, `From downtown Austin, mostly by ${t.road}.`],
-    t.flatRate
-      ? ["Same day and emergency rates apply", "Inside our 20 mile area, so same day is $200 flat and within the hour is $275 flat."]
-      : ["Scheduled visits", "Outside our 20 mile flat-rate area. We confirm the travel price before you book, or you can sign online by video."],
-    [co ? `${co.name}` : t.county, co ? `Deeds and county records go to the ${co.name} clerk in ${co.seat}.` : `Part of ${t.county}.`],
-  ];
+  const others = co ? co.towns.filter((x) => x.slug !== t.slug) : [];
   return (
-    <section className="band town-facts">
+    <section className="lp">
       <div className="wrap">
-        <div className="tf-grid">
-          {cards.map(([h, p]) => (
-            <div className="tf-card" key={h}>
-              <p className="tf-h">{h}</p>
-              <p>{p}</p>
-            </div>
-          ))}
+        <div className="lp-head">
+          <p className="lp-kicker">{co ? co.name : t.county}, Texas</p>
+          <h2>A local notary in {t.name}</h2>
+        </div>
+        <div className="lp-grid">
+          <div className="lp-item">
+            <span className="lp-n">01</span>
+            <h3>Someone nearby</h3>
+            <p>We work with commissioned notaries across {co ? co.name : t.county}, so a notary close to {t.name} takes your appointment.</p>
+          </div>
+          <div className="lp-item">
+            <span className="lp-n">02</span>
+            <h3>Where we meet you</h3>
+            <p>{t.places.slice(0, 4).join(", ")}, and anywhere else in town: homes, offices, hospitals and senior living.</p>
+          </div>
+          <div className="lp-item">
+            <span className="lp-n">03</span>
+            <h3>Recording</h3>
+            <p>{co ? `Deeds and county records go to the ${co.name} Clerk in ${co.seat}.` : "Ask us where your document gets recorded."}</p>
+          </div>
         </div>
         {(t.hospital || jail) && (
-          <p className="tf-more">
+          <p className="lp-note">
             {t.hospital}{t.hospital && jail ? " " : ""}
             {jail && <>Jail visits: <Link href={`/${jail.slug}`}>{jail.name}</Link>.</>}
           </p>
         )}
-        {co && <p className="tf-more small muted">Also in {co.name}: {co.towns.filter((x) => x.slug !== t.slug).map((x, i, arr) => <span key={x.slug}><Link href={`/${x.slug}`}>{x.name}</Link>{i < arr.length - 1 ? ", " : ""}</span>)}. <Link href={`/${co.slug}`}>All of {co.name}</Link>.</p>}
+        {others.length > 0 && (
+          <div className="lp-more">
+            <span>Also in {co.name}</span>
+            {others.map((x) => <Link key={x.slug} href={`/${x.slug}`}>{x.name}</Link>)}
+            <Link className="lp-all" href={`/${co.slug}`}>All of {co.name} →</Link>
+          </div>
+        )}
       </div>
     </section>
   );
 }
 
+export function TownList({ towns }) {
+  return (
+    <ul className="tl">
+      {towns.map((t) => (
+        <li key={t.slug}>
+          <Link href={`/${t.slug}`}>
+            <span className="tl-name">{t.name}</span>
+            <span className="tl-sub">{t.places.slice(0, 3).join(" · ")}</span>
+            <span className="tl-go" aria-hidden="true">→</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function CountyPage({ c }) {
-  const near = c.towns.filter((t) => t.flatRate).map((t) => t.name);
   const faqs = [
-    [`Do you cover all of ${c.name}?`, `Yes. We come to homes, offices, hospitals and senior living in ${c.towns.map((t) => t.name).join(", ")} and the areas between. Travel cost depends on distance and shows before you book.`],
-    [`Where do I record a deed in ${c.name}?`, `Deeds and other real property records are filed with the ${c.name} Clerk, based in ${c.seat}. We notarize the signatures; recording is done by you, your title company or your attorney.`],
-    ["Do you offer same day visits?", near.length ? `Yes, inside our 20 mile area from downtown Austin (${near.join(", ")}): same day is $200 flat and within the hour is $275 flat. Farther towns are scheduled visits with the travel price confirmed first.` : "Most visits here are scheduled, with the travel price confirmed before you book. Online notarization by video is available the same day."],
-    ["Is there an online option?", "Yes. Texas online notarization by live video works from anywhere in the county, 7 days a week."],
+    [`Do you cover all of ${c.name}?`, `Yes. We work with commissioned notaries across ${c.name}, so a local notary comes to homes, offices, hospitals and senior living in ${c.towns.map((t) => t.name).join(", ")} and the areas between.`],
+    [`Where do I record a deed in ${c.name}?`, `Deeds and other real property records are filed with the ${c.name} Clerk in ${c.seat}. We notarize the signatures; recording is done by you, your title company or your attorney.`],
+    ["Do you offer same day visits?", "Yes. Same day is $200 flat and within the hour is $275 flat. Call or text and we will tell you who is closest and how soon they can be there."],
+    ["Is there an online option?", `Yes. Texas online notarization by live video works from anywhere in ${c.name}, 7 days a week.`],
   ];
   return (
     <>
       <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: c.name, path: `/${c.slug}` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${c.name}, TX`, provider: { "@id": `${SITE.url}/#business` }, areaServed: [{ "@type": "AdministrativeArea", name: `${c.name}, TX` }, ...c.towns.map((t) => ({ "@type": "City", name: `${t.name}, TX` }))] }} />
       <Hero kicker={`${c.name}, Texas`} title={`Mobile notary in ${c.name}`} lead={c.intro} image={IMG.houseKeys} />
-      <section className="band">
-        <div className="wrap">
-          <h2>Towns we serve in {c.name}</h2>
-          <div className="county-towns">
-            {c.towns.map((t) => (
-              <Link key={t.slug} href={`/${t.slug}`} className="ct-town">
-                <span className="ct-town-n">{t.name}</span>
-                <span className="ct-town-m">{t.miles === 0 ? "Home base" : `About ${t.miles} miles from downtown Austin`}</span>
-                <span className={`ct-town-r ${t.flatRate ? "on" : ""}`}>{t.flatRate ? "Same day flat rates" : "Scheduled visits"}</span>
-              </Link>
-            ))}
+      <section className="sa-county tone-mist">
+        <div className="wrap sa-county-grid">
+          <div className="sa-county-side">
+            <p className="lp-kicker">{c.towns.length} {c.towns.length === 1 ? "town" : "towns"}</p>
+            <h2>Towns we serve in {c.name}</h2>
+            <p className="muted">County seat: {c.seat}. Deeds and county records go to the {c.name} Clerk there.</p>
           </div>
-          <p className="tf-more">County seat: {c.seat}. Deeds and county records go to the {c.name} Clerk there.</p>
+          <TownList towns={c.towns} />
         </div>
       </section>
       <Reviews count={3} />
