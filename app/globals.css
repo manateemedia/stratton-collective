@@ -752,3 +752,30 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .cq-tile-photo { aspect-ratio: auto; height: 100%; }
   .cq-guar { flex: none; padding: 4px 0 8px; }
 }
+
+/* Guides library (Dec 16, 2026): one grid with topic chips instead of one section per topic. */
+.glib-band { padding-top: 40px; }
+.glib-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.glib-chips button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-deep); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.glib-chips button span { min-width: 22px; padding: 0 7px; border-radius: 999px; background: var(--mist); color: var(--muted); font-size: .8rem; text-align: center; }
+.glib-chips button:hover { border-color: var(--ink); }
+.glib-chips button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.glib-chips button.on span { background: rgba(255,255,255,.2); color: #fff; }
+.glib-count { margin: 0 0 14px; }
+.glib-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.gcard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 14px 28px -24px rgba(26,33,80,.55); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.gcard:hover { transform: translateY(-2px); border-color: var(--ink); box-shadow: 0 18px 32px -22px rgba(26,33,80,.6); }
+.gcard .photo { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+.gcard-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
+.gcard-cat { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--seal); }
+.gcard-t { font-family: var(--serif); font-size: 1.22rem; line-height: 1.25; color: var(--ink-deep); }
+.gcard-d { font-size: .92rem; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.gcard-more { margin-top: auto; padding-top: 6px; font-size: .9rem; font-weight: 700; color: var(--ink); }
+.gcard:hover .gcard-more { text-decoration: underline; }
+@media (max-width: 1000px) { .glib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (max-width: 640px) {
+  .glib-band { padding-top: 24px; }
+  .glib-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 0 14px; padding: 0 0 4px; scrollbar-width: none; }
+  .glib-chips button { flex: none; }
+  .glib-grid { grid-template-columns: 1fr; gap: 16px; }
+}
