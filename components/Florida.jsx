@@ -183,7 +183,7 @@ export function FlCityPage({ c }) {
         </div>
       </section>
 
-      <DocTiles title={`Documents we notarize in ${c.name}`} />
+      <DocTiles uf={false} title={`Documents we notarize in ${c.name}`} />
       <Pricing tone="tone-mist" title={`Mobile notary pricing in ${c.name}`} />
       <Reviews count={3} />
       <Faq items={faqs} title={`${c.name} notary questions`} />
@@ -287,7 +287,7 @@ export function FlCountyPage({ k }) {
         </section>
       )}
 
-      <DocTiles title={`Documents we notarize in ${k.name} County`} />
+      <DocTiles uf={false} title={`Documents we notarize in ${k.name} County`} />
       <Pricing tone="tone-mist" />
       <Reviews count={3} />
       <Faq items={faqs} title={`${k.name} County notary questions`} />
@@ -355,7 +355,7 @@ export function FloridaHub() {
           </div>
         </section>
       ))}
-      <DocTiles title="Documents we notarize across Florida" />
+      <DocTiles uf={false} title="Documents we notarize across Florida" />
       <Reviews count={3} />
       <CtaBand title="Need a notary anywhere in Florida?" />
     </>

@@ -310,7 +310,7 @@ export function Split({ image, title, children, flip = false, tone = "" }) {
   );
 }
 
-export function DocTiles({ title = "What are you signing?", limit }) {
+export function DocTiles({ title = "What are you signing?", limit, uf = true }) {
   const list = limit ? SERVICES.slice(0, limit) : SERVICES;
   return (
     <section className="band">
@@ -324,10 +324,12 @@ export function DocTiles({ title = "What are you signing?", limit }) {
               <span className="tile-label">{s.short}</span>
             </Link>
           ))}
-          <Link href="/uf-employees" className="tile">
-            <Photo image={IMG.centuryTower} ratio={0.7} sizes="(max-width: 700px) 50vw, 25vw" />
-            <span className="tile-label">UF employee forms</span>
-          </Link>
+          {uf && (
+            <Link href="/uf-employees" className="tile">
+              <Photo image={IMG.centuryTower} ratio={0.7} sizes="(max-width: 700px) 50vw, 25vw" />
+              <span className="tile-label">UF employee forms</span>
+            </Link>
+          )}
           <Link href="/contact" className="tile tile-text">
             <span className="tile-text-h">Other document</span>
             <span>Don't see yours? Call or text and tell us what you have. If it needs a notary, we can do it.</span>
