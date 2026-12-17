@@ -216,7 +216,7 @@ function PlacePage({ p }) {
 
 function EverydayPage({ e }) {
   const faqs = [
-    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat within 20 miles of downtown Austin. Witnesses are $40 each."],
+    ["How much does it cost?", "Scheduled visits start at $75, next day from $125, same day $200 flat and within the hour $275 flat. Witnesses are $40 each."],
     ["How soon can you meet me?", "Most days, the same day. Call or text for the fastest answer, or book online and we confirm within the hour."],
     ["What do I need to bring?", "A current government photo ID for every signer and your documents, unsigned."],
   ];
