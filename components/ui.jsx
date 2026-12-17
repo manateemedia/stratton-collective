@@ -59,7 +59,7 @@ export function Header() {
           <Seal size={44} className="brand-seal" />
           <span className="brand-text">
             The ATX Notary
-            <small>Mobile and online notary, Austin TX</small>
+            <small>A Stratton Collective location · Austin TX</small>
           </span>
         </Link>
         <nav className="links" aria-label="Main">
@@ -154,7 +154,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-legal">
-        <p>© {new Date().getFullYear()} The ATX Notary, Austin, Texas. I am not an attorney licensed to practice law in Texas and may not give legal advice or accept fees for legal advice.</p>
+        <p>© {new Date().getFullYear()} The ATX Notary, a <a href="https://strattoncollective.org/locations">Stratton Collective location</a>, Austin, Texas. I am not an attorney licensed to practice law in Texas and may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
   );
