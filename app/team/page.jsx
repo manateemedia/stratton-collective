@@ -28,9 +28,7 @@ export default function Page() {
       <Breadcrumbs items={[{ name: "Our team", path: "/team" }]} />
       <section className="tm-hero">
         <div className="wrap">
-          <p className="kicker">Our team</p>
-          <h1>Meet the team behind every signing</h1>
-          <p className="lead">Commissioned notaries, online notaries and administrative support, working from Gainesville, Citrus County, Austin and online, 7 days a week.</p>
+          <h1>Meet our team</h1>
         </div>
       </section>
       <section className="tm-grid-wrap">
