@@ -11,7 +11,7 @@ export const metadata = {
 const groups = [
   ["Booking and pricing", [
     ["How do I book?", "Book online any time, or call or text (352) 443-6272. We confirm within the hour during business hours."],
-    ["What are your hours?", "7 days a week, 6am to 10pm. Emergency visits within the hour are available within 20 miles of Homosassa."],
+    ["What are your hours?", "7 days a week, 6am to 10pm. Emergency visits within the hour are available. Call to confirm."],
     ["How much does it cost?", "From $75 scheduled, from $125 next day, $200 flat same day and $275 flat within the hour. Witnesses are $40 each in person."],
     ["How much is an online notarization?", "Starting at $50 per session, which covers one signer and up to two stamps. Each extra stamp or signer is $10 and an online witness is $20."],
     GUARANTEE.faq,

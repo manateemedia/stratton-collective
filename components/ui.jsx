@@ -409,7 +409,7 @@ export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
           <ul>
             {ADDONS.map((a) => <li key={a}>{a}</li>)}
           </ul>
-          <p className="small muted">Same day and emergency rates apply within 20 miles of Homosassa. Florida law sets the maximum notary fee for each notarial act ($10 per act, up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
+          <p className="small muted">Florida law sets the maximum notary fee for each notarial act ($10 per act, up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
           <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
         </div>
       </div>

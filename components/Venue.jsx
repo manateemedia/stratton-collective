@@ -185,7 +185,7 @@ export function VenuePage({ v }) {
 
       <Pricing tone="tone-mist" />
       <Faq items={f} />
-      <div className="wrap"><p className="disclaimer">Stratton Collective is an independent mobile notary and is not affiliated with {d.name}.</p></div>
+      <div className="wrap"><p className="disclaimer">{SITE.name} is an independent mobile notary and is not affiliated with {d.name}.</p></div>
       <CtaBand title={`Need a notary at ${d.short}?`} />
     </>
   );
