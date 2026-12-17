@@ -18,6 +18,7 @@ const TEAM = [
   { name: "Chad", role: "Florida notary", area: "Online", photo: "/team/chad.jpg", bio: "Chad is a commissioned Florida notary and a registered Florida online notary." },
   { name: "Desiree", role: "Florida notary", area: "In person · Online", photo: "/team/desiree-sm.jpg", bio: "Desiree is a commissioned Florida notary and a registered Florida online notary." },
   { name: "Maria", role: "Florida notary", area: "Online", photo: null, bio: "Maria is a commissioned Florida notary and a registered Florida online notary." },
+  { name: "Christina", role: "Texas online notary", area: "Austin · Online", photo: null, bio: "Christina is a commissioned Texas notary and online notary on our Austin team." },
   { name: "Sharon", role: "Online witness and support", area: "All locations", photo: "/team/sharon.jpg", bio: "Sharon serves as the witness on online signings and keeps appointments and paperwork moving." },
 ];
 
@@ -29,7 +30,7 @@ export default function Page() {
         <div className="wrap">
           <p className="kicker">Our team</p>
           <h1>Meet the team behind every signing</h1>
-          <p className="lead">Commissioned Florida notaries, registered online notaries and a dedicated witness, working from Gainesville, Citrus County and online, 7 days a week.</p>
+          <p className="lead">Commissioned Florida notaries, registered online notaries and a dedicated witness, working from Gainesville, Citrus County, Austin and online, 7 days a week.</p>
         </div>
       </section>
       <section className="tm-grid-wrap">
