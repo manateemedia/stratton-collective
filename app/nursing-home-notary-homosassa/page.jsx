@@ -4,8 +4,8 @@ import { IMG } from "@/lib/images";
 import { careByKinds } from "@/lib/carehomes";
 
 export const metadata = {
-  title: "Nursing Home and Assisted Living Notary Homosassa FL",
-  description: "Mobile notary at Homosassa nursing homes, rehab centers, assisted living, memory care and hospice communities across Citrus and Hernando counties.",
+  title: "Nursing Home and Rehab Notary Homosassa FL",
+  description: "Mobile notary at nursing homes, rehab centers and hospice across Citrus and Hernando counties: Cypress Cove, Life Care Center, Diamond Ridge, Arbor Trail, Aviata, Northbrook and more. Witnesses brought for you.",
   alternates: { canonical: "/nursing-home-notary-homosassa" },
 };
 
@@ -20,7 +20,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: "Nursing homes and rehab", path: "/nursing-home-notary-homosassa" }]} />
-      <Hero kicker="Nursing home notary" title="Notary at nursing homes and assisted living in Homosassa" lead="We come to the resident's room, patiently and on their schedule. Witnesses included on request." image={IMG.seniorCouple} />
+      <Hero kicker="Nursing home notary" title="Notary at nursing homes and rehab centers in Homosassa" lead="We come to the resident's room, patiently and on their schedule. Witnesses included on request." image={IMG.seniorCouple} />
       <Reviews count={3} />
       <section className="band">
         <div className="wrap">
