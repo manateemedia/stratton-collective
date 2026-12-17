@@ -134,6 +134,7 @@ export function Footer() {
           <ul>
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/locations">Locations</Link></li>
+            <li><Link href="/team">Our team</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
