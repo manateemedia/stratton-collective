@@ -1,5 +1,7 @@
 import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, FacilityList, PlaceTiles } from "@/components/ui";
+import Link from "next/link";
 import { IMG } from "@/lib/images";
+import { careByKinds } from "@/lib/carehomes";
 
 export const metadata = {
   title: "Nursing Home and Assisted Living Notary Homosassa FL",
@@ -17,20 +19,20 @@ const faqs = [
 export default function Page() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: "Nursing homes and assisted living", path: "/nursing-home-notary-homosassa" }]} />
+      <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: "Nursing homes and rehab", path: "/nursing-home-notary-homosassa" }]} />
       <Hero kicker="Nursing home notary" title="Notary at nursing homes and assisted living in Homosassa" lead="We come to the resident's room, patiently and on their schedule. Witnesses included on request." image={IMG.seniorCouple} />
       <Reviews count={3} />
       <section className="band">
         <div className="wrap">
-          <h2>Care communities we visit</h2>
-          <p className="muted section-lead">We go to every kind of care community across Citrus County and the Nature Coast. Tell us the name and room number when you book.</p>
-          <ul>
-            <li>Skilled nursing and rehabilitation centers</li>
-            <li>Assisted living and memory care communities</li>
-            <li>Independent living and continuing care retirement communities</li>
-            <li>Hospice care, at a facility or at home</li>
-            <li>Group homes and personal care homes</li>
-          </ul>
+          <h2>Nursing homes, rehab centers and hospice we visit</h2>
+          <p className="muted section-lead">Pick a facility for directions, check-in tips and what families usually sign there. Don't see yours? We go to every nursing home, rehab center and hospice in Citrus and Hernando counties.</p>
+          {[["Skilled nursing and rehab", careByKinds("nursing")], ["Hospice", careByKinds("hospice")]].map(([group, items]) => (
+            <div key={group} style={{ marginTop: 32 }}>
+              <h3>{group}</h3>
+              <FacilityList items={items} />
+            </div>
+          ))}
+          <p>Assisted living or memory care? See <Link href="/assisted-living-notary-homosassa">assisted living notary</Link>.</p>
           <p className="disclaimer">We are an independent mobile notary and are not affiliated with these facilities.</p>
         </div>
       </section>

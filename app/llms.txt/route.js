@@ -3,6 +3,7 @@ import { SITE, PRICING, ADDONS } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
 import { TOWNS } from "@/lib/towns";
 import { HOSPITALS, JAILS, EVERYDAY } from "@/lib/places";
+import { CARE_FACILITIES } from "@/lib/carehomes";
 
 export const dynamic = "force-static";
 
@@ -46,6 +47,7 @@ export function GET() {
     ...EVERYDAY.map((e) => `- [${e.short}](${u("/" + e.slug)}): ${e.description}`),
     `- [Hospitals](${u("/hospital-notary-homosassa")})`,
     ...HOSPITALS.map((h) => `  - [${h.name}](${u("/" + h.slug)}), ${h.address}`),
+    ...CARE_FACILITIES.map((c) => `  - [${c.name}](${u("/" + c.slug)}), ${c.address}`),
     `- [Jails and prisons](${u("/jail-notary-homosassa")}): $175 per visit`,
     ...JAILS.map((j) => `  - [${j.name}](${u("/" + j.slug)}), ${j.address}`),
     `- [Nursing homes, assisted living and hospice](${u("/nursing-home-notary-homosassa")})`,
