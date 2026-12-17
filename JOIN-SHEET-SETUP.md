@@ -22,7 +22,12 @@ const ALL = "All notaries", ONLINE = "Online notaries (statewide)", FOLDER = "AT
 
 function setup() {
   const ss = SpreadsheetApp.getActive();
-  [ALL, ...AREAS, ONLINE].forEach((n) => ss.getSheetByName(n) || ss.insertSheet(n));
+  if (!ss.getSheetByName(ALL)) ss.getSheets()[0].setName(ALL);
+  const all = ss.getSheetByName(ALL);
+  const headers = all.getRange(1, 1, 1, all.getLastColumn()).getValues()[0];
+  all.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#262f6b").setFontColor("#ffffff");
+  all.setFrozenRows(1);
+  [...AREAS, ONLINE].forEach((n) => tab_(ss, n, headers));
 }
 
 function tab_(ss, name, headers) {
