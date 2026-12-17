@@ -18,13 +18,13 @@ const Pin = () => <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="t
 const Check = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 function Stamp() {
-  const t = "WE COME TO YOU ✦ STRATTON COLLECTIVE ✦ ";
+  const t = `WE COME TO YOU ✦ ${SITE.name.toUpperCase()} ✦ `;
   return (
     <svg className="vs-stamp" viewBox="0 0 120 120" aria-hidden="true">
       <defs><path id="vsRing" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
       <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="2.5" />
       <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <text fontSize="10.5" letterSpacing="1.6" fill="currentColor" fontWeight="700"><textPath href="#vsRing">{t}</textPath></text>
+      <text fontSize={SITE.name.length > 19 ? 9.2 : 10.5} letterSpacing={SITE.name.length > 19 ? 1.1 : 1.6} fill="currentColor" fontWeight="700"><textPath href="#vsRing">{t}</textPath></text>
       <text x="60" y="58" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" letterSpacing="1">NOTARY</text>
       <text x="60" y="72" textAnchor="middle" fontSize="9" fill="currentColor" letterSpacing="1.5">ON SITE</text>
     </svg>
@@ -39,7 +39,7 @@ function normalize(v) {
     const near = HOSPITALS.filter((h) => h.slug !== v.slug && h.city === v.city).slice(0, 3);
     return {
       hospital, kind: "hospital", label: "Hospital", hub: VENUE.hospitalHub, hubName: "Hospitals", who: "patient",
-      name: v.name, short: v.short, address: v.address, formerly: null, area: v.area || `${v.city}, Florida`,
+      name: v.name, short: v.short, address: v.address, formerly: null, area: v.area || v.city,
       blurb: v.intro, tips: v.notes, hero: v.image, side: v.side || set[1],
       local: VENUE.isLocal(v.address), near, others: HOSPITALS.filter((h) => h.slug !== v.slug), checkin: "Front desk, then the unit nurse",
     };
