@@ -45,8 +45,6 @@ export default function Page() {
               <div className="tm-body">
                 <h2>{p.name}</h2>
                 <p className="tm-role">{p.role}</p>
-                <p className="tm-area">{p.area}</p>
-                <p className="tm-bio">{p.bio}</p>
               </div>
             </article>
           ))}
