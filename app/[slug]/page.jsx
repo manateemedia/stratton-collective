@@ -256,7 +256,7 @@ function TownFacts({ t, co, jail }) {
           <div className="lp-item">
             <span className="lp-n">01</span>
             <h3>Someone nearby</h3>
-            <p>We work with commissioned notaries across {co ? co.name : t.county}, so a notary close to {t.name} takes your appointment.</p>
+            <p>We have notaries throughout {co ? co.name : t.county}, so one close to {t.name} can be at your door.</p>
           </div>
           <div className="lp-item">
             <span className="lp-n">02</span>
@@ -305,7 +305,7 @@ export function TownList({ towns }) {
 
 function CountyPage({ c }) {
   const faqs = [
-    [`Do you cover all of ${c.name}?`, `Yes. We work with commissioned notaries across ${c.name}, so a local notary comes to homes, offices, hospitals and senior living in ${c.towns.map((t) => t.name).join(", ")} and the areas between.`],
+    [`Do you cover all of ${c.name}?`, `Yes. We have notaries throughout ${c.name} and come to homes, offices, hospitals and senior living in ${c.towns.map((t) => t.name).join(", ")} and the areas between.`],
     [`Where do I record a deed in ${c.name}?`, `Deeds and other real property records are filed with the ${c.name} Clerk in ${c.seat}. We notarize the signatures; recording is done by you, your title company or your attorney.`],
     ["Do you offer same day visits?", "Yes. Same day is $200 flat and within the hour is $275 flat. Call or text and we will tell you who is closest and how soon they can be there."],
     ["Is there an online option?", `Yes. Texas online notarization by live video works from anywhere in ${c.name}, 7 days a week.`],
