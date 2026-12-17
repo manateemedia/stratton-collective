@@ -425,7 +425,7 @@ export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
           <ul>
             {ADDONS.map((a) => <li key={a}>{a}</li>)}
           </ul>
-          <p className="small muted">Same day and emergency rates apply within 20 miles of Gainesville. Florida law caps the notary fee itself at $10 per notarial act; the rest covers travel, time and printing.</p>
+          <p className="small muted">Florida law caps the notary fee itself at $10 per notarial act; the rest covers travel, time and printing.</p>
           <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
         </div>
       </div>

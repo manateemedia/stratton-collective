@@ -2,21 +2,12 @@ import Link from "next/link";
 import "@/app/venue.css";
 import { Photo, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, BookButtons } from "@/components/ui";
 import { HOSPITALS } from "@/lib/places";
-import { CARE_FACILITIES, KIND } from "@/lib/carehomes";
+import { CARE_FACILITIES, KIND, VENUE } from "@/lib/carehomes";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 // Custom page for one care community or hospital (Dec 16, 2026).
 // Pieces: a "visit slip" card in the hero, a live map, a navy step band, nearby hospitals.
-
-const SIGNS = {
-  nursing: ["Durable power of attorney, with two witnesses", "Health care surrogate and living will", "Medicaid, insurance and financial forms", "Deed and closing papers when the house is sold", "Vehicle title and power of attorney when the car is sold", "Will and self-proving affidavit"],
-  assisted: ["Durable power of attorney, with two witnesses", "Health care surrogate and living will", "Will, trust and self-proving affidavit updates", "Bank, pension and insurance forms after a move-in", "Deed and closing papers when the family home is sold", "Vehicle title and power of attorney when the car is sold"],
-  ccrc: ["Trust amendments and will updates", "Durable power of attorney, with two witnesses", "Health care surrogate and living will", "Deeds and closing papers for a home sale", "Bank, pension and insurance forms", "Vehicle title and power of attorney"],
-  memory: ["Durable power of attorney, while the resident can still understand it", "Health care surrogate and living will", "Forms family members sign for the resident's care", "Bank, insurance and benefits forms", "Deed and vehicle paperwork when property is sold"],
-  hospice: ["Will and self-proving affidavit", "Durable power of attorney", "Health care surrogate and living will", "Vehicle title transfers", "Bank, beneficiary and insurance forms", "Affidavits families need afterward"],
-  hospital: ["Durable power of attorney, with two witnesses", "Health care surrogate and living will", "HIPAA authorization so doctors can talk to family", "Will and self-proving affidavit", "Vehicle titles, deeds and bank forms that can't wait for discharge"],
-};
 
 const PHOTO_SETS = [
   [IMG.hospitalBuilding, IMG.holdingHands], [IMG.hospitalBuilding2, IMG.ivStand], [IMG.hospitalBuilding3, IMG.agedHands],
@@ -27,13 +18,13 @@ const Pin = () => <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="t
 const Check = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 function Stamp() {
-  const t = "WE COME TO YOU ✦ STRATTON COLLECTIVE ✦ ";
+  const t = `WE COME TO YOU ✦ ${SITE.name.toUpperCase()} ✦ `;
   return (
     <svg className="vs-stamp" viewBox="0 0 120 120" aria-hidden="true">
       <defs><path id="vsRing" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
       <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="2.5" />
       <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <text fontSize="10.5" letterSpacing="1.6" fill="currentColor" fontWeight="700"><textPath href="#vsRing">{t}</textPath></text>
+      <text fontSize={SITE.name.length > 19 ? 9.2 : 10.5} letterSpacing={SITE.name.length > 19 ? 1.1 : 1.6} fill="currentColor" fontWeight="700"><textPath href="#vsRing">{t}</textPath></text>
       <text x="60" y="58" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" letterSpacing="1">NOTARY</text>
       <text x="60" y="72" textAnchor="middle" fontSize="9" fill="currentColor" letterSpacing="1.5">ON SITE</text>
     </svg>
@@ -47,14 +38,14 @@ function normalize(v) {
     const set = PHOTO_SETS[i % PHOTO_SETS.length];
     const near = HOSPITALS.filter((h) => h.slug !== v.slug && h.city === v.city).slice(0, 3);
     return {
-      hospital, kind: "hospital", label: "Hospital", hub: "/hospital-notary-gainesville", hubName: "Hospitals", who: "patient",
-      name: v.name, short: v.short, address: v.address, formerly: null, area: v.area || `${v.city}, Florida`,
+      hospital, kind: "hospital", label: "Hospital", hub: VENUE.hospitalHub, hubName: "Hospitals", who: "patient",
+      name: v.name, short: v.short, address: v.address, formerly: null, area: v.area || v.city,
       blurb: v.intro, tips: v.notes, hero: v.image, side: v.side || set[1],
-      local: v.city === "Gainesville", near, others: HOSPITALS.filter((h) => h.slug !== v.slug), checkin: "Front desk, then the unit nurse",
+      local: VENUE.isLocal(v.address), near, others: HOSPITALS.filter((h) => h.slug !== v.slug), checkin: "Front desk, then the unit nurse",
     };
   }
   const k = KIND[v.kind];
-  const local = /Gainesville, FL/.test(v.address);
+  const local = VENUE.isLocal(v.address);
   return {
     hospital, kind: v.kind, label: k.label, hub: k.hub, hubName: k.hubName, who: k.resident,
     name: v.name, short: v.short, address: v.address, formerly: v.formerly, area: v.area,
@@ -77,44 +68,17 @@ function steps(d) {
 
 function tips(d) {
   if (d.tips) return d.tips;
-  const t = {
-    nursing: [
-      "Visits work best mid-morning or after lunch, outside of therapy sessions and meal times.",
-      "Staff are often not allowed to act as witnesses. We bring two for $40 each.",
-      "If the resident's ID is in a family member's wallet or at home, bring it, or tell us and we'll plan for credible witnesses.",
-    ],
-    assisted: [
-      "Most residents sign in their own apartment. A quiet common room works too.",
-      "Community staff often can't witness documents. We bring two witnesses for $40 each.",
-      "Out of town family can sign their own part online by video the same day.",
-    ],
-    ccrc: [
-      "Residents can sign in their apartment, or in the health center if they're staying there for care.",
-      "Trust and deed signings usually come from an attorney. Send us their instructions and we follow them exactly.",
-      "We bring two witnesses when the document needs them, $40 each.",
-    ],
-    memory: [
-      "We visit at the time of day the resident is usually most clear. Staff can tell you when that is.",
-      "We talk with the resident before anything is signed. If they don't understand the document, we won't notarize it, which protects the family later.",
-      "Keep the group small and the room quiet. Too many people can be overwhelming.",
-    ],
-    hospice: [
-      "Call or text. Hospice visits go to the front of our line.",
-      "We keep it short and quiet, and work around the care team.",
-      "We can only notarize if the patient understands what they are signing. If they're having a hard moment, we wait or come back.",
-    ],
-  };
-  return t[d.kind] || t.assisted;
+  return VENUE.tips[d.kind] || VENUE.tips.assisted;
 }
 
 function faqs(d) {
   const where = d.short;
   return [
-    [`How soon can a notary come to ${where}?`, d.local ? "Most days the same day, and often within a few hours. Call or text for the fastest answer." : "We schedule visits here ahead of time. Call or text and we'll give you the soonest time."],
+    [`How soon can a notary come to ${where}?`, `Same day services are available at ${where}. Call or text and we'll confirm your time.`],
     [`Does ${where} have a notary on staff?`, `Some ${d.hospital ? "hospitals" : "communities"} have an employee who is a notary, but they usually can't notarize personal documents like wills or powers of attorney for ${d.who}s, and they're often not available evenings or weekends. We are independent and come on your schedule.`],
-    ["Do you bring witnesses?", "Yes. Powers of attorney, wills, health care surrogates and living wills need two witnesses. We bring them for $40 each, so you don't have to ask staff or find neighbors."],
-    [`What if the ${d.who} can't sign their name?`, `Florida lets another person sign at the ${d.who}'s direction and in their presence, as long as the ${d.who} understands and can communicate. Tell us when you book.`],
-    [`What does it cost?`, "Scheduled visits start at $75, next day from $125 and same day is $200 flat. Witnesses are $40 each. We confirm the total before we come."],
+    ["Do you bring witnesses?", VENUE.witnessFaq],
+    [`What if the ${d.who} can't sign their name?`, VENUE.cantSign(d.who)],
+    [`What does it cost?`, VENUE.priceFaq],
   ];
 }
 
@@ -148,8 +112,8 @@ export function VenuePage({ v }) {
               <dl>
                 <div><dt>Where</dt><dd>{d.short}</dd></div>
                 <div><dt>Check in</dt><dd>{d.checkin}</dd></div>
-                <div><dt>Witnesses</dt><dd>We bring them, $40 each</dd></div>
-                <div><dt>Soonest</dt><dd>{d.local ? "Often the same day" : "Scheduled ahead"}</dd></div>
+                <div><dt>Witnesses</dt><dd>{VENUE.slipWitness}</dd></div>
+                <div><dt>Timing</dt><dd>Same day services available</dd></div>
                 <div><dt>Visits from</dt><dd>$75</dd></div>
               </dl>
             </div>
@@ -162,8 +126,8 @@ export function VenuePage({ v }) {
           <div>
             <p className="vx-kicker">What gets signed here</p>
             <h2>What {d.who}s and families sign at {d.short}</h2>
-            <ul className="vx-list">{SIGNS[d.kind].map((s) => <li key={s}><Check />{s}</li>)}</ul>
-            <p className="vx-guides">Before you sign: <Link href="/guides/how-to-notarize-a-power-of-attorney-in-florida">power of attorney rules</Link> · <Link href="/guides/florida-designation-of-health-care-surrogate-form">health care surrogate form</Link> · <Link href="/guides/does-a-living-will-need-to-be-notarized-in-florida">living wills</Link></p>
+            <ul className="vx-list">{VENUE.signs[d.kind].map((s) => <li key={s}><Check />{s}</li>)}</ul>
+            <p className="vx-guides">Before you sign: {VENUE.guides.map(([href, label], i) => <span key={href}>{i > 0 && " · "}<Link href={href}>{label}</Link></span>)}</p>
           </div>
           <figure className="vmap">
             <figcaption>
@@ -221,7 +185,7 @@ export function VenuePage({ v }) {
 
       <Pricing tone="tone-mist" />
       <Faq items={f} />
-      <div className="wrap"><p className="disclaimer">Stratton Collective is an independent mobile notary and is not affiliated with {d.name}.</p></div>
+      <div className="wrap"><p className="disclaimer">{SITE.name} is an independent mobile notary and is not affiliated with {d.name}.</p></div>
       <CtaBand title={`Need a notary at ${d.short}?`} />
     </>
   );

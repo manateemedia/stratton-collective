@@ -15,7 +15,7 @@ const faqs = [
   ["Can staff at the community be witnesses?", "Many communities do not allow it. We bring two witnesses for $40 each, and they meet Florida's rule that at least one witness for a health care surrogate or living will is not a spouse or blood relative."],
   ["Can family members sign from out of town?", "Yes. They can sign their own documents online by video while we are with the resident in person."],
   ["Do you work with the community's office?", "Yes. We check in at the front desk, follow visitor rules and plan around meals, activities and medication times. Administrators and social workers can call or text us directly for residents and families."],
-  ["How fast can you come?", "Most days we can be there the same day. Scheduled visits start at $75, same day is $200 flat."],
+  ["How fast can you come?", "Same day services are available. Scheduled visits start at $75, same day is $200 flat."],
 ];
 
 export default function Page() {
