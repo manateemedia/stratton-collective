@@ -5,11 +5,12 @@ FONTS='<style>@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon
 def seal(color, star=None, ox=0, oy=0):
     star = star or color
     return f'''<g transform="translate({ox},{oy})">
-  <defs><path id="r{ox}" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+  <defs><path id="r{ox}" d="M26,100 a74,74 0 1,1 148,0"/></defs>
   <circle cx="100" cy="100" r="96" fill="none" stroke="{color}" stroke-width="3"/>
   <circle cx="100" cy="100" r="88" fill="none" stroke="{color}" stroke-width="1" stroke-dasharray="2 3"/>
   <circle cx="100" cy="100" r="58" fill="none" stroke="{color}" stroke-width="1.5"/>
-  <text font-size="15" fill="{color}" font-family="Public Sans, Arial, sans-serif" font-weight="700"><textPath href="#r{ox}" textLength="458" lengthAdjust="spacing">THE ATX NOTARY ✦ AUSTIN, TEXAS ✦ </textPath></text>
+  <text font-size="15" fill="{color}" font-family="Public Sans, Arial, sans-serif" font-weight="700"><textPath href="#r{ox}" startOffset="50%" text-anchor="middle" letter-spacing="6.2">THE ATX NOTARY</textPath></text>
+  <path d="M169.54,119.81 Q169.54,125.31 175.04,125.31 Q169.54,125.31 169.54,130.81 Q169.54,125.31 164.04,125.31 Q169.54,125.31 169.54,119.81 Z M100.0,168.5 Q100.0,174.0 105.5,174.0 Q100.0,174.0 100.0,179.5 Q100.0,174.0 94.5,174.0 Q100.0,174.0 100.0,168.5 Z M30.46,119.81 Q30.46,125.31 35.96,125.31 Q30.46,125.31 30.46,130.81 Q30.46,125.31 24.96,125.31 Q30.46,125.31 30.46,119.81 Z" fill="{color}"/>
   <path d="{STAR}" transform="translate(0,-18)" fill="{star}"/>
   <text x="100" y="149" text-anchor="middle" font-family="Libre Caslon Text, Georgia, serif" font-size="26" font-weight="700" letter-spacing="3" fill="{color}">ATX</text>
 </g>'''

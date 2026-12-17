@@ -33,18 +33,18 @@ export function Photo({ image, ratio = 0.66, sizes = "(max-width: 900px) 100vw, 
 // The ATX Notary mark: a round stamp with a Texas star. Decorative logo only, not an official notary seal.
 export const STAR = "M100,62 L108.9,89.3 L137.6,89.3 L114.4,106.2 L123.3,133.5 L100,116.6 L76.7,133.5 L85.6,106.2 L62.4,89.3 L91.1,89.3 Z";
 export function Seal({ size = 168, className = "" }) {
-  const ring = "THE ATX NOTARY ✦ AUSTIN, TEXAS ✦ ";
   return (
     <svg className={`seal ${className}`} width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="The ATX Notary logo">
       <defs>
-        <path id="sealRing" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+        <path id="sealRing" d="M26,100 a74,74 0 1,1 148,0" />
       </defs>
       <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="3" />
       <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
       <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <text fontSize="15" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
-        <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
+        <textPath href="#sealRing" startOffset="50%" textAnchor="middle" letterSpacing="6.2">THE ATX NOTARY</textPath>
       </text>
+      <path d="M169.54,119.81 Q169.54,125.31 175.04,125.31 Q169.54,125.31 169.54,130.81 Q169.54,125.31 164.04,125.31 Q169.54,125.31 169.54,119.81 Z M100.0,168.5 Q100.0,174.0 105.5,174.0 Q100.0,174.0 100.0,179.5 Q100.0,174.0 94.5,174.0 Q100.0,174.0 100.0,168.5 Z M30.46,119.81 Q30.46,125.31 35.96,125.31 Q30.46,125.31 30.46,130.81 Q30.46,125.31 24.96,125.31 Q30.46,125.31 30.46,119.81 Z" fill="currentColor" />
       <path d={STAR} transform="translate(0,-18)" fill="currentColor" />
       <text x="100" y="149" textAnchor="middle" fontFamily="var(--serif)" fontSize="26" fontWeight="700" letterSpacing="3" fill="currentColor">ATX</text>
     </svg>
