@@ -133,6 +133,7 @@ export function Footer() {
           <p className="footer-h">Company</p>
           <ul>
             <li><Link href="/about">About us</Link></li>
+            <li><Link href="/team">Our team</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
