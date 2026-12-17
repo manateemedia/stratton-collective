@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero, CtaBand, Breadcrumbs, Photo } from "@/components/ui";
 import { TOWNS } from "@/lib/towns";
+import { FL_CITIES } from "@/lib/florida";
 import { IMG } from "@/lib/images";
 
 const PICS = [IMG.centuryTower, IMG.springsOaks, IMG.marshGazebo, IMG.marshGazebo, IMG.paynesPrairie, IMG.marshGazebo, IMG.paynesPrairie, IMG.springsOaks, IMG.hospitalLobby, IMG.courthouse];
@@ -26,6 +27,18 @@ export default function Page() {
               <p className="small">{t.intro}</p>
             </Link>
           ))}
+        </div>
+      </section>
+      <section className="band tone-mist">
+        <div className="wrap">
+          <h2>Anywhere else in Florida</h2>
+          <p className="muted">Our team travels to all 67 Florida counties. Find your county or city:</p>
+          <div className="chips">
+            <Link className="chip" href="/florida-mobile-notary">All Florida counties</Link>
+            {FL_CITIES.slice(0, 24).map((c) => (
+              <Link className="chip" key={c.slug} href={`/${c.slug}`}>{c.name}</Link>
+            ))}
+          </div>
         </div>
       </section>
       <CtaBand />

@@ -1,6 +1,7 @@
 import { SITE, PRICING, ADDONS } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
 import { TOWNS } from "@/lib/towns";
+import { FL_CITIES, FL_COUNTIES } from "@/lib/florida";
 import { HOSPITALS, JAILS, EVERYDAY } from "@/lib/places";
 import { CARE_FACILITIES } from "@/lib/carehomes";
 import { GUIDES } from "@/lib/guides";
@@ -59,6 +60,11 @@ export function GET() {
     "",
     "## Towns served",
     ...TOWNS.map((t) => `- [Mobile notary in ${t.name}, FL](${u("/" + t.slug)})`),
+    "",
+    "## All of Florida",
+    `- [Mobile notary anywhere in Florida](${u("/florida-mobile-notary")}): the team travels to all 67 counties; online notarization works anywhere`,
+    ...FL_COUNTIES.map((k) => `- [${k.name} County](${u("/" + k.slug)}): county seat ${k.seat}`),
+    ...FL_CITIES.map((c) => `- [Mobile notary in ${c.name}, FL](${u("/" + c.slug)}), ${c.county} County`),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

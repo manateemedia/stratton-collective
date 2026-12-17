@@ -8,6 +8,8 @@ import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { CARE_FACILITIES, careBySlug, KIND } from "@/lib/carehomes";
 import { VenuePage } from "@/components/Venue";
+import { FL_CITIES, FL_COUNTIES, flCityBySlug, flCountyBySlug } from "@/lib/florida";
+import { FlCityPage, FlCountyPage } from "@/components/Florida";
 
 const TOWN_IMAGES = {
   "gainesville-florida": [IMG.centuryTower, IMG.twoWomenSigning],
@@ -24,7 +26,7 @@ const TOWN_IMAGES = {
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [...TOWNS, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY, ...CARE_FACILITIES].map((x) => ({ slug: x.slug }));
+  return [...TOWNS, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY, ...CARE_FACILITIES, ...FL_CITIES, ...FL_COUNTIES].map((x) => ({ slug: x.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -56,6 +58,21 @@ export async function generateMetadata({ params }) {
       description: `Mobile notary in ${t.name}, FL and ${t.county}. We come to your home, office or hospital, 7 days a week. Online notary too. 5.0 stars from ${SITE.reviewCount} Google reviews. Call ${SITE.phone}.`,
       alternates: { canonical: `/${t.slug}` },
     };
+  const fc = flCityBySlug(slug);
+  if (fc)
+    return {
+      title: { absolute: `Mobile Notary ${fc.name}, FL | Same Day, 7 Days | Stratton Collective` },
+      description: `Mobile notary in ${fc.name}, ${fc.county} County, FL. We come to your home, office, hospital or nursing home 7 days a week, 6am to 10pm, or notarize online. 5.0 stars from ${SITE.reviewCount} Google reviews. Call ${SITE.phone}.`,
+      alternates: { canonical: `/${fc.slug}` },
+      openGraph: fc.photo ? { images: [{ url: `https://upload.wikimedia.org/wikipedia/commons/${fc.photo.p}` }] } : undefined,
+    };
+  const fk = flCountyBySlug(slug);
+  if (fk)
+    return {
+      title: { absolute: `Mobile Notary ${fk.name} County, FL | ${fk.seat} and All Towns | Stratton Collective` },
+      description: `Mobile notary anywhere in ${fk.name} County, Florida: ${fk.seat} and every town in the county. Homes, hospitals, nursing homes and jails, 7 days, 6am to 10pm. Online notary too. Call ${SITE.phone}.`,
+      alternates: { canonical: `/${fk.slug}` },
+    };
   return {};
 }
 
@@ -71,6 +88,10 @@ export default async function Page({ params }) {
   if (pl) return isHospital(pl) ? <VenuePage v={pl} /> : <PlacePage p={pl} />;
   const t = townBySlug(slug);
   if (t) return <TownPage t={t} />;
+  const fc = flCityBySlug(slug);
+  if (fc) return <FlCityPage c={fc} />;
+  const fk = flCountyBySlug(slug);
+  if (fk) return <FlCountyPage k={fk} />;
   notFound();
 }
 
