@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const g = guideBySlug(slug);
   if (!g) return {};
   return {
-    title: { absolute: `${g.title} | Stratton Collective` },
+    title: { absolute: `${g.title} | The ATX Notary` },
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
     openGraph: { type: "article", title: g.title, description: g.description, images: [img(g.image, 1200, 630)] },
@@ -24,12 +24,9 @@ export async function generateMetadata({ params }) {
 const LABELS = Object.fromEntries([
   ...SERVICES.map((s) => [`/${s.slug}`, s.short]),
   ["/pricing", "Pricing"], ["/mobile-notary", "Mobile notary"], ["/online-notary", "Online notary"], ["/faq", "Notary FAQ"],
-  ["/uf-employees", "UF employee forms"], ["/hospital-notary-gainesville", "Hospital notary"], ["/nursing-home-notary-gainesville", "Nursing home notary"],
-  ["/jail-notary-gainesville", "Jail notary"], ["/alachua-county-jail-notary", "Alachua County Jail"], ["/florida-state-prison-notary", "State prisons"],
-  ["/notary-in-parking-lot", "Curbside notary"], ["/what-is-a-notary-how-does-an-online-notary-work", "How notarization works"],
-  ["/guides/acknowledgment-vs-jurat-florida", "Acknowledgment vs. jurat guide"],
-  ["/assisted-living-notary-gainesville", "Assisted living notary"], ["/apostille", "Apostille help"],
-  ...GUIDES.map((x) => [`/guides/${x.slug}`, x.title.split(":")[0].replace(/\?$/, "")]),
+  ["/hospital-notary-austin", "Hospital notary"], ["/nursing-home-notary-austin", "Nursing home notary"], ["/jail-notary-austin", "Jail notary"],
+  ["/what-is-a-notary-how-does-an-online-notary-work", "How notarization works"],
+  ["/guides/how-to-notarize-a-power-of-attorney-in-texas", "Power of attorney guide"],
 ]);
 
 export default async function Page({ params }) {
@@ -43,14 +40,14 @@ export default async function Page({ params }) {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
         image: img(g.image, 1200, 630), datePublished: GUIDE_DATE, dateModified: GUIDE_DATE,
-        author: { "@type": "Person", name: "Nicolette Stratton", jobTitle: "Florida Notary Public", url: `${SITE.url}/about` },
+        author: { "@id": `${SITE.url}/#business` },
         publisher: { "@id": `${SITE.url}/#business` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}`,
       }} />
       <Hero kicker={g.category} title={g.title} lead={g.description} image={g.image} />
       <article className="band">
         <div className="wrap guide-layout">
           <div className="prose guide-body">
-            <p className="byline">By Nicolette Stratton, Florida notary public · Updated November 2026</p>
+            <p className="byline">By The ATX Notary, Texas notary public · Updated November 2026</p>
             {g.sections.map((s) => (
               <section key={s.h}>
                 <h2>{s.h}</h2>
@@ -58,7 +55,7 @@ export default async function Page({ params }) {
                 {s.ul && <ul>{s.ul.map((li) => <li key={li}>{li}</li>)}</ul>}
               </section>
             ))}
-            <p className="note">This guide is general information, not legal advice. A Florida notary who is not an attorney cannot give legal advice. Laws change, so confirm details with the agency receiving your document or a Florida attorney.</p>
+            <p className="note">This guide is general information, not legal advice. A Texas notary who is not an attorney cannot give legal advice. Laws change, so confirm details with the office receiving your document or a Texas attorney.</p>
           </div>
           <aside className="guide-aside">
             <div className="aside-box">

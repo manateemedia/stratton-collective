@@ -1,129 +1,112 @@
-.bk-hero { position: relative; overflow: hidden; background: #f4581c; color: #0b1c5c; padding: 54px 0 46px; }
+.bk-hero { position: relative; overflow: hidden; background: linear-gradient(165deg, #ff5f8f 0%, #ff8a3d 55%, #ffc23d 100%); color: #2a1240; padding: 54px 0 46px; }
+.bk-sun { position: absolute; right: -90px; bottom: -150px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, #ffe9c7 0 28%, #9b59d0 28% 40%, transparent 40%); opacity: .55; }
+.bk-bat { position: absolute; fill: #2a1240; height: auto; }
 .bk-hero-in { position: relative; }
-.bk-kicker { font-family: "Caveat Brush", cursive; font-size: 2rem; color: #ffe45c; margin: 0; transform: rotate(-3deg); transform-origin: left; text-shadow: 2px 2px 0 #0b1c5c; }
-.bk-h1 { font-family: "Alfa Slab One", serif; font-size: clamp(2.7rem, 11vw, 5.2rem); color: #ffffff; text-shadow: 4px 4px 0 #0b1c5c; margin: -6px 0 10px; line-height: 1; letter-spacing: 0; }
-.bk-lead { font-size: 1.15rem; max-width: 520px; color: #0b1c5c; font-weight: 700; }
+.bk-kicker { font-family: "Caveat Brush", cursive; font-size: 2rem; color: #fff3e0; margin: 0; transform: rotate(-3deg); text-shadow: 2px 2px 0 #2a1240; }
+.bk-h1 { font-family: "Shrikhand", serif; font-size: clamp(3.2rem, 13vw, 5.6rem); color: #fff3e0; text-shadow: 4px 4px 0 #2a1240; margin: -6px 0 10px; line-height: 1; letter-spacing: 0; }
+.bk-lead { font-size: 1.15rem; max-width: 520px; color: #2a1240; font-weight: 600; }
 .bk-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 16px; }
-.bk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 3px solid #0b1c5c; box-shadow: 3px 3px 0 #0b1c5c; }
-.bk-btn-main { background: #0b1c5c; color: #ffffff; }
-.bk-btn-call { background: #fffaf2; color: #0b1c5c; }
-.bk-btn-text { background: #ffe45c; color: #0b1c5c; }
+.bk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 3px solid #2a1240; box-shadow: 3px 3px 0 #2a1240; }
+.bk-btn-main { background: #2a1240; color: #ffc23d; }
+.bk-btn-call { background: #fff3e0; color: #2a1240; }
+.bk-btn-text { background: #3ee0c5; color: #2a1240; }
 .bk-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.bk-chips li { background: rgba(255,243,224,.85); border-radius: 999px; padding: 6px 12px; font-size: .9rem; font-weight: 700; color: #0b1c5c; }
+.bk-chips li { background: rgba(255,243,224,.85); border-radius: 999px; padding: 6px 12px; font-size: .9rem; font-weight: 700; color: #2a1240; }
 .bk-book { padding: 40px 22px 30px; }
-.bk-h2 { font-family: "Alfa Slab One", serif; color: #12308f; font-weight: 400; font-size: 2.2rem; margin-bottom: 4px; }
+.bk-h2 { font-family: "Shrikhand", serif; color: #ff5f8f; text-shadow: 2px 2px 0 #2a1240; font-size: 2.2rem; margin-bottom: 4px; }
 .bk-sub { color: var(--muted); margin-bottom: 14px; }
-.bk-tabs { display: inline-flex; background: #e7ecfb; border-radius: 999px; padding: 4px; margin-bottom: 12px; }
-.bk-tabs button { border: 0; background: transparent; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: .98rem; color: #0b1c5c; cursor: pointer; }
-.bk-tabs button.on { background: #0b1c5c; color: #ffffff; }
-.bk-cal { width: 100%; height: 720px; border: 3px solid #0b1c5c; border-radius: 18px; background: #fff; }
+.bk-tabs { display: inline-flex; background: #f2e8ff; border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+.bk-tabs button { border: 0; background: transparent; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: .98rem; color: #2a1240; cursor: pointer; }
+.bk-tabs button.on { background: #2a1240; color: #ffc23d; }
+.bk-cal { width: 100%; height: 720px; border: 3px solid #2a1240; border-radius: 18px; background: #fff; }
 .bk-alt { font-size: .9rem; color: var(--muted); margin-top: 8px; }
-.bk-band { background: #fff1e6; padding: 34px 0; }
+.bk-band { background: #ffe9c7; padding: 34px 0; }
 .bk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.bk-card { background: #fff; border: 3px solid #0b1c5c; border-radius: 18px; padding: 18px; box-shadow: 4px 4px 0 #0b1c5c; }
-.bk-card p { margin: 0 0 8px; color: #27304f; }
-.bk-card-h { font-family: "Alfa Slab One", serif; font-size: 1.3rem; color: #0b1c5c !important; }
-.bk-card a { font-weight: 800; color: #12308f; }
+.bk-card { background: #fff; border: 3px solid #2a1240; border-radius: 18px; padding: 18px; box-shadow: 4px 4px 0 #2a1240; }
+.bk-card p { margin: 0 0 8px; color: #3b2a4f; }
+.bk-card-h { font-family: "Shrikhand", serif; font-size: 1.3rem; color: #2a1240 !important; }
+.bk-card a { font-weight: 800; color: #9b2fbf; }
 .bk-foot { padding: 30px 22px 50px; text-align: center; }
-.bk-hand { font-family: "Caveat Brush", cursive; font-size: 1.8rem; color: #12308f; margin-bottom: 6px; }
+.bk-hand { font-family: "Caveat Brush", cursive; font-size: 1.8rem; color: #ff5f8f; margin-bottom: 6px; }
 .bk-more { font-weight: 800; }
 @media (max-width: 640px) { .bk-btn { flex: 1 1 100%; } .bk-cal { height: 760px; } }
 
 /* save for later */
 .bk-later { margin: 6px 0 26px; font-weight: 700; line-height: 1.5; }
 .bk-later a { display: inline-block; padding: 6px 0; }
-.bk-later a { color: #0b1c5c; text-decoration: underline; text-underline-offset: 3px; }
-.bk-save { background: #fffaf2; border: 3px solid #0b1c5c; box-shadow: 4px 4px 0 #0b1c5c; border-radius: 18px; padding: 20px; max-width: 760px; }
+.bk-later a { color: #2a1240; text-decoration: underline; text-underline-offset: 3px; }
+.bk-save { background: #fff3e0; border: 3px solid #2a1240; box-shadow: 4px 4px 0 #2a1240; border-radius: 18px; padding: 20px; max-width: 760px; }
 .bk-save-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-bottom: 14px; }
 @media (max-width: 640px) { .bk-save-grid { grid-template-columns: 1fr; } }
-.bk-save label { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; color: #0b1c5c; }
-.bk-save input { font: inherit; padding: 11px 12px; border: 2px solid #0b1c5c; border-radius: 10px; background: #fff; }
+.bk-save label { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; color: #2a1240; }
+.bk-save input { font: inherit; padding: 11px 12px; border: 2px solid #2a1240; border-radius: 10px; background: #fff; }
 .bk-save .bk-ctas { margin: 0 0 8px; }
 .bk-save button { cursor: pointer; font: inherit; font-weight: 800; }
 .bk-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .bk-save-err { color: #b3261e; font-weight: 700; }
-.bk-save-done { background: #fff1e6; border: 3px solid #0b1c5c; box-shadow: 4px 4px 0 #0b1c5c; border-radius: 18px; padding: 20px; max-width: 760px; }
-.bk-save-h { font-family: "Alfa Slab One", serif; font-size: 1.6rem; color: #0b1c5c; margin: 0 0 6px; }
+.bk-save-done { background: #e6fbf6; border: 3px solid #2a1240; box-shadow: 4px 4px 0 #2a1240; border-radius: 18px; padding: 20px; max-width: 760px; }
+.bk-save-h { font-family: "Shrikhand", serif; font-size: 1.6rem; color: #2a1240; margin: 0 0 6px; }
 
+/* Sticker Hunt: quiet optional card near the bottom */
+.hunt-wrap { padding-top: 8px; padding-bottom: 8px; }
+.hunt-card { max-width: 760px; margin: 0 auto; border: 2px dashed #2a1240; border-radius: 16px; padding: 14px 16px; background: #fffaf1; }
+.hunt-open { all: unset; cursor: pointer; display: flex; gap: 10px; align-items: center; font-weight: 700; color: #2a1240; width: 100%; }
+.hunt-open:hover, .hunt-open:focus-visible { text-decoration: underline; }
+.hunt-h { font-family: "Shrikhand", serif; font-size: 1.4rem; color: #2a1240; margin: 0 0 4px; }
+.hunt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 12px 0; }
+@media (max-width: 640px) { .hunt-grid { grid-template-columns: 1fr; } }
+.hunt-form label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; color: #2a1240; }
+.hunt-form input:not([type=checkbox]), .hunt-form select { font: inherit; padding: 10px 11px; border: 2px solid #2a1240; border-radius: 10px; background: #fff; }
+.hunt-form .hunt-check { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 6px 0; }
+.hunt-form button { margin-top: 8px; cursor: pointer; font: inherit; font-weight: 800; }
+.hunt-share { font-weight: 700; word-break: break-all; background: #fff; border-radius: 10px; padding: 10px; }
+
+/* Howdy sticker: parchment, rope border, western type */
+.bk-howdy { background: #f6e6c8; color: #4a2a1a; box-shadow: inset 0 0 0 10px #f6e6c8, inset 0 0 0 13px #8b5a35; }
+.bk-howdy::after { content: ""; position: absolute; inset: 18px; border: 3px dashed #8b5a35; border-radius: 18px; pointer-events: none; opacity: .55; }
+.bk-howdy .bk-kicker { font-family: "Caveat Brush", cursive; color: #b8382b; text-shadow: none; font-size: 2.1rem; transform: none; }
+.bk-howdy .bk-h1 { font-family: "Rye", serif; color: #4a2a1a; text-shadow: 3px 3px 0 #e8c88f; font-size: clamp(2.6rem, 10vw, 4.6rem); line-height: 1.05; margin: 4px 0 14px; max-width: 12ch; }
+.bk-howdy .bk-lead { color: #4a2a1a; }
+.bk-howdy .bk-btn { border-color: #4a2a1a; box-shadow: 3px 3px 0 #4a2a1a; }
+.bk-howdy .bk-btn-main { background: #b8382b; color: #fff6e3; }
+.bk-howdy .bk-btn-call { background: #fff6e3; color: #4a2a1a; }
+.bk-howdy .bk-btn-text { background: #e8b04a; color: #4a2a1a; }
+.bk-howdy .bk-later a { color: #4a2a1a; }
+.bk-howdy .bk-chips li { background: #b8382b; color: #fff6e3; }
+.bk-hat { position: absolute; right: 6%; top: 34px; width: 210px; height: auto; transform: rotate(8deg); }
+.bk-star { position: absolute; color: #b8382b; line-height: 1; }
+@media (max-width: 640px) { .bk-hat { width: 96px; right: 4%; top: 22px; } .bk-howdy .bk-h1 { max-width: 9ch; } }
+
+/* Weirdly Fast sticker: Congress Avenue dusk, moon and bats */
+.bk-weird { background: linear-gradient(170deg, #4b2580 0%, #8e3a8c 45%, #e0607a 80%, #f3895b 100%); color: #fff; }
+.bk-moon { position: absolute; right: 6%; top: 30px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff8cf, #f6e48a 70%); box-shadow: 0 0 60px rgba(255,240,170,.55); }
+.bk-weird .bk-bat { fill: #1c0d33; z-index: 1; }
+.bk-weird .bk-kicker { font-family: "Bagel Fat One", sans-serif; color: #d4ff3a; text-shadow: 3px 3px 0 #1c0d33; font-size: clamp(2rem, 7vw, 3rem); transform: none; text-transform: uppercase; line-height: 1; }
+.bk-weird .bk-h1 { font-family: "Bagel Fat One", sans-serif; color: #d4ff3a; text-shadow: 4px 4px 0 #1c0d33; text-transform: uppercase; margin: 0 0 12px; }
+.bk-weird .bk-lead { color: #fff; }
+.bk-weird .bk-btn { border-color: #1c0d33; box-shadow: 3px 3px 0 #1c0d33; }
+.bk-weird .bk-btn-main { background: #d4ff3a; color: #1c0d33; }
+.bk-weird .bk-btn-call { background: #fff; color: #1c0d33; }
+.bk-weird .bk-btn-text { background: #1c0d33; color: #d4ff3a; }
+.bk-weird .bk-later a { color: #fff; }
+.bk-weird .bk-chips li { background: rgba(28,13,51,.55); color: #fff; }
+@media (max-width: 640px) { .bk-moon { width: 90px; height: 90px; top: 20px; right: 4%; } }
+.bk-howdy { padding-top: 64px; padding-bottom: 56px; }
+@media (max-width: 760px) { .bk-howdy .bk-hero-in { padding-left: 36px; padding-right: 36px; } .bk-howdy::after { inset: 14px; } }
 
 /* Reviews: star bar at the top of the hero + short review cards right under it */
-.bk-stars { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0b1c5c; font-weight: 800; font-size: .88rem; text-decoration: none; border: 2px solid #0b1c5c; }
+.bk-stars { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.92); color: #2a1240; font-weight: 800; font-size: .88rem; text-decoration: none; border: 2px solid #2a1240; }
 @media (max-width: 640px) { .bk-stars { font-size: .8rem; padding: 4px 10px; } .bk-stars span { letter-spacing: 0; } }
 .bk-stars span { color: #f5a300; letter-spacing: 1px; }
-.bk-reviews { background: #f5f6fb; padding: 34px 0 30px; }
-.bk-rev-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; margin: 0 0 20px; color: #0b1c5c; }
-.bk-rev-score { font-family: "Alfa Slab One", serif; font-size: 2rem; line-height: 1; }
-.bk-rev-headstars { color: #f5a300; font-size: 1.5rem; letter-spacing: 2px; line-height: 1; }
-.bk-rev-count { font-weight: 800; font-size: 1.05rem; }
-.bk-rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.bk-rev { margin: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid #e0e3ef; border-radius: 22px; padding: 22px 22px 18px; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); }
-.bk-rev-stars { color: #f5a300; letter-spacing: 2px; font-size: 1.05rem; }
-.bk-rev blockquote { margin: 10px 0 16px; font-size: 1rem; line-height: 1.5; color: #2b2b38; flex: 1; }
-.bk-rev figcaption { display: flex; align-items: center; gap: 10px; color: #0b1c5c; }
-.bk-rev figcaption b { display: block; font-size: .95rem; }
-.bk-rev figcaption small { display: block; font-size: .8rem; color: #5d6275; }
-.bk-rev-av { flex: 0 0 38px; height: 38px; border-radius: 50%; background: #12308f; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-.bk-rev-more { margin: 18px 0 0; font-size: .95rem; font-weight: 700; text-align: center; }
-.bk-rev-more a { color: #12308f; }
-@media (max-width: 860px) { .bk-rev-grid { grid-template-columns: 1fr; } .bk-rev:nth-child(3) { display: none; } }
-
-/* Gator sticker variants: ?s=chomp (default), ?s=swamp, ?s=later. Each matches its printed sticker. */
-.bk-h1, .bk-h2, .bk-card-h, .bk-save-h { font-weight: 400; }
-.bk-art { position: absolute; pointer-events: none; }
-/* Chomp. Stamp. Done. : a gator mouth card on navy, sized like a big sticker instead of a full-width band */
-.bk-chomp { background: #0b1c5c; padding: 34px 0 44px; }
-.bk-mouth { position: relative; overflow: hidden; max-width: 1080px; margin: 0 auto; background: linear-gradient(180deg, #d9440a 0%, #b93606 100%); border: 5px solid #07123f; border-radius: 36px; box-shadow: 10px 10px 0 #07123f; padding: 84px 48px 82px; }
-.bk-jaw { left: 0; right: 0; height: 24px; background: #2f8a40; border-bottom: 5px solid #1b5c2c; }
-.bk-jaw-top { top: 0; } .bk-jaw-bot { bottom: 0; border-bottom: 0; border-top: 5px solid #1b5c2c; }
-.bk-teeth { left: 0; width: 100%; height: 40px; display: block; }
-.bk-teeth-top { top: 26px; } .bk-teeth-bot { bottom: 26px; transform: scaleY(-1); }
-.bk-mouth-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: center; }
-.bk-mouth-sticker { width: 340px; height: auto; transform: rotate(5deg); filter: drop-shadow(9px 11px 0 rgba(7, 18, 63, .6)); }
-.bk-chomp .bk-h1 { font-size: clamp(2.8rem, 5.4vw, 4.3rem); text-shadow: 5px 5px 0 #07123f; margin: 4px 0 14px; line-height: .98; }
-.bk-chomp .bk-h1 span, .bk-chomp .bk-h1 em { display: block; }
-.bk-chomp .bk-h1 em { font-style: normal; color: #ffe45c; }
-.bk-chomp .bk-lead, .bk-chomp .bk-later a { color: #ffffff; }
-.bk-chomp .bk-btn { border-color: #07123f; box-shadow: 3px 3px 0 #07123f; }
-@media (max-width: 900px) { .bk-chomp { padding: 14px 0 22px; } .bk-chomp > .wrap { padding: 0 10px; } .bk-mouth { padding: 84px 18px 82px; border-radius: 26px; box-shadow: 6px 6px 0 #07123f; } .bk-mouth-grid { grid-template-columns: 1fr; } .bk-mouth-sticker { display: none; } }
-/* Fastest Stamp in the Swamp: gator floating at night */
-.bk-swamp { background: linear-gradient(180deg, #0b1c5c 0, #0b1c5c 112px, #16379f 112px, #12308f 100%); padding-top: 150px; }
-.bk-moon { top: 18px; right: 6%; width: 64px; height: 64px; border-radius: 50%; box-shadow: -14px 10px 0 0 #ffe9a8; transform: translate(14px, -10px); }
-.bk-floater { top: 46px; left: 4%; width: min(560px, 78%); height: auto; }
-.bk-waterline { top: 110px; left: 0; right: 0; height: 5px; background: #8fb3ff; opacity: .8; }
-.bk-swamp .bk-kicker { color: #ffe9a8; text-shadow: 2px 2px 0 #07123f; }
-.bk-swamp .bk-h1 { font-family: "Luckiest Guy", cursive; color: #ff7a3d; text-shadow: 4px 5px 0 #07123f; letter-spacing: .02em; margin-top: 4px; }
-.bk-swamp .bk-h1 em { font-style: normal; color: #ffffff; }
-.bk-swamp .bk-lead, .bk-swamp .bk-later a { color: #ffffff; }
-.bk-swamp .bk-btn { border-color: #07123f; box-shadow: 3px 3px 0 #07123f; }
-.bk-swamp .bk-btn-main { background: #f4581c; color: #07123f; }
-/* Later, Gator? : gator strolling over orange and blue stripes */
-.bk-later-hero { background: #fff4df; border-top: 14px solid #f4581c; box-shadow: inset 0 9px 0 #12308f; padding-top: 64px; }
-.bk-stroller { right: 3%; top: 30px; width: min(520px, 46%); height: auto; }
-.bk-later-hero .bk-kicker { color: #b63a08; text-shadow: none; }
-.bk-later-hero .bk-h1 { font-family: "Bungee", sans-serif; color: #12308f; text-shadow: none; font-size: clamp(2.3rem, 9vw, 4.4rem); margin-top: 4px; }
-.bk-later-hero .bk-h1 em { font-style: normal; color: #b63a08; }
-.bk-later-hero .bk-chips li { background: #ffffff; border: 2px solid #12308f; }
-@media (max-width: 760px) { .bk-stroller { position: relative; right: auto; top: auto; display: block; width: 86%; margin: 0 auto 6px; } .bk-later-hero { padding-top: 40px; } }
-@media (max-width: 640px) { .bk-kicker { font-size: 1.5rem; } }
-
-/* One centered column for the whole sticker page. The main site's wide desktop layout made every section
-   stretch edge to edge (calendar too wide, forms stuck to the left). */
-.bk .wrap, .bk .wrap:not(.narrow):not(.prose) { max-width: 1080px; }
-.bk-book { text-align: center; padding: 48px 22px 34px; }
-.bk-book .bk-sub { margin-left: auto; margin-right: auto; max-width: 560px; }
-.bk-picker { max-width: 860px; margin: 0 auto; }
-.bk-cal { height: 700px; border-radius: 22px; }
-.bk-save, .bk-save-done { margin: 0 auto; text-align: left; max-width: 720px; }
-.bk-save .bk-ctas { justify-content: flex-start; }
-.bk-band { padding: 44px 0; }
-.bk-card { border-radius: 22px; }
-.bk-floater { left: max(4%, calc(50% - 520px)); }
-.bk-moon { right: max(6%, calc(50% - 500px)); }
-.bk-stroller { right: max(3%, calc(50% - 540px)); width: min(440px, 42%); }
-/* Softer cards below the hero, to match the review cards */
-.bk-card { border: 1px solid #f0d9c8; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); text-align: left; }
-.bk-save, .bk-save-done { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .10); border-radius: 22px; }
-.bk-cal { border: 2px solid #0b1c5c; box-shadow: 0 8px 24px rgba(11, 28, 92, .08); }
+.bk-reviews { background: #fff8ee; border-bottom: 1px solid #f0e2cc; padding: 18px 0 14px; }
+.bk-rev-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; -webkit-overflow-scrolling: touch; }
+.bk-rev { flex: 0 0 300px; scroll-snap-align: start; margin: 0; background: #fff; border: 2px solid #2a1240; border-radius: 16px; padding: 14px 16px; box-shadow: 3px 3px 0 #2a1240; }
+.bk-rev-stars { color: #f5a300; letter-spacing: 1px; font-size: 1rem; }
+.bk-rev blockquote { margin: 6px 0 8px; font-size: .95rem; line-height: 1.45; color: #2b2b38; }
+.bk-rev figcaption { font-weight: 800; font-size: .88rem; color: #2a1240; }
+.bk-rev-more { margin: 4px 0 0; font-size: .92rem; font-weight: 700; }
+.bk-rev-more a { color: #2a1240; }
 /* The sticker landing page has its own booking buttons and calendar, so the site-wide
    bottom bar (Call or text / Book a notary) is hidden here. It was covering the calendar on phones. */
 body:has(.bk) .sticky-book { display: none; }
+@media (max-width: 899px) { body:has(.bk) .to-top { bottom: calc(24px + env(safe-area-inset-bottom)); } }

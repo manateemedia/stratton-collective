@@ -1,7 +1,0 @@
-import runpy, pathlib
-g = runpy.run_path('make4.py'); R = pathlib.Path('/home/claude/gnv')
-T, lg, P = g['T'], g['lg'], g['P']; NAVY, MIST, PS, CAS = g['NAVY'], g['MIST'], g['PS'], g['CAS']
-q = "Professional, efficient, dependable service! I found it very convenient to notarise documents from home, within minutes. The online notary public was courteous and the manager of Stratton also followed up with a lovely email. Very pleased with my experience and would highly recommend Stratton Collective if you need a fast, reliable notary with excellent customer service without having to leave your living room."
-b = f'<div style="{P}background:{MIST}">' + T(40,40,520,'★★★★★',PS,34,'#e3be6a',extra='letter-spacing:6px') + T(40,88,520,'5 stars on Google',PS,19,NAVY,extra='font-weight:700') + f'<div style="position:absolute;left:44px;top:122px;width:512px;height:290px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:{CAS};font-size:20.5px;line-height:1.4;color:{NAVY}">“{q}”</div>' + T(40,420,520,'Hana R., Google review',PS,19,'#5d6275',extra='font-weight:600') + lg(262,450,76) + f'<div style="position:absolute;left:0;top:528px;width:600px;height:72px;background:{NAVY}"></div>' + T(0,552,600,'strattoncollective.org &nbsp;·&nbsp; (352) 443-6272',PS,19,'#fff',extra='font-weight:600') + '</div>'
-css = (R/'posts.html').read_text().split('<style>')[1].split('body{')[0]
-(R/'posts4.html').write_text(f'<!doctype html><meta charset="utf-8"><style>{css}body{{margin:0}}.s{{width:600px;height:600px}}</style><div class="s">{b}</div>')

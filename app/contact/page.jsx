@@ -3,8 +3,8 @@ import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "Contact a Gainesville Notary | Call or Text (352) 443-6272",
-  description: "Call or text (352) 443-6272 or email us. Open 7 days, 6am to 10pm. Book a mobile or online notary in Gainesville, FL.",
+  title: "Contact an Austin Notary | Call or Text (352) 443-6272",
+  description: "Call or text (352) 443-6272 or email us. Open 7 days, 6am to 10pm. Book a mobile or online notary in Austin, TX.",
   alternates: { canonical: "/contact" },
 };
 
@@ -30,7 +30,7 @@ export default function Page() {
           </div>
           <div className="card-plain">
             <h3>Book online</h3>
-            <p>{SITE.hoursText}. Based in Gainesville, FL, serving Alachua County in person and anywhere online.</p>
+            <p>{SITE.hoursText}. Based in Austin, TX, serving the Austin metro in person and anywhere online.</p>
             <div className="cta-row">
               <a className="btn btn-ink" href={SITE.bookMobile}>Mobile</a>
               <a className="btn btn-line" href={SITE.bookOnline}>Online</a>

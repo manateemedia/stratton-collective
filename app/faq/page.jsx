@@ -3,8 +3,8 @@ import { IMG } from "@/lib/images";
 import { GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
-  title: "Notary Questions Answered | Gainesville Mobile Notary FAQ",
-  description: "Answers to common notary questions in Gainesville: ID, witnesses, hospital visits, online notarization, pricing, apostilles and what a notary can and cannot do.",
+  title: "Notary Questions Answered | Austin Mobile Notary FAQ",
+  description: "Answers to common notary questions in Austin: ID, witnesses, hospital visits, online notarization, pricing, apostilles and what a notary can and cannot do.",
   alternates: { canonical: "/faq" },
 };
 
@@ -23,7 +23,7 @@ const groups = [
     ["Can you notarize for a family member?", "We can notarize for anyone who is not related to us and who can show ID and understand the document."],
   ]],
   ["What a notary does", [
-    ["Can a notary give legal advice?", "No. A Florida notary who is not an attorney cannot give legal advice, draft documents or choose forms."],
+    ["Can a notary give legal advice?", "No. A Texas notary who is not an attorney cannot give legal advice, draft documents or choose forms."],
     ["What is the difference between an acknowledgment and a jurat?", "An acknowledgment confirms you signed willingly. A jurat means you swear or affirm the contents are true. Your document usually tells you which one it needs."],
     ["Can you notarize a document in another language?", "Yes, if the notarial certificate is in English and we can communicate directly with you."],
   ]],

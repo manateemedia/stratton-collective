@@ -3,7 +3,7 @@ import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/enterprise";
 import { TOWNS } from "@/lib/towns";
 import { SERVICES } from "@/lib/services";
-import { PLACE_HUBS, HOSPITALS, JAILS } from "@/lib/places";
+import { PLACE_HUBS, HOSPITALS, JAILS, AUSTIN_SPOTS } from "@/lib/places";
 import { IMG, img, srcSet } from "@/lib/images";
 import MobileMenu from "@/components/MobileMenu";
 import ReviewCarousel from "@/components/ReviewCarousel";
@@ -30,23 +30,23 @@ export function Photo({ image, ratio = 0.66, sizes = "(max-width: 900px) 100vw, 
   );
 }
 
-// The notary seal: the one decorative signature of the site.
+// The ATX Notary mark: a round stamp with a Texas star. Decorative logo only, not an official notary seal.
+export const STAR = "M100,62 L108.9,89.3 L137.6,89.3 L114.4,106.2 L123.3,133.5 L100,116.6 L76.7,133.5 L85.6,106.2 L62.4,89.3 L91.1,89.3 Z";
 export function Seal({ size = 168, className = "" }) {
-  const ring = "STRATTON COLLECTIVE ✦ NOTARY PUBLIC ✦ STATE OF FLORIDA ✦ ";
+  const ring = "THE ATX NOTARY ✦ AUSTIN, TEXAS ✦ ";
   return (
-    <svg className={`seal ${className}`} width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Stratton Collective notary seal">
+    <svg className={`seal ${className}`} width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="The ATX Notary logo">
       <defs>
         <path id="sealRing" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
       </defs>
       <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="3" />
       <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
       <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text fontSize="13.2" letterSpacing="2.2" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
-        <textPath href="#sealRing">{ring}</textPath>
+      <text fontSize="15" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
+        <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
       </text>
-      <text x="100" y="92" textAnchor="middle" fontFamily="var(--serif)" fontSize="30" fill="currentColor">5.0</text>
-      <text x="100" y="112" textAnchor="middle" fontSize="13" fill="currentColor" letterSpacing="3">★★★★★</text>
-      <text x="100" y="130" textAnchor="middle" fontFamily="var(--sans)" fontSize="10.5" fill="currentColor" fontWeight="600">{SITE.reviewCount} Google reviews</text>
+      <path d={STAR} transform="translate(0,-18)" fill="currentColor" />
+      <text x="100" y="149" textAnchor="middle" fontFamily="var(--serif)" fontSize="26" fontWeight="700" letterSpacing="3" fill="currentColor">ATX</text>
     </svg>
   );
 }
@@ -55,11 +55,11 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap nav">
-        <Link href="/" className="brand" aria-label="Stratton Collective home">
-          <img src="/stratton-collective-logo.png" width={54} height={54} alt="" className="brand-logo" />
+        <Link href="/" className="brand" aria-label="The ATX Notary home">
+          <Seal size={44} className="brand-seal" />
           <span className="brand-text">
-            Stratton Collective
-            <small>Mobile and online notary, Gainesville FL</small>
+            The ATX Notary
+            <small>Mobile and online notary, Austin TX</small>
           </span>
         </Link>
         <nav className="links" aria-label="Main">
@@ -93,9 +93,10 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <img src="/stratton-collective-logo.png" width={128} height={127} alt="Stratton Collective logo" className="footer-logo" loading="lazy" />
-          <p className="footer-name">Stratton Collective</p>
-          <p>Mobile and online notary in Gainesville, Florida. Commissioned Florida notary, remote online notary and certified loan signing agent.</p>
+          <Seal size={96} className="footer-seal" />
+          <p className="footer-name">The ATX Notary</p>
+          <p>Mobile and online notary in Austin, Texas. Texas notary public and online notary, bonded and insured. Certified loan signing agent.</p>
+          <p className="small">{SITE.commissionText}</p>
           <p>
             <a href={SITE.phoneHref}>{SITE.phone}</a> (call or text)
             <br />
@@ -110,7 +111,6 @@ export function Footer() {
             {SERVICES.map((s) => (
               <li key={s.slug}><Link href={`/${s.slug}`}>{s.short}</Link></li>
             ))}
-            <li><Link href="/uf-employees">UF employee forms</Link></li>
           </ul>
         </div>
         <div>
@@ -129,23 +129,32 @@ export function Footer() {
         </div>
         <div>
           <p className="footer-h">Company</p>
-          <ul>
+          <ul className="footer-gap">
             <li><Link href="/about">About us</Link></li>
+            <li><Link href="/guides">Texas notary guides</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
             <li><Link href="/business-rates">Law firm and business rates</Link></li>
             <li><Link href="/reviews">Reviews</Link></li>
-            <li><Link href="/guides">Notary guides</Link></li>
             <li><Link href="/faq">Questions</Link></li>
             <li><Link href="/what-is-a-notary-how-does-an-online-notary-work">How notarization works</Link></li>
             <li><Link href="/contact">Contact</Link></li>
-            <li><a href={SITE.googleWriteReview}>Leave a Google review</a></li>
           </ul>
+          {SITE.profiles.length > 0 && (
+            <>
+              <p className="footer-h">Find us on</p>
+              <ul>
+                {SITE.profiles.map((p) => (
+                  <li key={p.url}><a href={p.url} target="_blank" rel="noopener">{p.name}</a></li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
       <div className="wrap footer-legal">
-        <p>© {new Date().getFullYear()} Stratton Collective, Gainesville, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
+        <p>© {new Date().getFullYear()} The ATX Notary, Austin, Texas. I am not an attorney licensed to practice law in Texas and may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
   );
@@ -180,7 +189,7 @@ export function Icon({ name, size = 18 }) {
 export function PhoneIcon() { return <Icon name="phone" size={18} />; }
 
 export function Facts({ light = false }) {
-  const items = [["clock", "7 days, 6am to 10pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Florida commissioned"]];
+  const items = [["clock", "7 days, 6am to 10pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Texas commissioned, bonded"]];
   return (
     <ul className={`facts ${light ? "facts-light" : ""}`}>
       {items.map(([i, t]) => <li key={t}><Icon name={i} size={17} />{t}</li>)}
@@ -189,14 +198,14 @@ export function Facts({ light = false }) {
 }
 
 const NEEDS = [
-  ["Power of attorney", "/power-of-attorney-in-florida", IMG.holdingHands],
-  ["Someone is in the hospital", "/hospital-notary-gainesville", IMG.hospitalRoom],
-  ["Nursing home or hospice", "/nursing-home-notary-gainesville", IMG.seniorCouple],
-  ["Home sale or deed", "/real-estate", IMG.houseKeys],
-  ["Will or trust", "/will-and-estate-notary", IMG.lastWill],
-  ["Divorce papers", "/divorce-documents-notary", IMG.reviewingDocs],
-  ["Apostille for overseas", "/apostille", IMG.passport],
-  ["Jail or prison visit", "/jail-notary-gainesville", IMG.courthouse],
+  ["Power of attorney", "/power-of-attorney-notary-austin", IMG.holdingHands],
+  ["Someone is in the hospital", "/hospital-notary-austin", IMG.hospitalRoom],
+  ["Nursing home or hospice", "/nursing-home-notary-austin", IMG.seniorCouple],
+  ["Home sale or deed", "/deed-notary-austin", IMG.houseKeys],
+  ["Will or trust", "/will-and-estate-notary-austin", IMG.lastWill],
+  ["Medical power of attorney", "/medical-power-of-attorney-notary-austin", IMG.reviewingDocs],
+  ["Apostille for overseas", "/apostille-austin", IMG.passport],
+  ["Jail or prison visit", "/jail-notary-austin", IMG.courthouse],
   ["Something else", "/contact", IMG.paperStack],
 ];
 
@@ -207,20 +216,20 @@ export function HomeHero() {
       <div className="home-hero-bg"><Photo image={IMG.twoWomenSigning} ratio={0.5} priority sizes="100vw" /></div>
       <div className="hh-photo">
         <Photo image={IMG.twoWomenSigning} ratio={0.62} priority sizes="100vw" />
-        <a href={SITE.googleReviews} className="hh-seal" aria-label={`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}><Seal size={104} /></a>
+        <span className="hh-seal"><Seal size={104} /></span>
       </div>
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
           <h1>Notarized today, at your door.</h1>
-          <p className="lead">Home, office, hospital bed or jail, anywhere in Alachua County. Or online from your phone in about 15 minutes, starting at $50.</p>
+          <p className="lead">Home, office, hospital bed or jail, anywhere in the Austin area. Or online from your phone in about 15 minutes, starting at $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>
           </div>
-          <a className="hero-rating" href={SITE.googleReviews}>
+          <p className="hero-rating">
             <span className="stars" aria-hidden>★★★★★</span>
-            <span><strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews</span>
-          </a>
+            <span><strong>Texas commissioned</strong> notary, bonded and insured</span>
+          </p>
           <p className="hero-note">{GUARANTEE.short} Open 7 days, 6am to 10pm. Emergency visits within the hour.</p>
         </div>
         <div className="needs-card">
@@ -247,7 +256,7 @@ export function HomeHero() {
 export function ThatEasy() {
   const cards = [
     { kind: "In person", title: "We come to you", image: IMG.stampOnDoc, steps: ["Pick a day and time", "Give us the address", "Tell us what you're signing"], promise: "One of our notaries shows up with the stamp, a printer and witnesses if you need them.", href: SITE.bookMobile, cta: "Book a mobile notary" },
-    { kind: "Online", title: "Sign from anywhere", image: IMG.videoCall, steps: ["Pick a time", "Upload your PDF", "Open the video link"], promise: "A Florida online notary is waiting on the call at your time. Done in minutes.", href: SITE.bookOnline, cta: "Book an online notary" },
+    { kind: "Online", title: "Sign from anywhere", image: IMG.videoCall, steps: ["Pick a time", "Upload your PDF", "Open the video link"], promise: "A Texas online notary is waiting on the call at your time. Done in minutes.", href: SITE.bookOnline, cta: "Book an online notary" },
   ];
   return (
     <section className="easy">
@@ -287,7 +296,7 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", showBook 
         </div>
         <div className="hero-media">
           <Photo image={image} ratio={1.25} priority sizes="(max-width: 900px) 100vw, 46vw" />
-          <a href={SITE.googleReviews} className="hero-seal-link" aria-label={`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}>
+          <a href="/about" className="hero-seal-link" aria-label="About The ATX Notary">
             <Seal size={150} className="hero-seal" />
           </a>
         </div>
@@ -316,7 +325,7 @@ export function DocTiles({ title = "What are you signing?", limit }) {
     <section className="band">
       <div className="wrap">
         <h2>{title}</h2>
-        <p className="muted section-lead">Pick your document for what Florida requires, what to bring and how fast we can come.</p>
+        <p className="muted section-lead">Pick your document for what Texas requires, what to bring and how fast we can come.</p>
         <div className="tiles">
           {list.map((s) => (
             <Link key={s.slug} href={`/${s.slug}`} className="tile">
@@ -324,10 +333,6 @@ export function DocTiles({ title = "What are you signing?", limit }) {
               <span className="tile-label">{s.short}</span>
             </Link>
           ))}
-          <Link href="/uf-employees" className="tile">
-            <Photo image={IMG.centuryTower} ratio={0.7} sizes="(max-width: 700px) 50vw, 25vw" />
-            <span className="tile-label">UF employee forms</span>
-          </Link>
           <Link href="/contact" className="tile tile-text">
             <span className="tile-text-h">Other document</span>
             <span>Don't see yours? Call or text and tell us what you have. If it needs a notary, we can do it.</span>
@@ -338,19 +343,42 @@ export function DocTiles({ title = "What are you signing?", limit }) {
   );
 }
 
-export function PlaceTiles({ title = "Where should we meet you?", lead = "Your home, your office, a coffee shop or a parking lot. And when someone can't leave, we come to the hospital bed, the care home or the jail visiting room." }) {
+// local: the home page version, with Austin favorites between the everyday places and the hospital, jail and care home tiles.
+export function PlaceTiles({ local = false, title = local ? "Where in Austin should we meet you?" : "Where should we meet you?", lead = local ? "Your porch, your office, or your favorite Austin spot. And when someone can't leave, we come to the hospital bed, the care home or the jail visiting room." : "Your home, your office, a coffee shop or a parking lot. And when someone can't leave, we come to the hospital bed, the care home or the jail visiting room." }) {
+  const hubs = local ? PLACE_HUBS.filter((h) => !["notary-at-coffee-shop", "notary-in-parking-lot"].includes(h.slug)) : PLACE_HUBS;
+  const spots = local ? AUSTIN_SPOTS : [];
+  const Spot = (sp) => sp.image ? (
+    <a key={sp.title} href="#chat" data-cq-open data-cq-kind="mobile" data-cq-place={sp.title} className="tile">
+      <Photo image={sp.image} ratio={0.7} sizes="(max-width: 700px) 50vw, 25vw" />
+      <span className="tile-label">{sp.title}</span>
+    </a>
+  ) : (
+    <a key={sp.title} href="#chat" data-cq-open data-cq-kind="mobile" data-cq-place={sp.title} className="tile tile-text">
+      <span className="tile-text-h">{sp.title}</span>
+      <span>{sp.note}</span>
+    </a>
+  );
   return (
     <section className="band tone-mist">
       <div className="wrap">
         <h2>{title}</h2>
         <p className="muted section-lead">{lead}</p>
         <div className="tiles">
-          {PLACE_HUBS.map((h) => (
+          {hubs.slice(0, 2).map((h) => (
             <Link key={h.slug} href={`/${h.slug}`} className="tile">
               <Photo image={h.image} ratio={0.7} sizes="(max-width: 700px) 100vw, 33vw" />
               <span className="tile-label">{h.title}</span>
             </Link>
           ))}
+          {spots.filter((sp) => sp.image).map(Spot)}
+          {hubs.slice(2).map((h) => (
+            <Link key={h.slug} href={`/${h.slug}`} className="tile">
+              <Photo image={h.image} ratio={0.7} sizes="(max-width: 700px) 100vw, 33vw" />
+              <span className="tile-label">{h.title}</span>
+            </Link>
+          ))}
+          {/* tiles without a photo sit together at the end, next to "Other place" */}
+          {spots.filter((sp) => !sp.image).map(Spot)}
           <Link href="/contact" className="tile tile-text">
             <span className="tile-text-h">Other place</span>
             <span>Church, school, a friend's house, a job site. Tell us where and we'll be there.</span>
@@ -382,16 +410,7 @@ export function Reviews({ count }) {
         <div className="reviews-head">
           <div>
             <h2>What clients say about {SITE.name}</h2>
-            <div className="big-rating">
-              <span className="big-num">{SITE.rating}</span>
-              <span>
-                <span className="stars" aria-hidden>★★★★★</span>
-                <br />
-                <a href={SITE.googleReviews} target="_blank" rel="noopener">{SITE.reviewCount} reviews on Google</a>
-              </span>
-            </div>
           </div>
-          <a className="btn btn-ink" href={SITE.googleWriteReview} target="_blank" rel="noopener">Review us on Google</a>
         </div>
         <ReviewCarousel reviews={list} googleUrl={SITE.googleReviews} />
       </div>
@@ -423,7 +442,7 @@ export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
           <ul>
             {ADDONS.map((a) => <li key={a}>{a}</li>)}
           </ul>
-          <p className="small muted">Florida law caps the notary fee itself at $10 per notarial act; the rest covers travel, time and printing.</p>
+          <p className="small muted">Texas law sets the maximum notary fee for each notarial act (for example, $10 for an acknowledgment, plus up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
           <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
         </div>
       </div>
@@ -508,7 +527,7 @@ export function AreaLinks({ current }) {
       <div className="wrap split">
         <div className="split-media"><Photo image={IMG.paynesPrairie} ratio={0.62} /></div>
         <div className="split-copy">
-          <h2>Mobile notary across Alachua County</h2>
+          <h2>Mobile notary across the Austin area</h2>
           <p>We drive to you in all of these towns, and online notarization works from anywhere.</p>
           <div className="chips">
             {TOWNS.filter((t) => t.slug !== current).map((t) => (

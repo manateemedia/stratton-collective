@@ -4,7 +4,6 @@ import { SITE } from "@/lib/site";
 // Sent twice: when the visitor enters a name and email, and again with every answer just before the
 // calendar shows, so we can follow up even if they never pick a time or pay. Nothing is stored. Uses the same Resend key as the other forms.
 const TO = "info@strattoncollective.org";
-// Gainesville sends from the Austin mail domain until mail.strattoncollective.org is set up in Resend.
 const FROM_DOMAIN = "mail.theatxnotary.com";
 const KIND = { mobile: "In person (mobile)", online: "Online by video" };
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
