@@ -44,7 +44,7 @@ export default function HuntForm() {
         </button>
       ) : (
         <form onSubmit={submit} className="hunt-form">
-          <p className="hunt-h">Sticker Hunt 🎟️</p>
+          <p className="hunt-h">Homosassa Sticker Hunt 🎟️</p>
           <p className="small">Win a free online notary session. Drawing January 2, 2027. Find more of our sticker designs or share your link for extra entries.</p>
           <div className="hunt-grid">
             <label>Email *<input type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></label>

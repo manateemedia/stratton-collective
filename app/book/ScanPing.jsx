@@ -5,7 +5,7 @@ import { useEffect } from "react";
 export default function ScanPing() {
   useEffect(() => {
     try {
-      const key = "atx_scan_ping";
+      const key = "hom_scan_ping";
       const last = Number(localStorage.getItem(key) || 0);
       if (Date.now() - last < 6 * 3600 * 1000) return;
       localStorage.setItem(key, String(Date.now()));

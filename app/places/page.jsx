@@ -3,8 +3,8 @@ import { HOSPITALS, JAILS } from "@/lib/places";
 import { IMG } from "@/lib/images";
 
 export const metadata = {
-  title: "Where We Meet You | Home, Office, Hospital and Jail Notary Austin",
-  description: "A mobile notary meets you at your home, office, a coffee shop or parking lot, or at Austin hospitals, jails, nursing homes and hospice. Witnesses available.",
+  title: "Where We Meet You | Home, Office, Hospital and Jail Notary Homosassa",
+  description: "A mobile notary meets you at your home, office, a coffee shop or parking lot, or at Homosassa hospitals, jails, nursing homes and hospice. Witnesses available.",
   alternates: { canonical: "/places" },
 };
 

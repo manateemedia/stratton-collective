@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/site";
 
-// theatxnotary.com/text opens a text message to us. Email apps like Gmail block sms: links,
+// thehomosassanotary.com/text opens a text message to us. Email apps like Gmail block sms: links,
 // so emails link here and this page hands off to the phone's Messages app.
 export const dynamic = "force-static";
 export function GET() {

@@ -22,7 +22,7 @@ export default function SaveInfo({ phone, phoneHref }) {
       <div className="bk-save-done" role="status">
         <p className="bk-save-h">Sent! Check your inbox.</p>
         <p>We emailed our info and a contact card to <b>{f.email}</b>. If you don&apos;t see it, check spam.</p>
-        <a className="bk-btn bk-btn-call" href="/the-atx-notary.vcf">Add us to your contacts</a>
+        <a className="bk-btn bk-btn-call" href="/the-homosassa-notary.vcf">Add us to your contacts</a>
       </div>
     );
   }
@@ -38,7 +38,7 @@ export default function SaveInfo({ phone, phoneHref }) {
       <input className="bk-hp" tabIndex={-1} aria-hidden="true" autoComplete="new-password" name="zq_hp_field" value={f.zq_hp_field} onChange={set("zq_hp_field")} />
       <div className="bk-ctas">
         <button className="bk-btn bk-btn-main" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Email me the info"}</button>
-        <a className="bk-btn bk-btn-call" href="/the-atx-notary.vcf">Add to contacts</a>
+        <a className="bk-btn bk-btn-call" href="/the-homosassa-notary.vcf">Add to contacts</a>
       </div>
       {state === "error" && <p className="bk-save-err">That didn&apos;t send. Call or text <a href={phoneHref}>{phone}</a> and we&apos;ll help.</p>}
       <p className="small muted">One email with our info, that&apos;s it. No mailing list.</p>

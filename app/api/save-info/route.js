@@ -5,7 +5,7 @@ import { infoEmail, STICKERS } from "@/lib/infoEmail";
 // "Save for later" on the QR sticker page: emails the visitor our info (with a contact card)
 // and tells us a new sticker lead came in. Uses the same Resend key as the firm sign-ups.
 const TO = "info@strattoncollective.org";
-const FROM_DOMAIN = "mail.theatxnotary.com";
+const FROM_DOMAIN = "mail.thehomosassanotary.com";
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -41,16 +41,16 @@ export async function POST(req) {
     reply_to: TO,
     subject: `${SITE.name} info`,
     html,
-    attachments: [{ filename: "the-atx-notary.vcf", content: Buffer.from(vcard()).toString("base64") }],
+    attachments: [{ filename: "the-homosassa-notary.vcf", content: Buffer.from(vcard()).toString("base64") }],
   });
 
   const rows = [["Email", email], ["Name", name], ["Phone", phone], ["Needs", need], ["Sticker scanned", sticker ? STICKERS[sticker] : "Unknown (older sticker or typed the link)"], ["Came from", "QR sticker page (/book), Save for later"]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   await send(key, {
-    from: `Sticker leads <signups@${FROM_DOMAIN}>`,
-    to: [TO],
+    from: `Homosassa leads <signups@${FROM_DOMAIN}>`,
+    to: [TO, ...(SITE.leadCopyTo || [])],
     reply_to: email,
-    subject: `${maybeSpam ? "[Possible spam] " : ""}New sticker lead: ${name || email}${need ? ` (${need.slice(0, 40)})` : ""}`,
+    subject: `${maybeSpam ? "[Possible spam] " : ""}New Homosassa lead: ${name || email}${need ? ` (${need.slice(0, 40)})` : ""}`,
     html: `<div style="font-family:Arial,sans-serif;font-size:14px"><p>Someone scanned a sticker and saved your info for later. ${maybeSpam ? "This one looks like a bot, so no email went to them." : "They were emailed your info and contact card."} Reply to reach them, or call or text if they left a number.</p><table>${rows}</table></div>`,
   });
 
