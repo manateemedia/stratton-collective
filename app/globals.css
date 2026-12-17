@@ -185,6 +185,9 @@ p { margin: 0 0 1em; }
 .footer-logo { display: block; width: 128px; height: auto; margin-bottom: 14px; }
 .footer-name { font-family: var(--serif); color: #fff; font-size: 1.35rem; margin-bottom: 6px; }
 .footer-h { color: #fff; font-weight: 700; margin-bottom: 10px; }
+.footer-cities { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); }
+.footer-cities ul { list-style: none; margin: 0; padding: 0; columns: 5 160px; column-gap: 28px; }
+.footer-cities li { margin: 0 0 8px; break-inside: avoid; }
 .footer ul { list-style: none; padding: 0; margin: 0; }
 .footer li { margin-bottom: 7px; }
 .footer-legal { border-top: 1px solid #262c55; margin-top: 40px; padding-top: 20px; font-size: .8rem; color: #8d94b6; }
