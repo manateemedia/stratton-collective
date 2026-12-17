@@ -74,7 +74,7 @@ function tips(d) {
 function faqs(d) {
   const where = d.short;
   return [
-    [`How soon can a notary come to ${where}?`, d.local ? "Most days the same day, and often within a few hours. Call or text for the fastest answer." : "We schedule visits here ahead of time. Call or text and we'll give you the soonest time."],
+    [`How soon can a notary come to ${where}?`, `Same day services are available at ${where}. Call or text and we'll confirm your time.`],
     [`Does ${where} have a notary on staff?`, `Some ${d.hospital ? "hospitals" : "communities"} have an employee who is a notary, but they usually can't notarize personal documents like wills or powers of attorney for ${d.who}s, and they're often not available evenings or weekends. We are independent and come on your schedule.`],
     ["Do you bring witnesses?", VENUE.witnessFaq],
     [`What if the ${d.who} can't sign their name?`, VENUE.cantSign(d.who)],
@@ -113,7 +113,7 @@ export function VenuePage({ v }) {
                 <div><dt>Where</dt><dd>{d.short}</dd></div>
                 <div><dt>Check in</dt><dd>{d.checkin}</dd></div>
                 <div><dt>Witnesses</dt><dd>{VENUE.slipWitness}</dd></div>
-                <div><dt>Soonest</dt><dd>{d.local ? "Often the same day" : "Scheduled ahead"}</dd></div>
+                <div><dt>Timing</dt><dd>Same day services available</dd></div>
                 <div><dt>Visits from</dt><dd>$75</dd></div>
               </dl>
             </div>
