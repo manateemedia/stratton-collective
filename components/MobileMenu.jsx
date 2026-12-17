@@ -8,7 +8,7 @@ const SECTIONS = [
   ["Book", [["Mobile notary", "/mobile-notary"], ["Online notary", "/online-notary"], ["Pricing", "/pricing"], ["Law firm rates", "/business-rates"], ["Pricing menu (PDF)", "/the-atx-notary-pricing-menu.pdf"]]],
   ["Enterprise", [...INDUSTRIES.map((i) => [i.nav, `/${i.slug}`]), ["All enterprise accounts", "/enterprise"]]],
   ["Documents", [["Power of attorney", "/power-of-attorney-notary-austin"], ["Medical directives", "/medical-power-of-attorney-notary-austin"], ["Real estate and loan signings", "/real-estate-loan-signing-austin"], ["Wills and estate", "/will-and-estate-notary-austin"], ["Apostille", "/apostille-austin"], ["All documents", "/services"]]],
-  ["Places", [["Hospitals", "/hospital-notary-austin"], ["Nursing homes", "/nursing-home-notary-austin"], ["Jails and prisons", "/jail-notary-austin"], ["Your home or office", "/places"], ["Service areas", "/service-areas"]]],
+  ["Places", [["Hospitals", "/hospital-notary-austin"], ["Nursing homes", "/nursing-home-notary-austin"], ["Assisted living", "/assisted-living-notary-austin"], ["Jails and prisons", "/jail-notary-austin"], ["Your home or office", "/places"], ["Service areas", "/service-areas"]]],
   ["Learn", [["Guides", "/guides"], ["Reviews", "/reviews"], ["FAQ", "/faq"], ["About", "/about"], ["Contact", "/contact"]]],
 ];
 
