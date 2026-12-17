@@ -12,13 +12,13 @@ export const metadata = {
 // Roles from team-roles.md (Nicolette, Dec 11 and 13, 2026). Nicolette is not one of the Florida online notaries.
 // photo: null shows a monogram until a headshot is sent.
 const TEAM = [
-  { name: "Nicolette Stratton", role: "Founder and notary", area: "Gainesville and Alachua County", photo: "/team/nicolette.jpg", bio: "Nicolette founded Stratton Collective and holds notary commissions in Florida and Texas." },
-  { name: "Tara Lindberg", role: "Head notary, Homosassa", area: "Citrus County · Online", photo: "/team/tara.jpg", bio: "Tara is a commissioned Florida notary and a registered Florida online notary. She leads our Homosassa team." },
-  { name: "Ross McWhinney", role: "Florida notary", area: "Citrus County · Online", photo: "/team/ross.jpg", bio: "Ross is a commissioned Florida notary and a registered Florida online notary." },
-  { name: "Chad", role: "Florida notary", area: "Online", photo: "/team/chad.jpg", bio: "Chad is a commissioned Florida notary and a registered Florida online notary." },
-  { name: "Desiree", role: "Florida notary", area: "In person · Online", photo: "/team/desiree-sm.jpg", bio: "Desiree is a commissioned Florida notary and a registered Florida online notary." },
-  { name: "Maria", role: "Florida notary", area: "Online", photo: null, bio: "Maria is a commissioned Florida notary and a registered Florida online notary." },
-  { name: "Christina", role: "Texas online notary", area: "Austin · Online", photo: "/team/christina.jpg", bio: "Christina is a commissioned Texas notary and online notary on our Austin team." },
+  { name: "Nicolette S.", role: "Founder and notary", area: "Gainesville and Alachua County", photo: "/team/nicolette.jpg", bio: "Nicolette founded Stratton Collective and holds notary commissions in Florida and Texas." },
+  { name: "Tara L.", role: "Head notary, Homosassa", area: "Citrus County · Online", photo: "/team/tara.jpg", bio: "Tara is a commissioned Florida notary and a registered Florida online notary. She leads our Homosassa team." },
+  { name: "Ross M.", role: "Florida notary", area: "Citrus County · Online", photo: "/team/ross.jpg", bio: "Ross is a commissioned Florida notary and a registered Florida online notary." },
+  { name: "Chad W.", role: "Florida notary", area: "Online", photo: "/team/chad.jpg", bio: "Chad is a commissioned Florida notary and a registered Florida online notary." },
+  { name: "Desirae B.", role: "Florida notary", area: "In person · Online", photo: "/team/desiree-sm.jpg", bio: "Desirae is a commissioned Florida notary and a registered Florida online notary." },
+  { name: "Maria G.", role: "Florida notary", area: "Online", photo: null, bio: "Maria is a commissioned Florida notary and a registered Florida online notary." },
+  { name: "Christina C.", role: "Texas online notary", area: "Austin · Online", photo: "/team/christina.jpg", bio: "Christina is a commissioned Texas notary and online notary on our Austin team." },
   { name: "Sharon", role: "Online witness and support", area: "All locations", photo: "/team/sharon.jpg", bio: "Sharon serves as the witness on online signings and keeps appointments and paperwork moving." },
 ];
 
