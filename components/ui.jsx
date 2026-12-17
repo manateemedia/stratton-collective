@@ -59,7 +59,7 @@ export function Header() {
           <Seal size={44} className="brand-seal" />
           <span className="brand-text">
             The Homosassa Notary
-            <small>Mobile and online notary, Homosassa FL</small>
+            <small>A Stratton Collective location · Homosassa FL</small>
           </span>
         </Link>
         <nav className="links" aria-label="Main">
@@ -95,7 +95,7 @@ export function Footer() {
         <div>
           <Seal size={96} className="footer-seal" />
           <p className="footer-name">The Homosassa Notary</p>
-          <p>Mobile and online notary in Homosassa, Florida. Part of Stratton Collective. Florida commissioned notaries, bonded and insured.</p>
+          <p>Mobile and online notary in Homosassa, Florida. A Stratton Collective location. Florida commissioned notaries, bonded and insured.</p>
           <p className="small">{SITE.commissionText}</p>
           <p>
             <a href={SITE.phoneHref}>{SITE.phone}</a> (call or text)
@@ -144,7 +144,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-legal">
-        <p>© {new Date().getFullYear()} The Homosassa Notary by Stratton Collective, Homosassa, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
+        <p>© {new Date().getFullYear()} The Homosassa Notary, a <a href="https://strattoncollective.org/locations">Stratton Collective location</a>, Homosassa, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
   );
