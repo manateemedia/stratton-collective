@@ -15,7 +15,7 @@ const faqs = [
   ["Can staff at the community be witnesses?", 'Many communities do not allow it. When a document needs witnesses, like a will, we bring two for $40 each. A Texas medical power of attorney can be signed before a notary instead of witnesses.'],
   ["Can family members sign from out of town?", "Yes. They can sign their own documents online by video while we are with the resident in person."],
   ["Do you work with the community's office?", "Yes. We check in at the front desk, follow visitor rules and plan around meals, activities and medication times. Administrators and social workers can call or text us directly for residents and families."],
-  ["How fast can you come?", "Most days we can be there the same day. Scheduled visits start at $75, same day is $200 flat."],
+  ["How fast can you come?", "Same day services are available. Scheduled visits start at $75, same day is $200 flat."],
 ];
 
 export default function Page() {
