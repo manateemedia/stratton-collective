@@ -142,7 +142,7 @@ export function ValueStack({ tone = "", only, title = "Everything you get with e
       <section className={`band vk ${tone}`} id="included">
         <div className="wrap vk-split">
           <div className="vk-media">
-            <Photo image={c.photo} ratio={1.18} sizes="(max-width: 900px) 100vw, 42vw" />
+            <Photo image={c.photo} ratio={0.92} sizes="(max-width: 900px) 100vw, 42vw" />
             <Seal seal={c.seal} />
           </div>
           <div className="vk-body">
