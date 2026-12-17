@@ -19,7 +19,7 @@ const TEAM = [
   { name: "Desirae B.", role: "Florida notary", area: "In person · Online", photo: "/team/desiree-sm.jpg", bio: "Desirae is a commissioned Florida notary and a registered Florida online notary." },
   { name: "Maria G.", role: "Florida notary", area: "Online", photo: null, bio: "Maria is a commissioned Florida notary and a registered Florida online notary." },
   { name: "Christina C.", role: "Texas online notary", area: "Austin · Online", photo: "/team/christina.jpg", bio: "Christina is a commissioned Texas notary and online notary on our Austin team." },
-  { name: "Sharon", role: "Online witness and support", area: "All locations", photo: "/team/sharon.jpg", bio: "Sharon serves as the witness on online signings and keeps appointments and paperwork moving." },
+  { name: "Sharon B.", role: "Online witness and support", area: "All locations", photo: "/team/sharon.jpg", bio: "Sharon serves as the witness on online signings and keeps appointments and paperwork moving." },
 ];
 
 export default function Page() {
