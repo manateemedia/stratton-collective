@@ -1,20 +1,23 @@
 import "./globals.css";
+import Analytics from "@/components/Analytics";
 import { SITE, PRICING } from "@/lib/site";
 import { TOWNS } from "@/lib/towns";
 import { Header, Footer, StickyBook, JsonLd } from "@/components/ui";
 import BackToTop from "@/components/BackToTop";
 import ChatQuiz from "@/components/ChatQuiz";
 import { IMG, img } from "@/lib/images";
+import PostPing from "@/components/PostPing";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Mobile Notary Homosassa FL | Same Day | The Homosassa Notary",
-    template: "%s | The Homosassa Notary",
+    default: "Mobile Notary Gainesville FL | Same Day | Stratton Collective",
+    template: "%s | Stratton Collective",
   },
   description:
-    "Same day mobile and online notary in Homosassa, FL. We come to your home, office or hospital room. Florida commissioned, bonded and insured. Call (352) 443-6272.",
-  openGraph: { siteName: SITE.name, type: "website", locale: "en_US", images: ["/og.png?v=manatee"] },
+    `Same day mobile and online notary in Gainesville, FL. We come to your home, office or hospital room. 5.0 stars from ${SITE.reviewCount} Google reviews. Call (352) 443-6272.`,
+  applicationName: SITE.name,
+  openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
 };
@@ -31,15 +34,14 @@ const business = {
   telephone: "+1-352-443-6272",
   email: SITE.email,
   priceRange: "$75-$275",
-  image: `${SITE.url}/homosassa-notary-logo-wide.png`,
+  image: `${SITE.url}/og.png`,
+  logo: `${SITE.url}/stratton-collective-logo.png`,
   address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postalCode, addressCountry: "US" },
-  geo: { "@type": "GeoCoordinates", latitude: 28.7997, longitude: -82.5762 },
-  logo: `${SITE.url}/homosassa-notary-logo-square.png`,
+  geo: { "@type": "GeoCoordinates", latitude: 29.6516, longitude: -82.3248 },
   openingHours: SITE.hoursSchema,
   areaServed: [
     ...TOWNS.map((t) => ({ "@type": "City", name: `${t.name}, FL` })),
-    { "@type": "AdministrativeArea", name: "Citrus County, FL" },
-    { "@type": "AdministrativeArea", name: "Hernando County, FL" },
+    { "@type": "AdministrativeArea", name: "Alachua County, FL" },
     { "@type": "State", name: "Florida" },
   ],
   makesOffer: [
@@ -51,6 +53,16 @@ const business = {
   ].map((n) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n } })),
   aggregateRating: undefined,
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  name: SITE.name,
+  alternateName: [SITE.legalName].filter((n) => n && n !== SITE.name),
+  url: `${SITE.url}/`,
+  publisher: { "@id": `${SITE.url}/#business` },
 };
 
 export default function RootLayout({ children }) {
@@ -68,12 +80,15 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
+        <PostPing />
         <main id="main">{children}</main>
         <Footer />
         <StickyBook />
         <BackToTop />
         <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, slots: SITE.chatSlots || {}, tz: SITE.chatTimeZone, team: SITE.chatTeam, prices: PRICING.map(({ name, when, price }) => ({ name, when, price })), onlinePrice: SITE.onlinePrice, rating: SITE.rating, reviews: SITE.reviewCount, witness: SITE.witnessPrice, region: SITE.region, email: SITE.email, photos: { mobile: img(IMG.livingRoom, 500, 560), online: img(IMG.videoCall, 500, 560) } }} />
         <JsonLd data={business} />
+        <JsonLd data={website} />
+        <Analytics />
       </body>
     </html>
   );

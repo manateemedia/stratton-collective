@@ -5,7 +5,7 @@ import { useState } from "react";
 export default function BookingPicker({ mobileUrl, onlineUrl }) {
   const [kind, setKind] = useState("mobile");
   const base = kind === "mobile" ? mobileUrl : onlineUrl;
-  const src = `${base}?embed_domain=thehomosassanotary.com&embed_type=Inline&hide_gdpr_banner=1&primary_color=1a9c94`;
+  const src = `${base}?embed_domain=strattoncollective.org&embed_type=Inline&hide_gdpr_banner=1&primary_color=12308f`;
   return (
     <div className="bk-picker">
       <div className="bk-tabs" role="tablist" aria-label="Appointment type">

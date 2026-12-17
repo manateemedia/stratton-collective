@@ -2,8 +2,8 @@ import { Hero, DocTiles, PlaceTiles, CtaBand, Breadcrumbs, Faq } from "@/compone
 import { IMG } from "@/lib/images";
 
 export const metadata = {
-  title: "Documents We Notarize in Homosassa | Notary Services",
-  description: "Powers of attorney, deeds, wills, medical directives, apostilles, travel consent letters, loan signings and more. Mobile and online in Homosassa.",
+  title: "Documents We Notarize in Gainesville | Notary Services",
+  description: "Powers of attorney, deeds, wills, healthcare directives, apostilles, VIN verifications, travel consent letters, loan signings and more. Mobile and online in Gainesville.",
   alternates: { canonical: "/services" },
 };
 
@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Documents", path: "/services" }]} />
-      <Hero kicker="Notary services" title="Every document, done right the first time" lead="From a single affidavit to a full closing package, we know what Florida requires for each document and bring witnesses when you need them." image={IMG.sealedSignatures} />
+      <Hero kicker="Notary services" title="Every document, done right the first time" lead="From a single affidavit to a full closing package, we know what Florida requires for each document and bring the witnesses when you need them." image={IMG.sealedSignatures} />
       <DocTiles title="Choose your document" />
       <PlaceTiles />
       <Faq items={[

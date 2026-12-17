@@ -30,23 +30,23 @@ export function Photo({ image, ratio = 0.66, sizes = "(max-width: 900px) 100vw, 
   );
 }
 
-// The Homosassa Notary mark: a round stamp with a manatee over spring water. Decorative logo only, not an official notary seal.
-export const MANATEE = "M57,91 C59,86 64,84 70,84 C80,79 94,77 107,79 C119,81 127,87 134,93 C137,95 139,95 142,93 C147,89 153,86 159,86 C167,86 170,95 166,102 C162,109 151,108 142,103 C135,109 123,115 106,116 C90,117 76,114 68,110 C64,109 61,108 58,107 C53,106 51,101 52,97 C53,94 55,92 57,91 Z";
-export const MANATEE_FLIPPER = "M79,110 C76,119 80,126 87,124 C90,119 89,113 87,110 Z";
+// The notary seal: the one decorative signature of the site.
 export function Seal({ size = 168, className = "" }) {
-  const ring = "THE HOMOSASSA NOTARY \u2726 HOMOSASSA, FLORIDA \u2726 ";
+  const ring = "STRATTON COLLECTIVE ✦ NOTARY PUBLIC ✦ STATE OF FLORIDA ✦ ";
   return (
-    <svg className={`seal ${className}`} width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="The Homosassa Notary logo">
+    <svg className={`seal ${className}`} width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Stratton Collective notary seal">
       <defs>
         <path id="sealRing" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
       </defs>
       <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="3" />
-      <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text fontSize="13.2" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
-        <textPath href="#sealRing" textLength="458" lengthAdjust="spacing">{ring}</textPath>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
+      <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text fontSize="13.2" letterSpacing="2.2" fill="currentColor" fontFamily="var(--sans)" fontWeight="700">
+        <textPath href="#sealRing">{ring}</textPath>
       </text>
-      <circle cx="100" cy="100" r="59" fill="#e2f4f1" />
-      <image href="/manatee-notary.png" x="58.14" y="53.43" width="91.14" height="92.53" />
+      <text x="100" y="92" textAnchor="middle" fontFamily="var(--serif)" fontSize="30" fill="currentColor">5.0</text>
+      <text x="100" y="112" textAnchor="middle" fontSize="13" fill="currentColor" letterSpacing="3">★★★★★</text>
+      <text x="100" y="130" textAnchor="middle" fontFamily="var(--sans)" fontSize="10.5" fill="currentColor" fontWeight="600">{SITE.reviewCount} Google reviews</text>
     </svg>
   );
 }
@@ -55,11 +55,11 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap nav">
-        <Link href="/" className="brand" aria-label="The Homosassa Notary home">
-          <Seal size={44} className="brand-seal" />
+        <Link href="/" className="brand" aria-label="Stratton Collective home">
+          <img src="/stratton-collective-logo.png" width={54} height={54} alt="" className="brand-logo" />
           <span className="brand-text">
-            The Homosassa Notary
-            <small>Mobile and online notary, Homosassa FL</small>
+            Stratton Collective
+            <small>Mobile and online notary, Gainesville FL</small>
           </span>
         </Link>
         <nav className="links" aria-label="Main">
@@ -93,10 +93,9 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <Seal size={96} className="footer-seal" />
-          <p className="footer-name">The Homosassa Notary</p>
-          <p>Mobile and online notary in Homosassa, Florida. Part of Stratton Collective. Florida commissioned notaries, bonded and insured.</p>
-          <p className="small">{SITE.commissionText}</p>
+          <img src="/stratton-collective-logo.png" width={128} height={127} alt="Stratton Collective logo" className="footer-logo" loading="lazy" />
+          <p className="footer-name">Stratton Collective</p>
+          <p>Mobile and online notary in Gainesville, Florida. Commissioned Florida notary, remote online notary and certified loan signing agent.</p>
           <p>
             <a href={SITE.phoneHref}>{SITE.phone}</a> (call or text)
             <br />
@@ -111,6 +110,7 @@ export function Footer() {
             {SERVICES.map((s) => (
               <li key={s.slug}><Link href={`/${s.slug}`}>{s.short}</Link></li>
             ))}
+            <li><Link href="/uf-employees">UF employee forms</Link></li>
           </ul>
         </div>
         <div>
@@ -131,20 +131,21 @@ export function Footer() {
           <p className="footer-h">Company</p>
           <ul>
             <li><Link href="/about">About us</Link></li>
-            <li><Link href="/guides">Florida notary guides</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
             <li><Link href="/business-rates">Law firm and business rates</Link></li>
             <li><Link href="/reviews">Reviews</Link></li>
+            <li><Link href="/guides">Notary guides</Link></li>
             <li><Link href="/faq">Questions</Link></li>
             <li><Link href="/what-is-a-notary-how-does-an-online-notary-work">How notarization works</Link></li>
             <li><Link href="/contact">Contact</Link></li>
+            <li><a href={SITE.googleWriteReview}>Leave a Google review</a></li>
           </ul>
         </div>
       </div>
       <div className="wrap footer-legal">
-        <p>© {new Date().getFullYear()} The Homosassa Notary by Stratton Collective, Homosassa, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
+        <p>© {new Date().getFullYear()} Stratton Collective, Gainesville, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
   );
@@ -179,7 +180,7 @@ export function Icon({ name, size = 18 }) {
 export function PhoneIcon() { return <Icon name="phone" size={18} />; }
 
 export function Facts({ light = false }) {
-  const items = [["clock", "7 days, 6am to 10pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Florida commissioned, bonded"]];
+  const items = [["clock", "7 days, 6am to 10pm"], ["bolt", "Emergency within the hour"], ["people", "Witnesses available"], ["shield", "Florida commissioned"]];
   return (
     <ul className={`facts ${light ? "facts-light" : ""}`}>
       {items.map(([i, t]) => <li key={t}><Icon name={i} size={17} />{t}</li>)}
@@ -189,13 +190,13 @@ export function Facts({ light = false }) {
 
 const NEEDS = [
   ["Power of attorney", "/power-of-attorney-in-florida", IMG.holdingHands],
-  ["Someone is in the hospital", "/hospital-notary-homosassa", IMG.hospitalRoom],
-  ["Nursing home or hospice", "/nursing-home-notary-homosassa", IMG.seniorCouple],
-  ["Home sale or deed", "/quit-claim-deed-notary", IMG.houseKeys],
+  ["Someone is in the hospital", "/hospital-notary-gainesville", IMG.hospitalRoom],
+  ["Nursing home or hospice", "/nursing-home-notary-gainesville", IMG.seniorCouple],
+  ["Home sale or deed", "/real-estate", IMG.houseKeys],
   ["Will or trust", "/will-and-estate-notary", IMG.lastWill],
-  ["Healthcare surrogate or living will", "/healthcare-documents-notary", IMG.reviewingDocs],
+  ["Divorce papers", "/divorce-documents-notary", IMG.reviewingDocs],
   ["Apostille for overseas", "/apostille", IMG.passport],
-  ["Jail or prison visit", "/jail-notary-homosassa", IMG.courthouse],
+  ["Jail or prison visit", "/jail-notary-gainesville", IMG.courthouse],
   ["Something else", "/contact", IMG.paperStack],
 ];
 
@@ -203,23 +204,23 @@ const NEEDS = [
 export function HomeHero() {
   return (
     <section className="home-hero">
-      <div className="home-hero-bg"><Photo image={IMG.manateesSpring} ratio={0.5} priority sizes="100vw" /></div>
+      <div className="home-hero-bg"><Photo image={IMG.twoWomenSigning} ratio={0.5} priority sizes="100vw" /></div>
       <div className="hh-photo">
-        <Photo image={IMG.manateesSpring} ratio={0.62} priority sizes="100vw" />
-        <span className="hh-seal"><Seal size={104} /></span>
+        <Photo image={IMG.twoWomenSigning} ratio={0.62} priority sizes="100vw" />
+        <a href={SITE.googleReviews} className="hh-seal" aria-label={`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}><Seal size={104} /></a>
       </div>
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
           <h1>Notarized today, at your door.</h1>
-          <p className="lead">Home, office, hospital bed or jail, anywhere in Citrus County. Or online from your phone in about 15 minutes, starting at $50.</p>
+          <p className="lead">Home, office, hospital bed or jail, anywhere in Alachua County. Or online from your phone in about 15 minutes, starting at $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>
           </div>
-          <p className="hero-rating">
+          <a className="hero-rating" href={SITE.googleReviews}>
             <span className="stars" aria-hidden>★★★★★</span>
-            <span><strong>Florida commissioned</strong> notary, bonded and insured</span>
-          </p>
+            <span><strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews</span>
+          </a>
           <p className="hero-note">{GUARANTEE.short} Open 7 days, 6am to 10pm. Emergency visits within the hour.</p>
         </div>
         <div className="needs-card">
@@ -286,7 +287,7 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", showBook 
         </div>
         <div className="hero-media">
           <Photo image={image} ratio={1.25} priority sizes="(max-width: 900px) 100vw, 46vw" />
-          <a href="/about" className="hero-seal-link" aria-label="About The Homosassa Notary">
+          <a href={SITE.googleReviews} className="hero-seal-link" aria-label={`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}>
             <Seal size={150} className="hero-seal" />
           </a>
         </div>
@@ -323,6 +324,10 @@ export function DocTiles({ title = "What are you signing?", limit }) {
               <span className="tile-label">{s.short}</span>
             </Link>
           ))}
+          <Link href="/uf-employees" className="tile">
+            <Photo image={IMG.centuryTower} ratio={0.7} sizes="(max-width: 700px) 50vw, 25vw" />
+            <span className="tile-label">UF employee forms</span>
+          </Link>
           <Link href="/contact" className="tile tile-text">
             <span className="tile-text-h">Other document</span>
             <span>Don't see yours? Call or text and tell us what you have. If it needs a notary, we can do it.</span>
@@ -377,7 +382,16 @@ export function Reviews({ count }) {
         <div className="reviews-head">
           <div>
             <h2>What clients say about {SITE.name}</h2>
+            <div className="big-rating">
+              <span className="big-num">{SITE.rating}</span>
+              <span>
+                <span className="stars" aria-hidden>★★★★★</span>
+                <br />
+                <a href={SITE.googleReviews} target="_blank" rel="noopener">{SITE.reviewCount} reviews on Google</a>
+              </span>
+            </div>
           </div>
+          <a className="btn btn-ink" href={SITE.googleWriteReview} target="_blank" rel="noopener">Review us on Google</a>
         </div>
         <ReviewCarousel reviews={list} googleUrl={SITE.googleReviews} />
       </div>
@@ -409,7 +423,7 @@ export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
           <ul>
             {ADDONS.map((a) => <li key={a}>{a}</li>)}
           </ul>
-          <p className="small muted">Florida law sets the maximum notary fee for each notarial act ($10 per act, up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
+          <p className="small muted">Florida law caps the notary fee itself at $10 per notarial act; the rest covers travel, time and printing.</p>
           <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
         </div>
       </div>
@@ -494,7 +508,7 @@ export function AreaLinks({ current }) {
       <div className="wrap split">
         <div className="split-media"><Photo image={IMG.paynesPrairie} ratio={0.62} /></div>
         <div className="split-copy">
-          <h2>Mobile notary across Citrus County</h2>
+          <h2>Mobile notary across Alachua County</h2>
           <p>We drive to you in all of these towns, and online notarization works from anywhere.</p>
           <div className="chips">
             {TOWNS.filter((t) => t.slug !== current).map((t) => (

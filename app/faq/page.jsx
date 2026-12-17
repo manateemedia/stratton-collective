@@ -3,8 +3,8 @@ import { IMG } from "@/lib/images";
 import { GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
-  title: "Notary Questions Answered | Homosassa Mobile Notary FAQ",
-  description: "Answers to common notary questions in Homosassa: ID, witnesses, hospital visits, online notarization, pricing, apostilles and what a notary can and cannot do.",
+  title: "Notary Questions Answered | Gainesville Mobile Notary FAQ",
+  description: "Answers to common notary questions in Gainesville: ID, witnesses, hospital visits, online notarization, pricing, apostilles and what a notary can and cannot do.",
   alternates: { canonical: "/faq" },
 };
 

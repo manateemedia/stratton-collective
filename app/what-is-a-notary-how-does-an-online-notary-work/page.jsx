@@ -16,7 +16,7 @@ export default function Page() {
       <section className="band">
         <div className="wrap prose">
           <h2>What is a notary?</h2>
-          <p>A notary public is an official appointed by the Governor of Florida to help prevent fraud. When you sign in front of a notary, they confirm who you are, make sure you are signing willingly and understand what you are signing, and then add their signature and seal.</p>
+          <p>A notary public is an official commissioned by the State of Florida to help prevent fraud. When you sign in front of a notary, they confirm who you are, make sure you are signing willingly and understand what you are signing, and then add their signature and seal.</p>
           <p>A notary does not check whether your document is legally correct and cannot give legal advice. If you have questions about what a document means or which one you need, talk to an attorney.</p>
           <h2>What to bring to any notary appointment</h2>
           <ul>
@@ -25,7 +25,7 @@ export default function Page() {
             <li>Witnesses, if your document needs them. We can provide them.</li>
           </ul>
           <h2>How does an online notary work?</h2>
-          <p>Florida allows online notarization. Instead of meeting in person, you meet a Florida online notary on a secure video call.</p>
+          <p>Florida allows remote online notarization. Instead of meeting in person, you meet a registered online notary on a secure video call.</p>
           <Steps
             items={[
               ["Book and upload", "Schedule a time and upload your document as a PDF."],

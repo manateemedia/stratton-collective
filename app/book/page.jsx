@@ -1,74 +1,101 @@
-import "@fontsource/shrikhand/400.css";
+import "@fontsource/alfa-slab-one/400.css";
 import "@fontsource/caveat-brush/400.css";
+import "@fontsource/luckiest-guy/400.css";
+import "@fontsource/bungee/400.css";
 import "./book.css";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { HOSPITALS } from "@/lib/places";
 import BookingPicker from "./BookingPicker";
 import SaveInfo from "./SaveInfo";
-import HuntForm from "./HuntForm";
 import ScanPing from "./ScanPing";
 import ReviewStrip, { StarBar } from "./ReviewStrip";
-import { huntOpen } from "@/lib/hunt";
 import { STICKERS } from "@/lib/infoEmail";
-import { MANATEE, MANATEE_FLIPPER } from "@/components/ui";
 
-// Landing page for the QR stickers. Point every printed QR code here, never straight at Calendly,
+// Landing page for the Gainesville QR stickers. Point every printed QR code here, never straight at Calendly,
 // so booking links can change without reprinting. Kept out of the sitemap and search results.
-// Each sticker's QR code adds ?s=postcard, ?s=zone or ?s=manatee; the hero changes to match the sticker,
-// and the code rides along to the Save for later and Sticker Hunt forms so we know which design was scanned.
+// Each sticker's QR code adds ?s=chomp, ?s=swamp or ?s=later; the hero changes to match the sticker,
+// and the code rides along to the Save for later form and the scan alert so we know which design was scanned.
+// Links in social posts add &via=fb so a tap from Facebook is not counted as a scan of a printed sticker.
+// The gators are our own drawings. Do not add University of Florida logos, mascots or slogans.
 export const metadata = {
-  title: "Book a Notary in Homosassa | The No Wait Notary",
-  description: "Book a mobile notary who comes to you, or an online notary by video. Homosassa, 7 days, 6am to 10pm.",
+  title: "Book a Notary in Gainesville | Fastest Stamp in the Swamp",
+  description: "Book a mobile notary who comes to you, or an online notary by video. Gainesville, 7 days, 6am to 10pm.",
   alternates: { canonical: "/book" },
   robots: { index: false, follow: true },
 };
 
-const Manatee = ({ style }) => (
-  <svg viewBox="50 76 122 52" className="bk-manatee" style={style} aria-hidden="true"><path d={MANATEE} /><path d={MANATEE_FLIPPER} /></svg>
+const GATOR_WALK = "M4,50 C28,40 52,38 72,36 L78,29 L84,36 L90,28 L96,35 L102,27 L108,34 L114,27 L120,34 L126,28 L132,34 L140,33 C143,24 153,23 156,31 L176,33 C186,32 196,34 198,39 C198,43 194,46 188,46 L152,49 L148,53 L152,62 L160,62 L160,68 L141,68 L135,55 L101,56 L98,62 L106,62 L106,68 L87,68 L85,55 C60,55 30,55 4,50 Z";
+const Stroller = () => (
+  <svg viewBox="0 20 202 52" className="bk-art bk-stroller" aria-hidden="true">
+    <path d={GATOR_WALK} fill="#3c9a4c" stroke="#1f6b34" strokeWidth="2.2" strokeLinejoin="round" />
+    <circle cx="150" cy="31" r="3" fill="#fff" /><circle cx="150.8" cy="31" r="1.5" fill="#0b1c5c" />
+    <path d="M160,46.5 l2.5,4 l2.5,-4.4 M170,45.8 l2.5,4 l2.5,-4.4 M180,45 l2.5,4 l2.5,-4.4" fill="#fff" stroke="#1f6b34" strokeWidth="1" strokeLinejoin="round" />
+  </svg>
+);
+const Floater = () => (
+  <svg viewBox="24 60 470 68" className="bk-art bk-floater" aria-hidden="true">
+    {[[50, 16], [80, 22], [110, 26], [140, 24], [170, 18]].map(([x, h]) => <path key={x} d={`M${x},118 l13,-${h} l13,${h} Z`} fill="#3c9a4c" stroke="#1f6b34" strokeWidth="4" strokeLinejoin="round" />)}
+    <path d="M30,122 C120,96 190,104 214,104 C220,70 276,66 286,100 L420,108 C426,92 462,90 468,108 C482,110 488,116 488,124 L30,124 Z" fill="#3c9a4c" stroke="#1f6b34" strokeWidth="5" strokeLinejoin="round" />
+    <ellipse cx="250" cy="94" rx="17" ry="14" fill="#ffe45c" /><ellipse cx="252" cy="94" rx="4.5" ry="12" fill="#0b1c5c" />
+    <ellipse cx="446" cy="106" rx="6" ry="4" fill="#1f6b34" />
+  </svg>
+);
+const Teeth = ({ where }) => (
+  <svg className={`bk-art bk-teeth bk-teeth-${where}`} aria-hidden="true">
+    <defs><pattern id={`teeth-${where}`} width="64" height="40" patternUnits="userSpaceOnUse"><path d="M5,0 L32,36 L59,0 Z" fill="#fff" stroke="#0b1c5c" strokeWidth="4" strokeLinejoin="round" /></pattern></defs>
+    <rect width="100%" height="40" fill={`url(#teeth-${where})`} />
+  </svg>
 );
 
-const PALM = "M31,88 C33,60 34,40 30,22 M30,22 C20,12 8,14 2,22 C12,18 22,20 30,24Z M30,22 C40,10 52,12 58,20 C48,17 38,19 30,24Z M30,22 C24,6 14,2 6,4 C16,8 24,14 30,24Z M30,22 C36,6 46,2 54,6 C44,8 36,14 30,24Z M30,22 C22,28 18,38 18,46 C22,36 26,30 31,25Z M30,22 C38,28 44,36 44,46 C40,36 35,30 30,25Z";
-const Palm = ({ style }) => <svg viewBox="0 0 60 90" className="bk-palm" style={style} aria-hidden="true"><path d={PALM} /></svg>;
-
 const HERO = {
-  postcard: { cls: "bk-postcard", kicker: "Greetings from", h1: "Homosassa", lead: "Old Florida charm, no-wait notary. We come to your home, dock or hospital room anywhere in Citrus County, or meet you on video in minutes." },
-  zone: { cls: "bk-zone", kicker: "Manatee zone:", h1: "No Wait Notary", lead: "Mobile and online notary in Homosassa and all of Citrus County. We come to your home, dock or hospital room, or meet you on video in minutes." },
-  manatee: { cls: "bk-heyman", kicker: "Hey Manatee!", h1: "Need a notary?", lead: "Slow swimmers, fast notaries. We come to y'all anywhere in Citrus County, or meet you on video in minutes." },
+  chomp: { cls: "bk-chomp", kicker: "Hey Gainesville, need a notary?", h1: <><span>Chomp.</span> <em>Stamp.</em> <span>Done.</span></>, lead: "Mobile and online notary in Gainesville. We come to your home, office or hospital room, or meet you on video in minutes." },
+  swamp: { cls: "bk-swamp", kicker: "Gainesville, we come to you", h1: <>Fastest stamp <em>in the swamp</em></>, lead: "Mobile and online notary in Gainesville and all of Alachua County. We come to your home, office or hospital room, or meet you on video in minutes." },
+  later: { cls: "bk-later-hero", kicker: "Later, gator?", h1: <>Nope. <em>Notarized today.</em></>, lead: "Snappy service, no bite. We come to you anywhere around Gainesville, or meet you on video in minutes." },
 };
 
 export default async function Page({ searchParams }) {
   const sp = (await searchParams) || {};
-  const s = STICKERS[sp.s] ? sp.s : "zone";
+  const s = STICKERS[sp.s] ? sp.s : "chomp";
   const h = HERO[s];
-  const fast = HOSPITALS.filter((h) => h.withinHour).map((h) => h.short);
+  const body = (
+    <>
+      <StarBar />
+      <p className="bk-kicker">{h.kicker}</p>
+      <h1 className="bk-h1">{h.h1}</h1>
+      <p className="bk-lead">{h.lead}</p>
+      <div className="bk-ctas">
+        <a className="bk-btn bk-btn-main" href="#book">Book a time</a>
+        <a className="bk-btn bk-btn-call" href={SITE.phoneHref}>Call {SITE.phone}</a>
+        <a className="bk-btn bk-btn-text" href={SITE.smsHref}>Text us</a>
+      </div>
+      <p className="bk-later"><a href="#save">Not ready to notarize yet? Save us for later</a></p>
+      <ul className="bk-chips">
+        <li>Open 7 days, 6am to 10pm</li>
+        <li>From $75, we come to you</li>
+        <li>Florida notary public</li>
+        <li>Witnesses available</li>
+      </ul>
+    </>
+  );
   return (
     <div className="bk">
       <ScanPing />
       <section className={`bk-hero ${h.cls}`}>
-        <div className="bk-sun" aria-hidden="true" />
-        {s === "zone" && <div className="bk-sign" aria-hidden="true"><b>MANATEE ZONE</b><span>NO WAKE · NO WAIT</span></div>}
-        {s === "postcard" && <><div className="bk-sunball" aria-hidden="true" />{[[60, 6, 200], [63, 9, 150], [66, 12, 100]].map(([t, r, w], i) => <span key={i} className="bk-glint" aria-hidden="true" style={{ top: `${t}%`, right: `calc(8% + ${150 - w / 2}px)`, width: w }} />)}<Palm style={{ right: "4%", bottom: 0, width: 120 }} /><Palm style={{ right: "18%", bottom: 0, width: 80, transform: "scaleX(-1)" }} /></>}
-        {s === "manatee" && <><img className="bk-mascot" src="/manatee-notary.png" alt="" aria-hidden="true" />{[[14, 30, 18], [22, 70, 12], [9, 110, 10], [30, 40, 8]].map(([r, t, d], i) => <span key={i} className="bk-bubble" style={{ right: `${r}%`, top: t, width: d, height: d }} />)}</>}
-        {s !== "postcard" && <><Manatee style={{ right: s === "manatee" ? "36%" : "8%", bottom: 34, width: s === "manatee" ? 90 : 150 }} /><Manatee style={{ right: "30%", bottom: 12, width: 80, transform: "scaleX(-1)" }} /></>}
-        <div className="wrap bk-hero-in">
-          <StarBar />
-          <p className="bk-kicker">{h.kicker}</p>
-          <h1 className="bk-h1">{h.h1}</h1>
-          <p className="bk-lead">{h.lead}</p>
-          <div className="bk-ctas">
-            <a className="bk-btn bk-btn-main" href="#book">Book a time</a>
-            <a className="bk-btn bk-btn-call" href={SITE.phoneHref}>Call {SITE.phone}</a>
-            <a className="bk-btn bk-btn-text" href={SITE.smsHref}>Text us</a>
+        {s === "swamp" && <><div className="bk-art bk-moon" /><Floater /><div className="bk-art bk-waterline" /></>}
+        {s === "later" && <Stroller />}
+        {s === "chomp" ? (
+          <div className="wrap">
+            <div className="bk-mouth">
+              <div className="bk-art bk-jaw bk-jaw-top" /><Teeth where="top" /><div className="bk-art bk-jaw bk-jaw-bot" /><Teeth where="bot" />
+              <div className="bk-mouth-grid">
+                <div className="bk-hero-in">{body}</div>
+                <img className="bk-mouth-sticker" src="/stickers/chomp-lg.png" alt="" width="340" height="340" />
+              </div>
+            </div>
           </div>
-          <p className="bk-later"><a href="#save">Not ready to notarize yet? Save us for later</a></p>
-          <ul className="bk-chips">
-            <li>Open 7 days, 6am to 10pm</li>
-            <li>From $75, we come to you</li>
-            <li>Florida notary, bonded and insured</li>
-            <li>Witnesses brought along</li>
-          </ul>
-        </div>
+        ) : (
+          <div className="wrap bk-hero-in">{body}</div>
+        )}
       </section>
 
       <ReviewStrip />
@@ -88,9 +115,9 @@ export default async function Page({ searchParams }) {
       <section className="bk-band">
         <div className="wrap bk-cards">
           <div className="bk-card">
-            <p className="bk-card-h">Hospital? Within 1 hour.</p>
-            <p>{fast.join(", ")}. We can be at the bedside within 1 hour.</p>
-            <Link href="/hospital-notary-homosassa">Hospital notary</Link>
+            <p className="bk-card-h">In the hospital?</p>
+            <p>UF Health Shands, HCA Florida North Florida Hospital, the Malcom Randall VA and more. We come to the bedside, same day or emergency.</p>
+            <Link href="/hospital-notary-gainesville">Hospital notary</Link>
           </div>
           <div className="bk-card">
             <p className="bk-card-h">What to have ready</p>
@@ -105,17 +132,9 @@ export default async function Page({ searchParams }) {
         </div>
       </section>
 
-
-      {huntOpen() && (
-        <section className="wrap hunt-wrap" id="win">
-          <HuntForm />
-        </section>
-      )}
-
       <section className="wrap bk-foot">
-        <p className="bk-hand">thanks for scanning! 🌊</p>
-        <p className="small muted">{SITE.commissionText}</p>
-        <Link href="/" className="bk-more">See everything we do at thehomosassanotary.com</Link>
+        <p className="bk-hand">thanks for stopping by! 🐊</p>
+        <Link href="/" className="bk-more">See everything we do at strattoncollective.org</Link>
       </section>
     </div>
   );

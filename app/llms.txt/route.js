@@ -1,9 +1,9 @@
-import { GUIDES } from "@/lib/guides";
 import { SITE, PRICING, ADDONS } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
 import { TOWNS } from "@/lib/towns";
 import { HOSPITALS, JAILS, EVERYDAY } from "@/lib/places";
 import { CARE_FACILITIES } from "@/lib/carehomes";
+import { GUIDES } from "@/lib/guides";
 
 export const dynamic = "force-static";
 
@@ -12,14 +12,14 @@ export function GET() {
   const lines = [
     `# ${SITE.legalName}`,
     "",
-    `> Mobile and online notary based in Homosassa, Florida, part of Stratton Collective (founded by Nicolette Stratton). Head notary ${SITE.notaryName}, a commissioned Florida notary public (Commission ${SITE.notaryId}, bonded and insured), who travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across Citrus County and the Nature Coast, and notarizes online by live video anywhere. Open 7 days, 6am to 10pm.`,
+    `> Mobile and online notary based in Gainesville, Florida. A commissioned Florida notary public, remote online notary and loan signing agent that travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across Alachua County, and notarizes online by live video anywhere. Open 7 days, 6am to 10pm. Rated ${SITE.rating} stars from ${SITE.reviewCount} Google reviews.`,
     "",
     `Phone (call or text): ${SITE.phone}`,
     `Email: ${SITE.email}`,
     `Book a mobile notary: ${SITE.bookMobile}`,
     `Book an online notary: ${SITE.bookOnline}`,
-    "Service area: Homosassa, Crystal River, Inverness, Lecanto, Beverly Hills, Citrus Springs, Hernando and Weeki Wachee (Citrus and Hernando counties). Online notarization anywhere.",
-    "A Florida notary who is not an attorney cannot give legal advice or accept fees for legal advice.",
+    "Service area: Gainesville and all of Alachua County, Florida, plus Lake City and Jacksonville by appointment. Online notarization anywhere.",
+    "A notary is not an attorney and cannot give legal advice or prepare legal documents.",
     "",
     "## Pricing (mobile notary)",
     ...PRICING.map((p) => `- ${p.name} (${p.when}): ${p.price}. ${p.note}`),
@@ -27,7 +27,7 @@ export function GET() {
     "",
     "## Main pages",
     `- [Mobile notary](${u("/mobile-notary")}): how in-person visits work, pricing`,
-    `- [Online notary](${u("/online-notary")}): Florida online notarization by video`,
+    `- [Online notary](${u("/online-notary")}): Florida remote online notarization by video`,
     `- [Pricing](${u("/pricing")})`,
     `- [For law firms and attorneys](${u("/law-firms")}): firms upload documents and client contact info; we contact the client, the client joins online any time 6am to 10pm with no appointment, and completed documents go back to the firm portal and by email`,
     `- [Enterprise accounts](${u("/enterprise")}): the same process and pricing for law firms, title companies, mortgage lenders, car dealerships, construction companies, real estate brokerages, property managers, banks and credit unions, insurance agencies, hospitals and senior living, and HR and staffing companies`,
@@ -42,15 +42,17 @@ export function GET() {
     "",
     "## Documents we notarize",
     ...SERVICES.map((s) => `- [${s.short}](${u("/" + s.slug)}): ${s.description}`),
+    `- [UF employee forms](${u("/uf-employees")}): Florida loyalty oath, domestic partnership affidavits, ORP forms`,
     "",
     "## Where we meet clients",
     ...EVERYDAY.map((e) => `- [${e.short}](${u("/" + e.slug)}): ${e.description}`),
-    `- [Hospitals](${u("/hospital-notary-homosassa")})`,
+    `- [Hospitals](${u("/hospital-notary-gainesville")})`,
     ...HOSPITALS.map((h) => `  - [${h.name}](${u("/" + h.slug)}), ${h.address}`),
     ...CARE_FACILITIES.map((c) => `  - [${c.name}](${u("/" + c.slug)}), ${c.address}`),
-    `- [Jails and prisons](${u("/jail-notary-homosassa")}): $175 per visit`,
+    `- [Jails and prisons](${u("/jail-notary-gainesville")}): $175 per visit`,
     ...JAILS.map((j) => `  - [${j.name}](${u("/" + j.slug)}), ${j.address}`),
-    `- [Nursing homes, assisted living and hospice](${u("/nursing-home-notary-homosassa")})`,
+    `- [Nursing homes, rehab and hospice](${u("/nursing-home-notary-gainesville")})`,
+    `- [Assisted living and memory care](${u("/assisted-living-notary-gainesville")})`,
     "",
     "## Guides (Florida notary rules explained)",
     ...GUIDES.map((g) => `- [${g.title}](${u("/guides/" + g.slug)}): ${g.description}`),

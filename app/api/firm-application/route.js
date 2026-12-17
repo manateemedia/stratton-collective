@@ -2,13 +2,20 @@ import { SITE } from "@/lib/site";
 import { industry } from "@/lib/enterprise";
 
 // Law firm account requests. Emails the details to us and a confirmation to the firm, via Resend.
-// Needs RESEND_API_KEY in Vercel (send-only key for mail.thehomosassanotary.com). Nothing is stored on our servers.
+// Needs RESEND_API_KEY in Vercel (send-only key for mail.theatxnotary.com). Nothing is stored on our servers.
 const TO = "info@strattoncollective.org";
-const FROM_DOMAIN = "mail.thehomosassanotary.com";
+const FROM_DOMAIN = "mail.theatxnotary.com";
 
 const clean = (v, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const list = (v) => (Array.isArray(v) ? v.map((x) => clean(x, 80)).filter(Boolean).slice(0, 20) : []);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Random-letter filler such as "yjdkjTWSsojINscpnZOXWeC": one long word, letters only, with capitals
+// scattered through it. Real names like "McDonald" or "JPMorganChase" have at most two such switches.
+function looksRandom(v) {
+  if (!/^[A-Za-z]{10,}$/.test(v)) return false;
+  return (v.match(/[a-z][A-Z]/g) || []).length >= 3;
+}
 
 async function send(key, body) {
   const r = await fetch("https://api.resend.com/emails", {
@@ -23,8 +30,20 @@ async function send(key, body) {
 export async function POST(req) {
   let d;
   try { d = await req.json(); } catch { return Response.json({ ok: false, error: "bad_request" }, { status: 400 }); }
-  // Honeypot. Browser autofill can fill hidden fields, so we never drop a request: we only flag it.
-  const maybeSpam = !!clean(d.zq_hp_field);
+  // Spam scoring. No single signal drops a request (browser autofill can fill the hidden field, and a
+  // cached page may not send the timer), but two together do. Dropped requests still get an "ok" reply
+  // so the bot does not learn to change tactics.
+  const hp = !!clean(d.zq_hp_field);
+  const ms = Number(d.zq_ms);
+  const tooFast = Number.isFinite(ms) && ms < 4000; // nobody fills this form in under 4 seconds
+  const noTimer = !Number.isFinite(ms);
+  const junkFields = [d.firm, d.name, d.city, d.title, d.besttime, d.notes].filter((v) => looksRandom(clean(v, 200))).length;
+  const score = (hp ? 2 : 0) + (tooFast ? 2 : 0) + (noTimer ? 1 : 0) + (junkFields >= 2 ? 3 : 0);
+  if (score >= 4) {
+    console.log("firm-application: dropped as spam", { hp, tooFast, noTimer, junkFields });
+    return Response.json({ ok: true });
+  }
+  const maybeSpam = score >= 2;
 
   const ind = industry(clean(d.industry, 40)) || industry("law-firms");
   const f = {
@@ -51,7 +70,7 @@ export async function POST(req) {
   const html = `<h2>New ${esc(ind.label)} account request</h2><p>Reply to this email to reach ${esc(f.name)} directly. Promised: first 3 signings free, and a 15 minute setup call (they book it or call or text us; next day at the earliest, same day if they ask).</p><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #ddd"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #ddd">${esc(v)}</td></tr>`).join("")}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
-  const ok = await send(key, { from: `Account signups <signups@${FROM_DOMAIN}>`, to: [TO, ...(SITE.leadCopyTo || [])], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New ${ind.label} account: ${f.firm} (${SITE.name})`, html, text });
+  const ok = await send(key, { from: `Account signups <signups@${FROM_DOMAIN}>`, to: [TO], reply_to: f.email, subject: `${maybeSpam ? "[Possible spam] " : ""}New ${ind.label} account: ${f.firm} (${SITE.name})`, html, text });
   if (!ok) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
 
   if (!maybeSpam) await send(key, {

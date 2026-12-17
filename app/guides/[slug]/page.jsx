@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const g = guideBySlug(slug);
   if (!g) return {};
   return {
-    title: { absolute: `${g.title} | The Homosassa Notary` },
+    title: { absolute: `${g.title} | Stratton Collective` },
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
     openGraph: { type: "article", title: g.title, description: g.description, images: [img(g.image, 1200, 630)] },
@@ -24,9 +24,12 @@ export async function generateMetadata({ params }) {
 const LABELS = Object.fromEntries([
   ...SERVICES.map((s) => [`/${s.slug}`, s.short]),
   ["/pricing", "Pricing"], ["/mobile-notary", "Mobile notary"], ["/online-notary", "Online notary"], ["/faq", "Notary FAQ"],
-  ["/hospital-notary-homosassa", "Hospital notary"], ["/nursing-home-notary-homosassa", "Nursing home notary"], ["/jail-notary-homosassa", "Jail notary"],
-  ["/what-is-a-notary-how-does-an-online-notary-work", "How notarization works"],
-  ["/guides/how-to-notarize-a-power-of-attorney-in-florida", "Power of attorney guide"],
+  ["/uf-employees", "UF employee forms"], ["/hospital-notary-gainesville", "Hospital notary"], ["/nursing-home-notary-gainesville", "Nursing home notary"],
+  ["/jail-notary-gainesville", "Jail notary"], ["/alachua-county-jail-notary", "Alachua County Jail"], ["/florida-state-prison-notary", "State prisons"],
+  ["/notary-in-parking-lot", "Curbside notary"], ["/what-is-a-notary-how-does-an-online-notary-work", "How notarization works"],
+  ["/guides/acknowledgment-vs-jurat-florida", "Acknowledgment vs. jurat guide"],
+  ["/assisted-living-notary-gainesville", "Assisted living notary"], ["/apostille", "Apostille help"],
+  ...GUIDES.map((x) => [`/guides/${x.slug}`, x.title.split(":")[0].replace(/\?$/, "")]),
 ]);
 
 export default async function Page({ params }) {
@@ -55,12 +58,12 @@ export default async function Page({ params }) {
                 {s.ul && <ul>{s.ul.map((li) => <li key={li}>{li}</li>)}</ul>}
               </section>
             ))}
-            <p className="note">This guide is general information, not legal advice. A Florida notary who is not an attorney cannot give legal advice. Laws change, so confirm details with the office receiving your document or a Florida attorney.</p>
+            <p className="note">This guide is general information, not legal advice. A Florida notary who is not an attorney cannot give legal advice. Laws change, so confirm details with the agency receiving your document or a Florida attorney.</p>
           </div>
           <aside className="guide-aside">
             <div className="aside-box">
               <p className="aside-h">Need this notarized?</p>
-              <p className="small">We come to you anywhere in Citrus County, or sign online.</p>
+              <p className="small">We come to you anywhere in Alachua County, or sign online.</p>
               <a className="btn btn-call" href={SITE.phoneHref}>Call or text {SITE.phone}</a>
               <a className="btn btn-line" href="#chat" data-cq-open>Book a notary</a>
             </div>
