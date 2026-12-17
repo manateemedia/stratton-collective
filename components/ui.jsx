@@ -133,6 +133,7 @@ export function Footer() {
           <p className="footer-h">Company</p>
           <ul>
             <li><Link href="/about">About us</Link></li>
+            <li><Link href="/locations">Locations</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/enterprise">Enterprise accounts</Link></li>
             <li><Link href="/law-firms">For law firms</Link></li>
@@ -156,7 +157,7 @@ export function Footer() {
         </ul>
       </div>
       <div className="wrap footer-legal">
-        <p>© {new Date().getFullYear()} Stratton Collective, Gainesville, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
+        <p>© {new Date().getFullYear()} Stratton Collective. Offices in Gainesville and Homosassa, Florida, and Austin, Texas. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
       </div>
     </footer>
   );

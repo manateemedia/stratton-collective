@@ -44,7 +44,7 @@ export function FloridaMap({ county, dot, label, small = false }) {
       ))}
       <g className="fl-home">
         <circle cx={FL_MAP.home[0]} cy={FL_MAP.home[1]} r="9" />
-        <text x={FL_MAP.home[0] + 14} y={FL_MAP.home[1] + 5}>Gainesville HQ</text>
+        <text x={FL_MAP.home[0] + 14} y={FL_MAP.home[1] + 5}>Gainesville office</text>
       </g>
       {dot && (
         <g className="fl-dot">
@@ -329,7 +329,7 @@ export function FloridaHub() {
                   <path d={FL_MAP.paths[k.name]}><title>{k.name} County</title></path>
                 </a>
               ))}
-              <g className="fl-home"><circle cx={FL_MAP.home[0]} cy={FL_MAP.home[1]} r="9" /><text x={FL_MAP.home[0] + 14} y={FL_MAP.home[1] + 5}>Gainesville HQ</text></g>
+              <g className="fl-home"><circle cx={FL_MAP.home[0]} cy={FL_MAP.home[1]} r="9" /><text x={FL_MAP.home[0] + 14} y={FL_MAP.home[1] + 5}>Gainesville office</text></g>
             </svg>
             <figcaption>Tap a county to see the cities, hospitals and details for that area.</figcaption>
           </figure>

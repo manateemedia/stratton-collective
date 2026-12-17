@@ -1,0 +1,15 @@
+.lc-hero { background: linear-gradient(180deg, var(--mist), #fff 85%); padding: 56px 0 28px; }
+.lc-hero h1 { max-width: 16em; }
+.lc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 1000px) { .lc-grid { grid-template-columns: minmax(0, 1fr); } }
+.lc-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.lc-top { padding: 26px 24px 22px; color: #fff; background: var(--ink); }
+.lc-spring .lc-top { background: linear-gradient(135deg, #1d3a5f, #1f8f8a); }
+.lc-sunset .lc-top { background: linear-gradient(135deg, #3b2a5a, #c4572f); }
+.lc-tag { margin: 0 0 8px; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e3be6a; }
+.lc-top h2 { color: #fff; margin: 0 0 4px; font-size: 1.6rem; }
+.lc-city { margin: 0; opacity: .85; }
+.lc-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.lc-body p { margin: 0; line-height: 1.55; }
+.lc-links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.lc-links a:not(.btn) { color: var(--ink); font-weight: 600; }
