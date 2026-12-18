@@ -1,7 +1,7 @@
 # Captions for make11 drafts (Stratton Collective, Dec 17 refill run). Writes captions11.json next to the PNGs.
 # Times are typed into the composer as Central time. 10 AM (enterprise) and 4 PM (photo) are PROPOSED slots for the new 4th and 5th daily posts.
 import json, pathlib, sys
-BLOCK = '\n\nBook a notary now: strattoncollective.org/{link}\n\n352-443-6272\ninfo@strattoncollective.org\nstrattoncollective.org'
+BLOCK = '\n\nBook a notary now: tap Stratton Collective above, then tap Contact Us to book on our website.\n\n352-443-6272\ninfo@strattoncollective.org'  # Dec 17: Meta allows 8 links a month on this page, so no web address in captions; {link} unused
 def tags(town, county): t = town.replace(' ', ''); return f'\n\n#{t}Notary #{t}FL #{county.replace(" ", "")} #MobileNotary'
 C = [
  # 12 PM fun
