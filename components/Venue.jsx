@@ -1,47 +1,55 @@
 import Link from "next/link";
 import "@/app/venue.css";
-import { Photo, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, BookButtons } from "@/components/ui";
+import { Photo, Faq, CtaBand, Breadcrumbs, JsonLd } from "@/components/ui";
+import { HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
+import { Guarantee } from "@/components/Offer";
+import ReviewCarousel from "@/components/ReviewCarousel";
 import { HOSPITALS } from "@/lib/places";
 import { CARE_FACILITIES, KIND, VENUE } from "@/lib/carehomes";
+import { milesBetween, cityPageFor } from "@/lib/geo";
 import { IMG } from "@/lib/images";
-import { SITE } from "@/lib/site";
+import { SITE, PRICING, REVIEWS } from "@/lib/site";
 
-// Custom page for one care community or hospital (Dec 16, 2026).
-// Pieces: a "visit slip" card in the hero, a live map, a navy step band, nearby hospitals.
+// Hospital and care home page. Redone Dec 23, 2026 to match the town pages (same card, prices, reviews and guarantee).
+// The part that is only here: "Can they sign today?", the question every family has at the bedside.
 
-const PHOTO_SETS = [
-  [IMG.hospitalBuilding, IMG.holdingHands], [IMG.hospitalBuilding2, IMG.ivStand], [IMG.hospitalBuilding3, IMG.agedHands],
-  [IMG.modernHospital, IMG.restingHand], [IMG.hospitalLobby, IMG.wheelchairRoom],
+// Warm photos of people. We do not show stock photos of hospital buildings, since they are not the real building.
+const PEOPLE = [IMG.holdingHands, IMG.coupleCouch, IMG.wheelchairRoom, IMG.laughingTogether, IMG.parkWheelchair, IMG.walkerAssist];
+const TX = SITE.region === "TX";
+
+const DOCS = [
+  [IMG.twoWomenSigning, "Power of attorney", "Power of attorney"],
+  [IMG.restingHand, TX ? "Medical power of attorney" : "Health care surrogate", TX ? "Medical power of attorney" : "Health care surrogate"],
+  [IMG.lastWill, "Will and affidavit", "Will or trust"],
+  [IMG.reviewingDocs, "HIPAA release", "HIPAA release"],
+  [IMG.houseKeys, "Deeds and house papers", "Deed"],
+  [IMG.carDealer, "Car titles", "Vehicle title"],
+  [IMG.penOnPaper, "Bank and insurance forms", "Bank or insurance form"],
+  [IMG.fountainPen, TX ? "Directive to physicians" : "Living will", TX ? "Directive to physicians" : "Living will"],
 ];
 
-const Pin = () => <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>;
-const Check = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const cityOf = (f) => f.city || (f.address.match(/, ([^,]+), (?:FL|TX)/) || [])[1];
+const closest = (list, v, max = 45) => list.filter((x) => x.slug !== v.slug).map((x) => [milesBetween(cityOf(v), cityOf(x)), x]).filter(([m]) => m <= max).sort((a, b) => a[0] - b[0]).slice(0, 5).map(([, x]) => x);
 
-function Stamp() {
-  const t = `WE COME TO YOU ✦ ${SITE.name.toUpperCase()} ✦ `;
+function PlaceList({ title, items, more }) {
+  if (items.length < 2) return null;
   return (
-    <svg className="vs-stamp" viewBox="0 0 120 120" aria-hidden="true">
-      <defs><path id="vsRing" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
-      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <text fontSize={SITE.name.length > 19 ? 9.2 : 10.5} letterSpacing={SITE.name.length > 19 ? 1.1 : 1.6} fill="currentColor" fontWeight="700"><textPath href="#vsRing">{t}</textPath></text>
-      <text x="60" y="58" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" letterSpacing="1">NOTARY</text>
-      <text x="60" y="72" textAnchor="middle" fontSize="9" fill="currentColor" letterSpacing="1.5">ON SITE</text>
-    </svg>
+    <div className="fl-visit">
+      <h3>{title}</h3>
+      <ul>{items.map((h) => <li key={h.slug}><Link href={`/${h.slug}`}><strong>{h.name}</strong><span>{h.address}</span></Link></li>)}</ul>
+      <Link className="fl-visit-all" href={more[0]}>{more[1]}</Link>
+    </div>
   );
 }
 
 function normalize(v) {
   const hospital = HOSPITALS.includes(v);
   if (hospital) {
-    const i = HOSPITALS.indexOf(v);
-    const set = PHOTO_SETS[i % PHOTO_SETS.length];
-    const near = HOSPITALS.filter((h) => h.slug !== v.slug && h.city === v.city).slice(0, 3);
     return {
       hospital, kind: "hospital", label: "Hospital", hub: VENUE.hospitalHub, hubName: "Hospitals", who: "patient",
       name: v.name, short: v.short, address: v.address, formerly: null, area: v.area || v.city,
-      blurb: v.intro, tips: v.notes, hero: v.image, side: v.side || set[1],
-      local: VENUE.isLocal(v.address), near, others: HOSPITALS.filter((h) => h.slug !== v.slug), checkin: "Front desk, then the unit nurse",
+      blurb: v.intro, tips: v.notes, hero: PEOPLE[HOSPITALS.indexOf(v) % PEOPLE.length],
+      local: VENUE.isLocal(v.address), checkin: "Front desk, then the unit nurse",
     };
   }
   const k = KIND[v.kind];
@@ -49,21 +57,9 @@ function normalize(v) {
   return {
     hospital, kind: v.kind, label: k.label, hub: k.hub, hubName: k.hubName, who: k.resident,
     name: v.name, short: v.short, address: v.address, formerly: v.formerly, area: v.area,
-    blurb: v.blurb, tips: null, hero: v.images[0], side: v.images[1], local,
-    near: v.near.map((s) => HOSPITALS.find((h) => h.slug === s)).filter(Boolean),
-    others: CARE_FACILITIES.filter((f) => f.slug !== v.slug && KIND[f.kind].hub === k.hub),
+    blurb: v.blurb, tips: null, hero: v.images[0], local,
     checkin: v.kind === "hospice" ? "Front desk, then the nurse on duty" : "Front desk",
   };
-}
-
-function steps(d) {
-  const room = d.hospital ? "the room number and unit" : "the resident's name and apartment or room";
-  return [
-    ["Tell us what you need", `Call, text or book online. Give us ${room}, what's being signed and who is signing.`],
-    ["Get the papers ready", `Fill in the documents but leave them unsigned. Find the ${d.who}'s photo ID. Email us anything that needs printing.`],
-    ["We check in", `We sign in at ${d.short}'s ${d.checkin.toLowerCase()} and follow their visitor rules. We bring witnesses if the document needs them.`],
-    ["Signed and stamped", `We talk with the ${d.who} first, then everyone signs and we notarize. You keep every original.`],
-  ];
 }
 
 function tips(d) {
@@ -84,109 +80,98 @@ function faqs(d) {
 
 export function VenuePage({ v }) {
   const d = normalize(v);
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${d.name}, ${d.address}`)}&output=embed`;
-  const dirs = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${d.name}, ${d.address}`)}`;
-  const slipNo = String((d.hospital ? HOSPITALS.indexOf(v) + 101 : CARE_FACILITIES.indexOf(v) + 201)).padStart(4, "0");
-  const st = steps(d);
-  const f = faqs(d);
+  const q = encodeURIComponent(`${d.name}, ${d.address}`);
+  const town = cityPageFor(cityOf(v));
+  const hospitals = closest(HOSPITALS, v);
+  const homes = closest(CARE_FACILITIES, v, 30);
+  const homesHub = KIND.assisted.hub;
   return (
-    <>
+    <div className="fl-page vn">
       <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: d.hubName, path: d.hub }, { name: d.short, path: `/${v.slug}` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: d.hospital ? "Hospital notary" : "Mobile notary for care communities", name: `Notary at ${d.name}`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "Place", name: d.name, address: d.address } }} />
 
-      <section className="vh">
-        <div className="wrap vh-grid">
-          <div className="vh-copy">
-            <p className="vh-kicker"><span className="vh-chip">{d.label}</span><span>{d.area}</span></p>
-            <h1>Notary at {d.name}</h1>
-            {d.formerly && <p className="vh-formerly">Formerly {d.formerly}</p>}
-            <p className="vh-lead">{d.blurb}</p>
-            <p className="vh-addr"><Pin /> {d.address}</p>
-            <div className="vh-book"><BookButtons /><a className="call-link" href={SITE.phoneHref}>Call or text {SITE.phone}</a></div>
-          </div>
-          <div className="vh-media">
-            <div className="vh-frame"><Photo image={d.hero} ratio={1.15} priority sizes="(max-width: 900px) 100vw, 44vw" /></div>
-            <div className="vs">
-              <Stamp />
-              <p className="vs-top"><span>Visit slip</span><span>No. {slipNo}</span></p>
-              <dl>
-                <div><dt>Where</dt><dd>{d.short}</dd></div>
-                <div><dt>Check in</dt><dd>{d.checkin}</dd></div>
-                <div><dt>Witnesses</dt><dd>{VENUE.slipWitness}</dd></div>
-                <div><dt>Timing</dt><dd>Same day services available</dd></div>
-                <div><dt>Visits from</dt><dd>$75</dd></div>
-              </dl>
-            </div>
-          </div>
+      <section className="fl-hero">
+        <Photo image={d.hero} ratio={0.7} sizes="(max-width: 960px) 100vw, 64vw" priority className="fl-hero-img" />
+        <div className="wrap fl-hero-inner">
+          <HeroCard small={d.hospital ? "Bedside notary at" : "Notary at"} place={d.name} lead={d.blurb} book={d.hospital ? "Book a bedside visit" : "Book a visit"} call />
         </div>
       </section>
+      <HeroFacts proof={["Same day", "services available"]} />
 
-      <section className="vx">
-        <div className="wrap vx-grid">
+      <section className="band">
+        <div className="wrap vn-today">
           <div>
-            <p className="vx-kicker">What gets signed here</p>
-            <h2>What {d.who}s and families sign at {d.short}</h2>
-            <ul className="vx-list">{VENUE.signs[d.kind].map((s) => <li key={s}><Check />{s}</li>)}</ul>
-            <p className="vx-guides">Before you sign: {VENUE.guides.map(([href, label], i) => <span key={href}>{i > 0 && " · "}<Link href={href}>{label}</Link></span>)}</p>
+            <h2>Can they sign today?</h2>
+            <p className="section-lead">They can if all three of these are true.</p>
           </div>
-          <figure className="vmap">
-            <figcaption>
-              <strong>Finding {d.short}</strong>
-              <span>{d.address}</span>
-            </figcaption>
-            <iframe title={`Map of ${d.name}`} src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <a className="vmap-dir" href={dirs} target="_blank" rel="noopener noreferrer">Directions ↗</a>
-          </figure>
+          <ul>
+            <li><strong>They are awake and clear</strong><span>They know what the paper is and can tell us they want to sign it.</span></li>
+            <li><strong>Their photo ID is close by</strong><span>{d.hospital ? "Check their wallet, or ask the nurse if it is with hospital property." : "Check their wallet or ask the front desk. Family can bring it."}</span></li>
+            <li><strong>The papers are ready, not signed</strong><span>Fill in the blanks but leave the signature. We have to watch them sign.</span></li>
+          </ul>
+          <p className="vn-no"><strong>Not sure, or one is missing?</strong> <a href={SITE.phoneHref}>Call or text {SITE.phone}</a> and we will help you figure out what to do next.</p>
         </div>
       </section>
 
-      <section className="vsteps">
+      <section className="band tone-mist">
         <div className="wrap">
-          <h2>How a visit at {d.short} works</h2>
-          <ol>
-            {st.map(([h, p], i) => (
-              <li key={h}><span className="vsteps-n">{String(i + 1).padStart(2, "0")}</span><h3>{h}</h3><p>{p}</p></li>
+          <h2>What do they need to sign?</h2>
+          <p className="muted section-lead">Tap yours to book. Most other papers are fine too.</p>
+          <div className="fl-docs">
+            {DOCS.map(([image, h, doc]) => (
+              <a className="fl-doc" key={h} href={SITE.bookMobile} data-cq-open data-cq-kind="mobile" data-cq-doc={doc}>
+                <Photo image={image} ratio={0.62} sizes="(max-width: 900px) 50vw, 25vw" />
+                <strong>{h}</strong>
+              </a>
             ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="vtips">
-        <div className="wrap vtips-grid">
-          <div className="vtips-photo"><Photo image={d.side} ratio={0.8} sizes="(max-width: 900px) 100vw, 40vw" /></div>
-          <div>
-            <p className="vx-kicker">Good to know</p>
-            <h2>Tips for a smooth visit</h2>
-            <div className="vtips-cards">{tips(d).map((t, i) => <p key={i}><span>{i + 1}</span>{t}</p>)}</div>
           </div>
+          <p className="vn-guides">Read first: {VENUE.guides.map(([href, label], i) => <span key={href}>{i > 0 && ", "}<Link href={href}>{label}</Link></span>)}</p>
         </div>
       </section>
 
-      <Reviews count={3} />
+      <section className="band" id="pricing">
+        <div className="wrap">
+          <h2>How soon do you need us?</h2>
+          <PriceTiers />
+        </div>
+      </section>
 
-      {(d.near.length > 0 || d.others.length > 0) && (
-        <section className="vnear">
+      <section className="band tone-mist">
+        <div className="wrap vn-there">
+          <div>
+            <h2>Meeting you at {d.short}</h2>
+            <p className="vn-addr">{d.formerly && <>Formerly {d.formerly}. </>}{d.address}</p>
+            <ul>{tips(d).map((t) => <li key={t}>{t}</li>)}</ul>
+            <a className="btn btn-ink" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+          <iframe title={`Map of ${d.name}`} src={`https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
+      </section>
+
+      <section className="band" id="reviews">
+        <div className="wrap">
+          <h2>Families and attorneys trust us</h2>
+          <ReviewCarousel reviews={REVIEWS} googleUrl={SITE.googleReviews} />
+        </div>
+      </section>
+
+      <Guarantee tone="tone-mist" />
+      <Faq items={faqs(d)} title="Questions families ask" />
+
+      {(hospitals.length > 1 || homes.length > 1) && (
+        <section className="band tone-mist">
           <div className="wrap">
-            {d.near.length > 0 && (
-              <>
-                <h2>{d.hospital ? "Other hospitals nearby" : `Hospitals near ${d.short}`}</h2>
-                <div className="vnear-cards">
-                  {d.near.map((h) => (
-                    <Link key={h.slug} href={`/${h.slug}`} className="vnear-card"><span className="vnear-n">{h.name}</span><span className="vnear-a">{h.address}</span><span className="vnear-go" aria-hidden="true">→</span></Link>
-                  ))}
-                </div>
-              </>
-            )}
-            <h3 className="vnear-h3">{d.hospital ? "All hospitals we visit" : `Other ${d.hubName.toLowerCase()} we visit`}</h3>
-            <div className="vnear-chips">{d.others.map((o) => <Link key={o.slug} href={`/${o.slug}`}>{o.short}</Link>)}<Link href={d.hub} className="vnear-all">See all →</Link></div>
+            <h2>Other places we visit nearby</h2>
+            <div className={`fl-visits-grid${hospitals.length > 1 && homes.length > 1 ? "" : " is-one"}`}>
+              <PlaceList title="Hospitals" items={hospitals} more={[VENUE.hospitalHub, "All hospitals we visit"]} />
+              <PlaceList title="Assisted living, nursing and rehab" items={homes} more={[homesHub, "All care homes we visit"]} />
+            </div>
+            {town && <p className="fl-pnote">Need us at a home or office instead? See <Link href={`/${town.slug}`}>our {town.name} page</Link>.</p>}
           </div>
         </section>
       )}
-
-      <Pricing tone="tone-mist" />
-      <Faq items={f} />
       <div className="wrap"><p className="disclaimer">{SITE.name} is an independent mobile notary and is not affiliated with {d.name}.</p></div>
       <CtaBand title={`Need a notary at ${d.short}?`} />
-    </>
+    </div>
   );
 }
