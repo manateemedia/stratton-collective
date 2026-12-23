@@ -31,7 +31,7 @@
 .bk-card-h { font-family: "Shrikhand", serif; font-size: 1.3rem; color: #0e3b4a !important; }
 .bk-card a { font-weight: 800; color: #127a73; }
 .bk-foot { padding: 30px 22px 50px; text-align: center; }
-.bk-hand { font-family: "Caveat Brush", cursive; font-size: 1.8rem; color: #1a9c94; margin-bottom: 6px; }
+.bk-hand { font-family: "Caveat Brush", cursive; font-size: 1.8rem; color: #117069; margin-bottom: 6px; }
 .bk-more { font-weight: 800; }
 @media (max-width: 640px) { .bk-btn { flex: 1 1 100%; } .bk-cal { height: 760px; } }
 

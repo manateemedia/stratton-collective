@@ -5,11 +5,11 @@
   --ink-deep: #142a46;
   --paper: #ffffff;
   --mist: #eef6f5;       /* spring mist */
-  --spring: #1f8f8a;     /* Homosassa springs turquoise */
+  --spring: #187a75;     /* Homosassa springs turquoise */
   --sand: #f4ead8;
   --brass: #a9813a;      /* embosser */
-  --wax: #1f8f8a;        /* springs turquoise */
-  --seal: #1f8f8a;
+  --wax: #187a75;        /* springs turquoise */
+  --seal: #187a75;
   --seal-dark: #16716d;
   --text: #1e2133;
   --muted: #5d6275;
@@ -918,3 +918,10 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .how-faces img { width: 46px; height: 46px; }
   .hero-how { color: var(--ink); }
 }
+
+/* Accessibility (Dec 23, 2026) */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.footer-legal a { text-decoration: underline; }
+.cq-panel:focus, .mmenu:focus { outline: none; }
+.acc h2 { margin-top: 34px; }
+.acc li { margin-bottom: 8px; }
