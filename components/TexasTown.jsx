@@ -1,7 +1,7 @@
 import Link from "next/link";
 import "@/app/city.css";
 import { Faq, CtaBand, Breadcrumbs, JsonLd, Photo } from "@/components/ui";
-import { HeroCard, PriceTiers } from "@/components/Tiers";
+import { HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
 import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { SITE, PRICING, REVIEWS } from "@/lib/site";
@@ -85,9 +85,10 @@ export function TexasTown({ t }) {
         <Photo image={HERO[t.slug] || at("hero", i)} ratio={0.6} sizes="100vw" priority className="fl-hero-img" />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
-          <HeroCard title={`Mobile notary in ${t.name}, Texas`} lead={t.intro} top="Commissioned, bonded and insured" book={`Book in ${t.name}`} />
+          <HeroCard title={`Mobile notary in ${t.name}, Texas`} lead={t.intro} />
         </div>
       </section>
+      <HeroFacts proof={["Texas commissioned", "Bonded and insured"]} />
 
       <section className="band" id="pricing">
         <div className="wrap">
