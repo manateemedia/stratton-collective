@@ -53,7 +53,7 @@ const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/,
 
 const Faces = ({ small, big, online, team }) => (
   <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${big ? "cq-faces-lg" : ""} ${big && team.length > 3 ? "cq-faces-many" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
-    {(big ? team : team.slice(0, 3)).map((id) => <img key={id} src={`/team/${id}-sm.jpg`} alt="" width="44" height="44" />)}
+    {(big ? team : team.slice(0, 3)).map((id) => <img key={id} src={`/team/${id}-sm.jpg?v=2`} alt="" width="44" height="44" />)}
     {!big && team.length > 3 && <b className="cq-more">+{team.length - 3}</b>}
     <i className="cq-dot" />
   </span>

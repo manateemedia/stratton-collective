@@ -82,7 +82,7 @@ export function TexasTown({ t }) {
           <h2>Real people, real reviews</h2>
           <div className="fl-team fl-team-few">
             <span className="fl-faces">
-              {SITE.chatTeam.map((p) => <img key={p} src={`/team/${p}-sm.jpg`} alt={`${SITE.name} team member`} width="64" height="64" loading="lazy" />)}
+              {SITE.chatTeam.map((p) => <img key={p} src={`/team/${p}-sm.jpg?v=2`} alt={`${SITE.name} team member`} width="64" height="64" loading="lazy" />)}
             </span>
             <p>Some of the people on our team, serving {t.name} with notaries across Texas. <Link href="/team">Meet the team</Link></p>
           </div>
