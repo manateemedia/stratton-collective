@@ -3,6 +3,7 @@ import { HOSPITALS } from "@/lib/places";
 import { CARE_FACILITIES } from "@/lib/carehomes";
 import "@/app/florida.css";
 import { Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, DocTiles, Pricing, Photo } from "@/components/ui";
+import { HeroCard, PriceTiers } from "@/components/Tiers";
 import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { IMG } from "@/lib/images";
@@ -240,6 +241,40 @@ function VisitList({ title, items, more }) {
   );
 }
 
+// "Hospitals and care homes near X". c = { name, hospitals, nursing, hospFar }
+export function NearbyCare({ c }) {
+  if (!c.hospitals.length && !c.nursing.length) return null;
+  return (
+<section className="band fl-care">
+          <div className="wrap">
+            <h2>Hospitals and care homes near {c.name}</h2>
+            <p className="section-lead">We come to the room for powers of attorney, health care forms, wills and more. The patient needs ID and has to understand what they are signing.</p>
+            <div className={`fl-visits-grid${c.hospitals.length && c.nursing.length ? "" : " is-one"}`}>
+              <VisitList title={c.hospFar ? "Closest hospitals" : `Hospitals in and near ${c.name}`} items={c.hospitals.slice(0, 6)} more={["/hospital-notary-gainesville", "More hospitals we visit"]} />
+              <VisitList title="Nursing homes and rehab" items={c.nursing.slice(0, 6)} />
+            </div>
+            <p className="fl-pnote">Somewhere else? We go to assisted living, memory care and hospice too. <a href={SITE.bookMobile}>Book a bedside visit</a></p>
+            <p className="small muted">Names and addresses are mostly from Medicare's public lists. We are an independent notary and are not affiliated with these places.</p>
+          </div>
+        </section>
+  );
+}
+
+// The same lists for the older town pages (lib/towns.js), which have no Medicare data of their own.
+const TOWN_GEO = { Gainesville: [29.65, -82.32], Newberry: [29.65, -82.61], "High Springs": [29.83, -82.6], Alachua: [29.79, -82.49], Archer: [29.53, -82.52], Hawthorne: [29.59, -82.09], Micanopy: [29.5, -82.28], Waldo: [29.79, -82.17], "Lake City": [30.19, -82.64], Jacksonville: [30.33, -81.66], "Cross City": [29.63, -83.13] };
+export function careNearTown(name) {
+  const g = TOWN_GEO[name];
+  if (!g) return { name, hospitals: [], nursing: [] };
+  const homes = [...new Map(FL_CITIES.flatMap((x) => x.nursing).map((n) => [placeKey(n.address, n.city), n])).values()];
+  const mi = (h) => { const x = TOWN_GEO[h.city] || latLon(h.city); return x ? Math.hypot((x[0] - g[0]) * 69, (x[1] - g[1]) * 60.5) : 999; };
+  const hospitals = fillHospitals({ hospitals: [], lat: g[0], lon: g[1] });
+  const hospKeys = new Set(ALL_HOSPITALS.map((h) => placeKey(h.address, h.city)));
+  const own = CARE_FACILITIES.map((f) => { const [a, city] = f.address.split(", "); return { name: f.name, address: a, city }; });
+  const all = [...new Map([...homes, ...own].filter((n) => !hospKeys.has(placeKey(n.address, n.city))).map((n) => [placeKey(n.address, n.city), n])).values()];
+  const nursing = all.filter((n) => mi(n) <= 30).sort((a, b) => mi(a) - mi(b)).slice(0, 5);
+  return { name, hospitals: current(hospitals), nursing: nursing.length > 1 ? current(nursing) : [] };
+}
+
 export function FlCityPage({ c: city }) {
   const c = { ...city, hospitals: current(fillHospitals(city)), nursing: current(city.nursing.filter((n) => !city.hospitals.some((h) => placeKey(h.address, h.city) === placeKey(n.address, n.city)))) };
   const county = countyByName(c.county);
@@ -269,45 +304,21 @@ export function FlCityPage({ c: city }) {
         <WikiPhoto photo={c.photo} alt={c.photo ? c.photo.alt : `${c.name}, Florida`} className="fl-hero-img" priority />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
-          <div className="fl-card">
-            <h1>Mobile notary in {c.name}, Florida</h1>
-            <a className="fl-rating" href="#reviews"><span className="stars" aria-hidden>★★★★★</span> {SITE.rating} from {SITE.reviewCount} Google reviews</a>
-            <p className="fl-lead">{c.intro}</p>
-            <p className="fl-price"><strong>{PRICING[0].price}</strong> · 7 days a week, 6am to 10pm</p>
-            <a className="btn btn-call fl-main" href={SITE.bookMobile}>Book a notary in {c.name}</a>
-            <GuaranteeLine />
-            <p className="fl-call">Rather sign by video? <a href={SITE.bookOnline}>Notarize online</a></p>
-          </div>
+          <HeroCard title={`Mobile notary in ${c.name}, Florida`} lead={c.intro} top={<a href="#reviews"><span className="stars" aria-hidden>★★★★★</span> {SITE.rating} from {SITE.reviewCount} Google reviews</a>} book={`Book in ${c.name}`} />
         </div>
       </section>
 
       <section className="band" id="pricing">
         <div className="wrap">
           <h2>How soon do you need us?</h2>
-          <ul className="fl-prices">
-            {PRICING.map((p) => <li key={p.name}><span><strong>{p.name}</strong>{p.when}</span><b>{p.price}</b></li>)}
-          </ul>
-          <p className="fl-pnote">Printing up to 20 pages is free. Witnesses are $40 each if you need us to bring them.</p>
+          <PriceTiers />
         </div>
       </section>
 
       <CityReviews name={c.name} />
       <MainDocs c={c} />
 
-      {(c.hospitals.length > 0 || c.nursing.length > 0) && (
-        <section className="band fl-care">
-          <div className="wrap">
-            <h2>Hospitals and care homes near {c.name}</h2>
-            <p className="section-lead">We come to the room for powers of attorney, health care forms, wills and more. The patient needs ID and has to understand what they are signing.</p>
-            <div className={`fl-visits-grid${c.hospitals.length && c.nursing.length ? "" : " is-one"}`}>
-              <VisitList title={c.hospFar ? "Closest hospitals" : `Hospitals in and near ${c.name}`} items={c.hospitals.slice(0, 6)} more={["/hospital-notary-gainesville", "More hospitals we visit"]} />
-              <VisitList title="Nursing homes and rehab" items={c.nursing.slice(0, 6)} />
-            </div>
-            <p className="fl-pnote">Somewhere else? We go to assisted living, memory care and hospice too. <a href={SITE.bookMobile}>Book a bedside visit</a></p>
-            <p className="small muted">Names and addresses are mostly from Medicare's public lists. We are an independent notary and are not affiliated with these places.</p>
-          </div>
-        </section>
-      )}
+      <NearbyCare c={c} />
 
       <Guarantee tone="tone-mist" />
 
