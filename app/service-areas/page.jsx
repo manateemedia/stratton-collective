@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }]} />
-      <Hero kicker="Service areas" title="Where we come to you" lead="Mobile notary across Austin and Central Texas, plus online notarization anywhere." image={IMG.houseKeys} />
+      <Hero kicker="Service areas" title="Where we come to you" lead="Mobile notary anywhere in Texas, plus online notarization from wherever you are." image={IMG.houseKeys} />
       <section className="band">
         <div className="wrap">
           {TX_COUNTIES.map((c) => (

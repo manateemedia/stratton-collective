@@ -224,7 +224,7 @@ export function HomeHero() {
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
           <h1>Notarized today, at your door.</h1>
-          <p className="lead">Home, office, hospital bed or jail, anywhere in the Austin area. Or online from your phone in about 15 minutes, starting at $50.</p>
+          <p className="lead">Home, office, hospital bed or jail, anywhere in Texas. Or online from your phone in about 15 minutes, starting at $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>
@@ -511,7 +511,7 @@ export function AreaLinks({ current }) {
       <div className="wrap split">
         <div className="split-media"><Photo image={IMG.paynesPrairie} ratio={0.62} /></div>
         <div className="split-copy">
-          <h2>Mobile notary across the Austin area</h2>
+          <h2>Mobile notary across Texas</h2>
           <p>We drive to you in all of these towns, and online notarization works from anywhere.</p>
           <div className="chips">
             {TOWNS.filter((t) => t.slug !== current).map((t) => (

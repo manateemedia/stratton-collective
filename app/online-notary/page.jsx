@@ -18,7 +18,7 @@ const faqs = [
   ["How fast can I get it done?", "Often the same day. The session usually takes under 15 minutes and you download the notarized PDF right after."],
   ["Can I use it if I live in another state or country?", "Yes, you can sign from anywhere. Check that whoever receives your document accepts electronic notarization."],
   ["Is my information safe?", "Yes. Sessions run on an encrypted platform with identity checks, and the recording is kept securely for five years as Texas law requires."],
-  ["What if I am not good with computers?", "We walk you through each step. If it is not working, we can switch you to a mobile visit in the Austin area."],
+  ["What if I am not good with computers?", "We walk you through each step. If it is not working, we can switch you to a mobile visit anywhere in Texas."],
 ];
 
 export default function Page() {

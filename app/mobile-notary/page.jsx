@@ -28,7 +28,7 @@ export default function Page() {
           <h2>How a mobile appointment works</h2>
           <Steps items={[
             ["Book online or call", "Choose a time and tell us what you are signing. We call to confirm within the hour."],
-            ["We travel to you", "Your home, office, hospital or anywhere in the Austin area."],
+            ["We travel to you", "Your home, office, hospital or anywhere else in Texas."],
             ["Sign with confidence", "We check ID, witness the signing, stamp and record it in our Texas notary record book."],
           ]} />
         </div>

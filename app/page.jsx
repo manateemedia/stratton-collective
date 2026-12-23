@@ -32,7 +32,7 @@ export default function Home() {
       <PlaceTiles local />
 
       <Split image={IMG.stampOnDoc} title="Mobile notary: we drive to you" tone="tone-mist">
-        <p>Homes, offices, coffee shops, hospitals, senior living and jails across Austin, Round Rock, Cedar Park, Pflugerville, Georgetown and the rest of the metro. We bring the stamp, a printer and, when you need them, witnesses.</p>
+        <p>Homes, offices, coffee shops, hospitals, senior living and jails across Austin, Round Rock, Georgetown, San Antonio, Waco and anywhere else in Texas. We bring the stamp, a printer and, when you need them, witnesses.</p>
         <p>Scheduled visits start at $75, and same day service is available most days.</p>
         <div className="cta-row">
           <a className="btn btn-ink" href={SITE.bookMobile}>Book mobile notary</a>
