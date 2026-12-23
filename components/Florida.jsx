@@ -4,6 +4,8 @@ import { Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, DocTiles, Pricing } from "@
 import { SITE } from "@/lib/site";
 import { FL_CITIES, FL_COUNTIES, FL_REGIONS, FL_MAP, countyByName, citiesInCounty, nearbyCities, wikiSrc, wikiSrcSet } from "@/lib/florida";
 import { TOWNS } from "@/lib/towns";
+import { FL_ZIPS } from "@/lib/floridaZips";
+import { FL_VISITS } from "@/lib/floridaVisits";
 
 // Statewide city and county pages (Dec 2026). Data in lib/florida.js comes from:
 // Medicare (CMS) hospital and nursing home lists, Wikipedia/Wikimedia Commons photos (credited on the page),
@@ -90,14 +92,31 @@ function Places({ title, intro, items, kind }) {
   );
 }
 
+function RecentVisits({ slug, name }) {
+  const v = FL_VISITS.filter((x) => x.slug === slug);
+  if (!v.length) return null;
+  return (
+    <section className="band">
+      <div className="wrap fl-tip">
+        <h2>Recent visits in {name}</h2>
+        <ul className="fl-visits">
+          {v.slice(0, 5).map((x) => <li key={x.when + x.what}><strong>{x.when}</strong><span>{x.what}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function FlCityPage({ c }) {
   const county = countyByName(c.county);
+  const zips = FL_ZIPS[c.slug] || [];
+  const isSeat = county.seat === c.name;
   const near = nearbyCities(c, 8);
   const hospNames = c.hospitals.slice(0, 3).map((h) => h.name);
   const faqs = [
     [`Do you really come to ${c.name}?`, `Yes. Stratton Collective sends a commissioned Florida mobile notary to homes, offices, hospitals, nursing homes and jails in ${c.name} and across ${c.county} County. Book online, or call or text ${SITE.phone} and we confirm a time.`],
     hospNames.length
-      ? [`Can you notarize at a hospital in ${c.name}?`, `Yes. We do bedside visits at hospitals in and near ${c.name}, including ${hospNames.join(", ")}. Bring the patient's photo ID, and tell us if you need witnesses; we can bring them.`]
+      ? [`Can you notarize at a hospital ${c.hospFar ? "near" : "in or near"} ${c.name}?`, `Yes. We do bedside visits at hospitals ${c.hospFar ? "serving" : "in and near"} ${c.name}, including ${hospNames.join(", ")}. Bring the patient's photo ID, and tell us if you need witnesses; we can bring them.`]
       : [`Can you notarize at a hospital near ${c.name}?`, `Yes. We do bedside visits at hospitals across ${c.county} County. Bring the patient's photo ID, and tell us if you need witnesses; we can bring them.`],
     [`Where are deeds from ${c.name} recorded?`, `Deeds, mortgages and other real estate documents for property in ${c.name} are recorded in ${c.county} County's official records (county seat: ${county.seat}). We notarize the signatures; recording is a separate step done with the county.`],
     [`Is there a weekend or evening notary in ${c.name}?`, `Yes. We work 7 days a week, 6am to 10pm. Same-day visits depend on the schedule, so call or text for the fastest answer.`],
@@ -133,8 +152,9 @@ export function FlCityPage({ c }) {
             <Ledger
               rows={[
                 ["County", <Link key="c" href={`/${county.slug}`}>{c.county} County</Link>],
-                ["County seat", county.seat],
+                ["County seat", isSeat ? `${c.name} is the county seat` : c.seatMiles ? `${county.seat}, about ${c.seatMiles} miles away in a straight line` : county.seat],
                 ["Deeds recorded in", `${c.county} County official records`],
+                ...(zips.length ? [[`${c.name} mailing ZIPs`, zips.length > 14 ? `${zips.slice(0, 14).join(", ")} and more` : zips.join(", ")]] : []),
                 ["Hours", "7 days, 6am to 10pm"],
                 ["In person", "Home, office, hospital, nursing home, jail"],
                 ["Online", "Live video, anywhere"],
@@ -159,10 +179,21 @@ export function FlCityPage({ c }) {
         </div>
       </section>
 
+      {c.local && (
+        <section className="band">
+          <div className="wrap fl-tip">
+            <h2>Before you sign in {c.name}</h2>
+            <p>{c.local}</p>
+            <p className="muted small">General information, not legal advice. For questions about what a document means, ask an attorney.</p>
+          </div>
+        </section>
+      )}
+      <RecentVisits slug={c.slug} name={c.name} />
+
       <section className="band">
         <div className="wrap fl-two">
           <Places
-            title={`Hospitals in and near ${c.name}`}
+            title={c.hospFar ? `Hospitals closest to ${c.name}` : `Hospitals in and near ${c.name}`}
             intro="Bedside notarizations for patients: powers of attorney, health care surrogates, living wills and affidavits. Witnesses available."
             items={c.hospitals}
             kind="h"
@@ -207,6 +238,7 @@ export function FlCityPage({ c }) {
 export function FlCountyPage({ k }) {
   const cities = citiesInCounty(k.name);
   const local = TOWNS.filter((t) => t.county === `${k.name} County`);
+  const otherTowns = k.towns.filter((t) => !cities.some((x) => x.name === t));
   const faqs = [
     [`Do you serve all of ${k.name} County?`, `Yes. We send mobile notaries to homes, offices, hospitals, nursing homes and jails anywhere in ${k.name} County, 7 days a week, 6am to 10pm. Online notarization by video works from anywhere.`],
     [`Where are documents recorded in ${k.name} County?`, `Deeds, mortgages and other real estate documents are recorded in ${k.name} County's official records. The county seat is ${k.seat}. We notarize the signatures; recording is done with the county afterward.`],
@@ -268,7 +300,7 @@ export function FlCountyPage({ k }) {
               {cities.map((x) => <Link className="chip chip-strong" key={x.slug} href={`/${x.slug}`}>{x.name}</Link>)}
             </div>
           )}
-          {k.towns.length > 0 && <p className="fl-spots">We also come to {k.towns.join(", ")} and everywhere in between.</p>}
+          {otherTowns.length > 0 && <p className="fl-spots">We also come to {otherTowns.join(", ")} and everywhere in between.</p>}
         </div>
       </section>
 

@@ -87,3 +87,11 @@
   .fl-grid, .fl-two { grid-template-columns: 1fr; gap: 28px; }
   .fl-ledger > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* City tips and recent visits */
+.fl-tip { max-width: 760px; margin-inline: auto; }
+.fl-tip p { font-size: 1.08rem; line-height: 1.65; }
+.fl-tip p.small { font-size: .88rem; }
+.fl-visits { list-style: none; padding: 0; margin: 0; }
+.fl-visits li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(20, 30, 50, .14); }
+.fl-visits strong { flex: 0 0 140px; }
