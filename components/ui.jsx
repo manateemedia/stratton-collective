@@ -121,6 +121,15 @@ export function Footer() {
               <li key={h.slug}><Link href={`/${h.slug}`}>{h.title}</Link></li>
             ))}
           </ul>
+          <p className="footer-h">Areas we serve</p>
+          <ul>
+            <li><Link href="/homosassa-florida">Homosassa</Link></li>
+            <li><Link href="/crystal-river-florida">Crystal River</Link></li>
+            <li><Link href="/inverness-florida">Inverness</Link></li>
+            <li><Link href="/spring-hill-florida">Spring Hill</Link></li>
+            <li><Link href="/brooksville-florida">Brooksville</Link></li>
+            <li><Link href="/service-areas">All service areas</Link></li>
+          </ul>
         </div>
         <div>
           <p className="footer-h">Company</p>
@@ -139,15 +148,6 @@ export function Footer() {
             <li><Link href="/accessibility">Accessibility</Link></li>
           </ul>
         </div>
-      </div>
-      <div className="wrap footer-cities">
-        <p className="footer-h">Mobile notary near you</p>
-        <ul>
-          {TOWNS.map((t) => (
-            <li key={t.slug}><Link href={`/${t.slug}`}>{t.name}</Link></li>
-          ))}
-          <li><Link href="/service-areas">All service areas</Link></li>
-        </ul>
       </div>
       <div className="wrap footer-legal">
         <p>© {new Date().getFullYear()} The Homosassa Notary, a <a href="https://strattoncollective.org/locations">Stratton Collective location</a>, Homosassa, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
