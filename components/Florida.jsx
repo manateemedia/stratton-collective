@@ -212,6 +212,18 @@ const current = (list) => list.filter((h) => !HIDE.has(`${h.name}|${h.city}`)).m
   return { ...h, name: page ? page.name : RENAMED[h.name] || h.name, slug: page && page.slug };
 });
 
+// Hospital cities that have no page of their own. Only used to pick the closest hospitals; distances are never shown.
+const GEO = {"Apalachicola": [29.73, -84.98], "Arcadia": [27.22, -81.86], "Atlantis": [26.59, -80.1], "Bay Pines": [27.81, -82.78], "Belle Glade": [26.68, -80.67], "Blountstown": [30.44, -85.05], "Bonifay": [30.79, -85.68], "Brooksville": [28.56, -82.39], "Chipley": [30.78, -85.54], "Clewiston": [26.75, -80.93], "Crystal River": [28.9, -82.59], "Davenport": [28.16, -81.6], "DeFuniak Springs": [30.72, -86.12], "Gainesville": [29.65, -82.32], "Gulf Breeze": [30.36, -87.16], "Hudson": [28.36, -82.69], "Inverness": [28.84, -82.33], "Jacksonville": [30.33, -81.66], "Jay": [30.95, -87.15], "Lake City": [30.19, -82.64], "Loxahatchee": [26.68, -80.25], "Marathon": [24.71, -81.09], "Marianna": [30.77, -85.23], "Middleburg": [30.07, -81.86], "Milton": [30.63, -87.04], "Miramar Beach": [30.37, -86.36], "Niceville": [30.52, -86.48], "North Venice": [27.14, -82.42], "Okeechobee": [27.24, -80.83], "Port St. Joe": [29.81, -85.3], "Safety Harbor": [28.0, -82.69], "Sebastian": [27.82, -80.47], "South Miami": [25.71, -80.29], "St. Johns": [30.08, -81.55], "Sun City Center": [27.72, -82.35], "Tavernier": [25.01, -80.52], "Trinity": [28.18, -82.66], "Wauchula": [27.55, -81.81]};
+const latLon = (name) => { const x = FL_CITIES.find((y) => y.name === name); return x ? [x.lat, x.lon] : GEO[name]; };
+const ALL_HOSPITALS = [...new Map(FL_COUNTIES.flatMap((k) => k.hospitals).map((h) => [placeKey(h.address, h.city), h])).values()];
+// Short lists get the next closest hospitals, up to five in total.
+function fillHospitals(city) {
+  const have = new Set(city.hospitals.map((h) => placeKey(h.address, h.city)));
+  const mi = (h) => { const g = latLon(h.city); return g ? Math.hypot((g[0] - city.lat) * 69, (g[1] - city.lon) * 60.5) : 999; };
+  const more = ALL_HOSPITALS.filter((h) => !have.has(placeKey(h.address, h.city)) && !HIDE.has(`${h.name}|${h.city}`) && mi(h) <= 40).sort((a, b) => mi(a) - mi(b));
+  return [...city.hospitals, ...more.slice(0, Math.max(0, 5 - city.hospitals.length))];
+}
+
 function VisitList({ title, items, more }) {
   if (!items.length) return null;
   return (
@@ -229,7 +241,7 @@ function VisitList({ title, items, more }) {
 }
 
 export function FlCityPage({ c: city }) {
-  const c = { ...city, hospitals: current(city.hospitals), nursing: current(city.nursing.filter((n) => !city.hospitals.some((h) => placeKey(h.address, h.city) === placeKey(n.address, n.city)))) };
+  const c = { ...city, hospitals: current(fillHospitals(city)), nursing: current(city.nursing.filter((n) => !city.hospitals.some((h) => placeKey(h.address, h.city) === placeKey(n.address, n.city)))) };
   const county = countyByName(c.county);
   const zips = FL_ZIPS[c.slug] || [];
   const near = nearbyCities(c, 5);
@@ -288,7 +300,7 @@ export function FlCityPage({ c: city }) {
             <h2>Hospitals and care homes near {c.name}</h2>
             <p className="section-lead">We come to the room for powers of attorney, health care forms, wills and more. The patient needs ID and has to understand what they are signing.</p>
             <div className={`fl-visits-grid${c.hospitals.length && c.nursing.length ? "" : " is-one"}`}>
-              <VisitList title={c.hospFar ? "Closest hospitals" : "Hospitals"} items={c.hospitals.slice(0, 6)} more={["/hospital-notary-gainesville", "More hospitals we visit"]} />
+              <VisitList title={c.hospFar ? "Closest hospitals" : `Hospitals in and near ${c.name}`} items={c.hospitals.slice(0, 6)} more={["/hospital-notary-gainesville", "More hospitals we visit"]} />
               <VisitList title="Nursing homes and rehab" items={c.nursing.slice(0, 6)} />
             </div>
             <p className="fl-pnote">Somewhere else? We go to assisted living, memory care and hospice too. <a href={SITE.bookMobile}>Book a bedside visit</a></p>
