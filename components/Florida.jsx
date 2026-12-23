@@ -218,21 +218,19 @@ export function FlCityPage({ c }) {
       <Breadcrumbs items={[HUB, { name: `${c.county} County`, path: `/${county.slug}` }, { name: `${c.name}, FL`, path: `/${c.slug}` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${c.name}, FL`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${c.name}, FL`, containedInPlace: { "@type": "AdministrativeArea", name: `${c.county} County, Florida` } } }} />
 
-      <section className="fl-top">
-        <div className="fl-top-photo">
-          <WikiPhoto photo={c.photo} alt={c.photo ? c.photo.alt : `${c.name}, Florida`} priority />
-        </div>
-        <div className="fl-top-copy">
-          <h1>Mobile notary in {c.name}, Florida</h1>
-          <a className="fl-rating" href="#reviews"><span className="stars" aria-hidden>★★★★★</span> {SITE.rating} from {SITE.reviewCount} Google reviews</a>
-          <p className="fl-lead">{c.intro}</p>
-          <dl className="fl-facts">
-            <div><dt>Visits</dt><dd>{PRICING[0].price}</dd></div>
-            <div><dt>7 days a week</dt><dd>6am to 10pm</dd></div>
-          </dl>
-          <a className="btn btn-call fl-main" href={SITE.bookMobile}>Book a notary in {c.name}</a>
-          <GuaranteeLine />
-          <p className="fl-call">Rather sign by video? <a href={SITE.bookOnline}>Notarize online</a></p>
+      <section className="fl-hero">
+        <WikiPhoto photo={c.photo} alt={c.photo ? c.photo.alt : `${c.name}, Florida`} className="fl-hero-img" priority />
+        <div className="fl-hero-shade" />
+        <div className="wrap fl-hero-inner">
+          <div className="fl-card">
+            <h1>Mobile notary in {c.name}, Florida</h1>
+            <a className="fl-rating" href="#reviews"><span className="stars" aria-hidden>★★★★★</span> {SITE.rating} from {SITE.reviewCount} Google reviews</a>
+            <p className="fl-lead">{c.intro}</p>
+            <p className="fl-price"><strong>{PRICING[0].price}</strong> · 7 days a week, 6am to 10pm</p>
+            <a className="btn btn-call fl-main" href={SITE.bookMobile}>Book a notary in {c.name}</a>
+            <GuaranteeLine />
+            <p className="fl-call">Rather sign by video? <a href={SITE.bookOnline}>Notarize online</a></p>
+          </div>
         </div>
       </section>
 
