@@ -70,7 +70,7 @@ export async function generateMetadata({ params }) {
   if (fk)
     return {
       title: { absolute: `Mobile Notary ${fk.name} County, FL | ${fk.seat} and All Towns | Stratton Collective` },
-      description: `Mobile notary anywhere in ${fk.name} County, Florida: ${fk.seat} and every town in the county. Homes, hospitals, nursing homes and jails, 7 days, 6am to 10pm. Online notary too. Call ${SITE.phone}.`,
+      description: `Mobile notary anywhere in ${fk.name} County, Florida: ${fk.seat} and every town in the county. Homes, offices, hospitals and nursing homes, 7 days, 6am to 10pm. Online notary too. Call ${SITE.phone}.`,
       alternates: { canonical: `/${fk.slug}` },
     };
   return {};
