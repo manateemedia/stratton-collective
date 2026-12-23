@@ -176,7 +176,7 @@ function CityReviews({ name }) {
           </span>
           <p><strong>{SITE.rating} stars from {SITE.reviewCount} Google reviews.</strong><br />{team.slice(0, -1).join(", ")} and {team[team.length - 1]} are some of the people on our team, serving {name} and the rest of Florida. <Link href="/team">Meet the team</Link></p>
         </div>
-        <ReviewCarousel reviews={REVIEWS.slice(0, 6)} googleUrl={SITE.googleReviews} />
+        <ReviewCarousel reviews={REVIEWS} googleUrl={SITE.googleReviews} />
       </div>
     </section>
   );

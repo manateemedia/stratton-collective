@@ -390,8 +390,8 @@ export function FacilityList({ items, linkBase = true }) {
   );
 }
 
-export function Reviews({ count }) {
-  const list = count ? REVIEWS.slice(0, Math.max(count, 6)) : REVIEWS;
+export function Reviews() {
+  const list = REVIEWS;
   return (
     <section className="band tone-mist" id="reviews">
       <div className="wrap">
