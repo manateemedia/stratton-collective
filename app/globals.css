@@ -779,3 +779,9 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
   .glib-chips button { flex: none; }
   .glib-grid { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* Done Right Guarantee in green (Nicolette, Dec 23, 2026) */
+.offer-g { --ok: #2b7a4b; }
+.offer-g .offer-g-badge, .offer-g .offer-check, .offer-g .kicker { color: var(--ok); }
+.offer-line .offer-check { color: #2b7a4b; }
+.home-hero .offer-line .offer-check { color: #fff; }

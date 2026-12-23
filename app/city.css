@@ -167,3 +167,15 @@
 .fl-visit li span { font-size: .92rem; color: var(--muted); }
 .fl-visit-all { color: var(--ink); font-weight: 700; }
 @media (max-width: 899px) { .fl-visits-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Near-by towns and the "who is behind this page" text run the full width */
+.fl-near-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.fl-near-row .chip { text-align: center; justify-content: center; margin: 0; }
+.fl-near-row .chip-strong:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fl-who-wide { max-width: none; }
+@media (min-width: 900px) {
+  .fl-near-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .fl-near-row .chip { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+  .fl-near-row .chip-strong:last-child:nth-child(odd) { grid-column: auto; }
+  .fl-who-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; margin-top: 30px; font-size: 1rem; }
+}

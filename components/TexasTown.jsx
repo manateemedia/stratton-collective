@@ -46,7 +46,8 @@ export function TexasTown({ t }) {
   const picked = pickNear(HOSPITALS);
   const hospitals = [...picked, ...HOSPITALS.filter((h) => !picked.includes(h) && mi(h) <= 45).sort((a, b) => mi(a) - mi(b)).slice(0, Math.max(0, 5 - picked.length))];
   const own = CARE_FACILITIES.filter((f) => cityOf(f) === t.name);
-  const care = (own.length ? own : pickNear(CARE_FACILITIES)).slice(0, 6);
+  const carePicked = own.length ? own.slice(0, 6) : pickNear(CARE_FACILITIES);
+  const care = [...carePicked, ...CARE_FACILITIES.filter((f) => !carePicked.includes(f) && mi(f) <= 30).sort((a, b) => mi(a) - mi(b)).slice(0, Math.max(0, 5 - carePicked.length))];
   const inTown = hospitals.some((h) => cityOf(h) === t.name);
   const i = TX_TOWNS.findIndex((x) => x.slug === t.slug);
   const price = (n) => PRICING.find((p) => p.name === n).price;
@@ -170,14 +171,13 @@ export function TexasTown({ t }) {
       <section className="band tone-mist">
         <div className="wrap">
           <h2>Near {t.name}</h2>
-          <div className="chips">
+          <div className="chips fl-near-row">
             {near.map((n) => <Link className="chip" key={n.slug} href={`/${n.slug}`}>{n.name}</Link>)}
             <Link className="chip chip-strong" href="/service-areas">All service areas</Link>
           </div>
-          <div className="fl-who">
+          <div className="fl-who fl-who-wide">
             <p><strong>Who is behind this page?</strong> {SITE.name}. {SITE.commissionText} <Link href="/about">About us</Link></p>
-            <p><strong>Read more:</strong> <Link href="/guides/what-id-do-i-need-for-a-notary-in-texas">which IDs Texas accepts</Link> and our other <Link href="/guides">Texas notary guides</Link>. This is general information, not legal advice.</p>
-            <p>Updated December 2026.</p>
+            <p><strong>Read more:</strong> <Link href="/guides/what-id-do-i-need-for-a-notary-in-texas">which IDs Texas accepts</Link> and our other <Link href="/guides">Texas notary guides</Link>. This is general information, not legal advice. Updated December 2026.</p>
           </div>
         </div>
       </section>
