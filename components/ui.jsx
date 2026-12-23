@@ -3,7 +3,6 @@ import Link from "next/link";
 import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/enterprise";
 import { TOWNS } from "@/lib/towns";
-import { FOOTER_FL_CITIES } from "@/lib/floridaFooter";
 import { SERVICES } from "@/lib/services";
 import { PLACE_HUBS, HOSPITALS, JAILS } from "@/lib/places";
 import { IMG, img, srcSet } from "@/lib/images";
@@ -122,11 +121,15 @@ export function Footer() {
               <li key={h.slug}><Link href={`/${h.slug}`}>{h.title}</Link></li>
             ))}
           </ul>
-          <p className="footer-h">Service areas</p>
+          <p className="footer-h">Areas we serve</p>
           <ul>
-            {TOWNS.map((t) => (
-              <li key={t.slug}><Link href={`/${t.slug}`}>Notary in {t.name}</Link></li>
-            ))}
+            <li><Link href="/gainesville-florida">Gainesville</Link></li>
+            <li><Link href="/jacksonville-florida">Jacksonville</Link></li>
+            <li><Link href="/orlando-florida">Orlando</Link></li>
+            <li><Link href="/tampa-florida">Tampa</Link></li>
+            <li><Link href="/miami-florida">Miami</Link></li>
+            <li><Link href="/sarasota-florida">Sarasota</Link></li>
+            <li><Link href="/fort-myers-florida">Fort Myers</Link></li>
             <li><Link href="/florida-mobile-notary">All of Florida</Link></li>
           </ul>
         </div>
@@ -149,15 +152,6 @@ export function Footer() {
             <li><a href={SITE.googleWriteReview}>Leave a Google review</a></li>
           </ul>
         </div>
-      </div>
-      <div className="wrap footer-cities">
-        <p className="footer-h">Mobile notary across Florida</p>
-        <ul>
-          {FOOTER_FL_CITIES.map((c) => (
-            <li key={c.slug}><Link href={`/${c.slug}`}>{c.name}</Link></li>
-          ))}
-          <li><Link href="/florida-mobile-notary">All 67 Florida counties</Link></li>
-        </ul>
       </div>
       <div className="wrap footer-legal">
         <p>© {new Date().getFullYear()} Stratton Collective. Offices in Gainesville and Homosassa, Florida, and Austin, Texas. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
