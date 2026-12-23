@@ -1,9 +1,14 @@
-import { Hero, Split, Pricing, DocTiles, PlaceTiles, Reviews, Faq, CtaBand, AreaLinks, Breadcrumbs } from "@/components/ui";
+import Link from "next/link";
+import { Photo, Faq, CtaBand, Breadcrumbs, JsonLd } from "@/components/ui";
+import { HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
+import { CityReviews, MainDocs, NearbyCare, careNearTown } from "@/components/Florida";
+import { HowItWorks } from "@/components/HowItWorks";
+import { Guarantee, GUARANTEE } from "@/components/Offer";
+import { TOWNS } from "@/lib/towns";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
-import { HowItWorks } from "@/components/HowItWorks";
-import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
+// Same layout as the Gainesville page (Nicolette, Dec 23, 2026). Goes after "mobile notary gainesville fl"; the Gainesville Google ad lands here.
 export const metadata = {
   title: { absolute: `Mobile Notary Gainesville FL | From $75 | ${SITE.rating} Stars` },
   description: `Mobile notary in Gainesville, FL who comes to your home, office, hospital or jail. From $75, same day available, emergency within the hour. ${SITE.rating} stars from ${SITE.reviewCount} Google reviews. Call (352) 443-6272.`,
@@ -21,19 +26,40 @@ const faqs = [
 
 export default function Page() {
   return (
-    <>
+    <div className="fl-page">
       <Breadcrumbs items={[{ name: "Mobile Notary", path: "/mobile-notary" }]} />
-      <Hero kicker="Mobile notary" title="Mobile notary in Gainesville, FL" lead="We come to you, from $75. Same day appointments most days, emergency service within the hour, evenings and weekends. We bring the stamp, the printer and the witnesses." image={IMG.manSigning} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: "Mobile notary in Gainesville, FL", provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: "Gainesville, FL" } }} />
+      <section className="fl-hero">
+        <Photo image={IMG.twoWomenSigning} ratio={0.6} sizes="100vw" priority className="fl-hero-img" />
+        <div className="fl-hero-shade" />
+        <div className="wrap fl-hero-inner">
+          <HeroCard title="Mobile notary in Gainesville, FL" lead="We come to your home, office or hospital room, from $75. Evenings and weekends too." call />
+        </div>
+      </section>
+      <HeroFacts proof={[`${SITE.rating} on Google`, <a href="#reviews" key="r">{SITE.reviewCount} reviews</a>]} />
+      <section className="band" id="pricing">
+        <div className="wrap">
+          <h2>How soon do you need us?</h2>
+          <PriceTiers />
+        </div>
+      </section>
+      <CityReviews name="Gainesville" />
       <HowItWorks />
-      <Reviews />
-      <ValueStack only="In person" tone="tone-mist" title="Everything you get with a mobile visit" />
-      <Guarantee />
-      <Pricing />
-      <DocTiles />
-      <PlaceTiles />
-      <AreaLinks />
-      <Faq items={faqs} />
-      <CtaBand />
-    </>
+      <Guarantee tone="tone-mist" />
+      <MainDocs c={{ slug: "mobile-notary" }} />
+      <NearbyCare c={careNearTown("Gainesville")} />
+      <Faq items={faqs} title="Mobile notary questions" />
+      <section className="band tone-mist">
+        <div className="wrap">
+          <h2>Where we go</h2>
+          <p className="section-lead">Gainesville, the towns around it, and the rest of Florida.</p>
+          <div className="chips">
+            {TOWNS.map((t) => <Link className="chip" key={t.slug} href={`/${t.slug}`}>{t.name}</Link>)}
+            <Link className="chip chip-strong" href="/florida-mobile-notary">All of Florida</Link>
+          </div>
+        </div>
+      </section>
+      <CtaBand title="Need a mobile notary in Gainesville?" />
+    </div>
   );
 }

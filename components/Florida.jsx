@@ -135,7 +135,7 @@ const PICS = {
 const pick = (set, slug, shift = 0) => PICS[set][([...slug].reduce((n, ch) => n + ch.charCodeAt(0), 0) + shift) % PICS[set].length];
 
 // Each card opens the booking chat with that document already ticked (data-cq-doc in components/ChatQuiz.jsx).
-function MainDocs({ c }) {
+export function MainDocs({ c }) {
   const docs = [
     [pick("poa", c.slug), "Powers of attorney", "Power of attorney"],
     [IMG.carDealer, "Car titles and VIN checks", "Vehicle title"],
@@ -164,7 +164,7 @@ function MainDocs({ c }) {
   );
 }
 
-function CityReviews({ name }) {
+export function CityReviews({ name }) {
   const team = SITE.chatTeam.map((t) => t[0].toUpperCase() + t.slice(1));
   return (
     <section className="band tone-mist" id="reviews">
