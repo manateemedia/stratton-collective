@@ -8,7 +8,7 @@ const WIDTHS = [500, 960, 1280, 1920]; // sizes Wikimedia serves
 export function TownPhoto({ slug, ratio, sizes, priority, className = "" }) {
   const p = TOWN_PHOTOS[slug] || IMG.manateesSpring;
   if (!p.wiki) return <Photo image={p} ratio={ratio} sizes={sizes} priority={priority} className={className} />;
-  return <img className={`photo ${className}`} src={src(p, 1280)} srcSet={WIDTHS.filter((w) => w < p.w).map((w) => `${src(p, w)} ${w}w`).join(", ")} sizes={sizes} alt={p.alt} width={1200} height={Math.round(1200 * ratio)} style={{ objectFit: "cover", aspectRatio: priority ? undefined : `1 / ${ratio}` }} loading={priority ? "eager" : "lazy"} decoding="async" />;
+  return <img className={`photo ${className}`} src={src(p, 1280)} srcSet={WIDTHS.filter((w) => w < p.w).map((w) => `${src(p, w)} ${w}w`).join(", ")} sizes={sizes} alt={p.alt} width={1200} height={Math.round(1200 * ratio)} loading={priority ? "eager" : "lazy"} decoding="async" />;
 }
 
 export function TownCredit({ slug }) {
