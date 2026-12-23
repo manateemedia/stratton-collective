@@ -3,7 +3,7 @@ import { HOSPITALS } from "@/lib/places";
 import { CARE_FACILITIES } from "@/lib/carehomes";
 import "@/app/florida.css";
 import { Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, DocTiles, Pricing, Photo } from "@/components/ui";
-import { HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
+import { BedsideChecks, HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
 import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { IMG } from "@/lib/images";
@@ -249,9 +249,10 @@ export function NearbyCare({ c }) {
           <div className="wrap">
             <h2>Hospitals and care homes near {c.name}</h2>
             <p className="section-lead">We come to the room for powers of attorney, health care forms, wills and more. The patient needs ID and has to understand what they are signing.</p>
-            <div className={`fl-visits-grid${c.hospitals.length && c.nursing.length ? "" : " is-one"}`}>
+            <div className="fl-visits-grid">
               <VisitList title={c.hospFar ? "Closest hospitals" : `Hospitals in and near ${c.name}`} items={c.hospitals.slice(0, 6)} more={["/hospital-notary-gainesville", "More hospitals we visit"]} />
               <VisitList title="Nursing homes and rehab" items={c.nursing.slice(0, 6)} />
+              {!(c.hospitals.length && c.nursing.length) && <BedsideChecks />}
             </div>
             <p className="fl-pnote">Somewhere else? We go to assisted living, memory care and hospice too. <a href={SITE.bookMobile}>Book a bedside visit</a></p>
             <p className="small muted">Names and addresses are mostly from Medicare's public lists. We are an independent notary and are not affiliated with these places.</p>
