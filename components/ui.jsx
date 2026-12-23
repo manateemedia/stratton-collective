@@ -1,3 +1,4 @@
+import { PriceTiers } from "@/components/Tiers";
 import Link from "next/link";
 import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/enterprise";
@@ -120,12 +121,6 @@ export function Footer() {
               <li key={h.slug}><Link href={`/${h.slug}`}>{h.title}</Link></li>
             ))}
           </ul>
-          <p className="footer-h">Service areas</p>
-          <ul>
-            {TOWNS.map((t) => (
-              <li key={t.slug}><Link href={`/${t.slug}`}>Notary in {t.name}</Link></li>
-            ))}
-          </ul>
         </div>
         <div>
           <p className="footer-h">Company</p>
@@ -143,6 +138,15 @@ export function Footer() {
             <li><Link href="/contact">Contact</Link></li>
           </ul>
         </div>
+      </div>
+      <div className="wrap footer-cities">
+        <p className="footer-h">Mobile notary near you</p>
+        <ul>
+          {TOWNS.map((t) => (
+            <li key={t.slug}><Link href={`/${t.slug}`}>{t.name}</Link></li>
+          ))}
+          <li><Link href="/service-areas">All service areas</Link></li>
+        </ul>
       </div>
       <div className="wrap footer-legal">
         <p>© {new Date().getFullYear()} The Homosassa Notary, a <a href="https://strattoncollective.org/locations">Stratton Collective location</a>, Homosassa, Florida. I am not an attorney licensed to practice law in the State of Florida, and I may not give legal advice or accept fees for legal advice.</p>
@@ -370,8 +374,8 @@ export function FacilityList({ items, linkBase = true }) {
   );
 }
 
-export function Reviews({ count }) {
-  const list = count ? REVIEWS.slice(0, Math.max(count, 6)) : REVIEWS;
+export function Reviews() {
+  const list = REVIEWS;
   return (
     <section className="band tone-mist" id="reviews">
       <div className="wrap">
@@ -389,30 +393,11 @@ export function Reviews({ count }) {
 export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
   return (
     <section className={`band ${tone}`} id="pricing">
-      <div className="wrap price-wrap">
-        <div>
-          <h2>{title}</h2>
-          <p className="muted">Choose how soon you need us. The exact price shows before you confirm.</p>
-          <Photo image={IMG.inkStamps} ratio={0.6} className="price-photo" sizes="(max-width: 900px) 100vw, 40vw" />
-        </div>
-        <div className="fee-sheet">
-          <p className="fee-title">Fee schedule</p>
-          <table>
-            <tbody>
-              {PRICING.map((p) => (
-                <tr key={p.name}>
-                  <th scope="row">{p.name}<span>{p.when}</span></th>
-                  <td>{p.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <ul>
-            {ADDONS.map((a) => <li key={a}>{a}</li>)}
-          </ul>
-          <p className="small muted">Florida law sets the maximum notary fee for each notarial act ($10 per act, up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
-          <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
-        </div>
+      <div className="wrap">
+        <h2>{title}</h2>
+        <p className="muted">Choose how soon you need us. You see the exact price before you confirm.</p>
+        <PriceTiers />
+        <p className="small muted tier-fine">Jail and prison visits are $175. Florida law caps the notary fee itself at $10 per notarial act; the rest covers travel, time and printing.</p>
       </div>
     </section>
   );
@@ -495,7 +480,7 @@ export function AreaLinks({ current }) {
       <div className="wrap split">
         <div className="split-media"><Photo image={IMG.paynesPrairie} ratio={0.62} /></div>
         <div className="split-copy">
-          <h2>Mobile notary across Citrus County</h2>
+          <h2>Mobile notary across Citrus and Hernando counties</h2>
           <p>We drive to you in all of these towns, and online notarization works from anywhere.</p>
           <div className="chips">
             {TOWNS.filter((t) => t.slug !== current).map((t) => (

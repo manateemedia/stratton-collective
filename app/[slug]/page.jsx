@@ -8,20 +8,7 @@ import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { CARE_FACILITIES, careBySlug, KIND } from "@/lib/carehomes";
 import { VenuePage } from "@/components/Venue";
-
-const TOWN_IMAGES = {
-  "austin-texas": [IMG.officeMeeting, IMG.twoWomenSigning],
-  "round-rock-texas": [IMG.houseKeys, IMG.hospitalLobby],
-  "cedar-park-texas": [IMG.houseModel, IMG.signingTable],
-  "pflugerville-texas": [IMG.livingRoom, IMG.houseKeys],
-  "georgetown-texas": [IMG.seniorCouple, IMG.lastWill],
-  "leander-texas": [IMG.houseBlueprint, IMG.businessDoc],
-  "kyle-texas": [IMG.hospitalLobby, IMG.houseModel],
-  "buda-texas": [IMG.cafeTable, IMG.penOnPaper],
-  "lakeway-texas": [IMG.livingRoom, IMG.fountainPen],
-  "bee-cave-texas": [IMG.officeMeeting, IMG.handshakeDocs],
-  "manor-texas": [IMG.houseKeys, IMG.manSigning],
-};
+import { HomTown } from "@/components/HomTown";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -46,7 +33,7 @@ export async function generateMetadata({ params }) {
     const hosp = isHospital(pl);
     return {
       title: { absolute: hosp ? `${pl.seoTitle} | The Homosassa Notary` : `${pl.short} Notary | $175 Inmate Notary Visits | The Homosassa Notary` },
-      description: hosp ? `Need a notary at ${pl.name}? We come to the patient's bedside at ${pl.address}${pl.withinHour ? ", within 1 hour" : ", often the same day"}. Powers of attorney, healthcare surrogates, wills. Witnesses brought along. Call ${SITE.phone}.` : `${pl.intro} ${pl.address}. Call ${SITE.phone}.`.slice(0, 300),
+      description: hosp ? `Need a notary at ${pl.name}? We come to the patient's bedside at ${pl.address}. Same day services available. Powers of attorney, healthcare surrogates, wills. Witnesses brought along. Call ${SITE.phone}.` : `${pl.intro} ${pl.address}. Call ${SITE.phone}.`.slice(0, 300),
       alternates: { canonical: `/${pl.slug}` },
     };
   }
@@ -71,7 +58,7 @@ export default async function Page({ params }) {
   const pl = placeBySlug(slug);
   if (pl) return isHospital(pl) ? <VenuePage v={pl} /> : <PlacePage p={pl} />;
   const t = townBySlug(slug);
-  if (t) return <TownPage t={t} />;
+  if (t) return <HomTown t={t} />;
   notFound();
 }
 
@@ -101,35 +88,6 @@ function ServicePage({ s }) {
       <Faq items={s.faqs} />
       <DocTiles title="Other documents we notarize" limit={8} />
       <CtaBand />
-    </>
-  );
-}
-
-function TownPage({ t }) {
-  const [hero, side] = TOWN_IMAGES[t.slug] || [IMG.stampOnDoc, IMG.manSigning];
-  const faqs = [
-    [`Do you really come to ${t.name}?`, `Yes. We travel to homes, offices, hospitals and senior living in ${t.name} and across ${t.county}. Travel cost depends on distance and shows before you book.`],
-    [`Can I get a same day notary in ${t.name}?`, "Most days, yes. Call or text for the fastest answer, or book online and we will confirm within the hour."],
-    [`Is there a notary open on weekends near ${t.name}?`, "Yes. We work 7 days a week, 6am to 10pm."],
-    ["Is there an online option?", "Yes. Florida online notarization by live video is available 7 days a week from anywhere."],
-  ];
-  return (
-    <>
-      <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: `${t.name}, FL`, path: `/${t.slug}` }]} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${t.name}, FL`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${t.name}, FL` } }} />
-      <Hero kicker={`${t.name}, ${t.county}`} title={`Mobile notary in ${t.name}, Florida`} lead={t.intro} image={hero} />
-      <Reviews count={3} />
-      <Split image={side} title={`How we help people in ${t.name}`}>
-        {t.focus.map(([h, d]) => (
-          <p key={h}><strong>{h}.</strong> {d}</p>
-        ))}
-        <p className="muted small">Places we often go in and around {t.name}: {t.places.join(", ")}.</p>
-      </Split>
-      <DocTiles title={`Documents we notarize in ${t.name}`} />
-      <Pricing tone="tone-mist" />
-      <Faq items={faqs} />
-      <AreaLinks current={t.slug} />
-      <CtaBand title={`Need a notary in ${t.name}?`} />
     </>
   );
 }
