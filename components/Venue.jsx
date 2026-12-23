@@ -14,7 +14,7 @@ import { SITE, PRICING, REVIEWS } from "@/lib/site";
 // The part that is only here: "Can they sign today?", the question every family has at the bedside.
 
 // Warm photos of people. We do not show stock photos of hospital buildings, since they are not the real building.
-const PEOPLE = [IMG.holdingHands, IMG.coupleCouch, IMG.wheelchairRoom, IMG.laughingTogether, IMG.parkWheelchair, IMG.walkerAssist];
+const PEOPLE = [IMG.holdingHands, IMG.coupleCouch, IMG.seniorCouple, IMG.laughingTogether, IMG.gardenFlowers, IMG.walkerAssist];
 const TX = SITE.region === "TX";
 
 const DOCS = [
@@ -57,7 +57,7 @@ function normalize(v) {
   return {
     hospital, kind: v.kind, label: k.label, hub: k.hub, hubName: k.hubName, who: k.resident,
     name: v.name, short: v.short, address: v.address, formerly: v.formerly, area: v.area,
-    blurb: v.blurb, tips: null, hero: v.images[0], local,
+    blurb: v.blurb, tips: null, hero: v.images.find((x) => ![IMG.wheelchairRoom, IMG.agedHands, IMG.restingHand, IMG.ivStand].includes(x)) || IMG.coupleCouch, local,
     checkin: v.kind === "hospice" ? "Front desk, then the nurse on duty" : "Front desk",
   };
 }
@@ -93,7 +93,7 @@ export function VenuePage({ v }) {
       <section className="fl-hero">
         <Photo image={d.hero} ratio={0.7} sizes="(max-width: 960px) 100vw, 64vw" priority className="fl-hero-img" />
         <div className="wrap fl-hero-inner">
-          <HeroCard small={d.hospital ? "Bedside notary at" : "Notary at"} place={d.name} lead={d.blurb} book={d.hospital ? "Book a bedside visit" : "Book a visit"} call />
+          <HeroCard small={d.hospital ? "Bedside notary at" : "Notary at"} place={d.name} lead={d.hospital ? "We come to the room, so nobody has to leave the bedside." : d.blurb} book={d.hospital ? "Book a bedside visit" : "Book a visit"} call />
         </div>
       </section>
       <HeroFacts proof={["Same day", "services available"]} />
@@ -141,6 +141,7 @@ export function VenuePage({ v }) {
           <div>
             <h2>Meeting you at {d.short}</h2>
             <p className="vn-addr">{d.formerly && <>Formerly {d.formerly}. </>}{d.address}</p>
+            {d.hospital && <p className="vn-intro">{d.blurb}</p>}
             <ul>{tips(d).map((t) => <li key={t}>{t}</li>)}</ul>
             <a className="btn btn-ink" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener noreferrer">Get directions</a>
           </div>
