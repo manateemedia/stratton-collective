@@ -1,3 +1,4 @@
+import { PriceTiers } from "@/components/Tiers";
 import Link from "next/link";
 import { SITE, PRICING, ADDONS, REVIEWS } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/enterprise";
@@ -423,30 +424,11 @@ export function Reviews({ count }) {
 export function Pricing({ title = "Mobile notary pricing", tone = "" }) {
   return (
     <section className={`band ${tone}`} id="pricing">
-      <div className="wrap price-wrap">
-        <div>
-          <h2>{title}</h2>
-          <p className="muted">Choose how soon you need us. The exact price shows before you confirm.</p>
-          <Photo image={IMG.inkStamps} ratio={0.6} className="price-photo" sizes="(max-width: 900px) 100vw, 40vw" />
-        </div>
-        <div className="fee-sheet">
-          <p className="fee-title">Fee schedule</p>
-          <table>
-            <tbody>
-              {PRICING.map((p) => (
-                <tr key={p.name}>
-                  <th scope="row">{p.name}<span>{p.when}</span></th>
-                  <td>{p.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <ul>
-            {ADDONS.map((a) => <li key={a}>{a}</li>)}
-          </ul>
-          <p className="small muted">Texas law sets the maximum notary fee for each notarial act (for example, $10 for an acknowledgment, plus up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
-          <a className="btn btn-ink" href={SITE.bookMobile}>See open times</a>
-        </div>
+      <div className="wrap">
+        <h2>{title}</h2>
+        <p className="muted">Choose how soon you need us. You see the exact price before you confirm.</p>
+        <PriceTiers />
+        <p className="small muted tier-fine">Jail and prison visits are $175. Texas law sets the maximum notary fee for each notarial act (for example, $10 for an acknowledgment, plus up to $25 for an online notarization). Travel, time and printing are separate service fees agreed before we come.</p>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import "@/app/city.css";
 import { Faq, CtaBand, Breadcrumbs, JsonLd, Photo } from "@/components/ui";
+import { HeroCard, PriceTiers } from "@/components/Tiers";
 import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { SITE, PRICING, REVIEWS } from "@/lib/site";
@@ -84,25 +85,14 @@ export function TexasTown({ t }) {
         <Photo image={HERO[t.slug] || at("hero", i)} ratio={0.6} sizes="100vw" priority className="fl-hero-img" />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
-          <div className="fl-card">
-            <h1>Mobile notary in {t.name}, Texas</h1>
-            <p className="fl-rating">Texas commissioned, bonded and insured</p>
-            <p className="fl-lead">{t.intro}</p>
-            <p className="fl-price"><strong>{PRICING[0].price}</strong> · 7 days a week, 6am to 10pm</p>
-            <a className="btn btn-call fl-main" href={SITE.bookMobile}>Book a notary in {t.name}</a>
-            <GuaranteeLine />
-            <p className="fl-call">Rather sign by video? <a href={SITE.bookOnline}>Notarize online</a></p>
-          </div>
+          <HeroCard title={`Mobile notary in ${t.name}, Texas`} lead={t.intro} top="Commissioned, bonded and insured" book={`Book in ${t.name}`} />
         </div>
       </section>
 
       <section className="band" id="pricing">
         <div className="wrap">
           <h2>How soon do you need us?</h2>
-          <ul className="fl-prices">
-            {PRICING.map((p) => <li key={p.name}><span><strong>{p.name}</strong>{p.when}</span><b>{p.price}</b></li>)}
-          </ul>
-          <p className="fl-pnote">Printing up to 20 pages is free. Witnesses are $40 each if you need us to bring them.</p>
+          <PriceTiers />
         </div>
       </section>
 
