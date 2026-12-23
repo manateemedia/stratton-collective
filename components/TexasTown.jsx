@@ -5,7 +5,7 @@ import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { SITE, PRICING, REVIEWS } from "@/lib/site";
 import { IMG } from "@/lib/images";
-import { TX_TOWNS, TX_NEAR } from "@/lib/texasTowns";
+import { TX_TOWNS, TX_NEAR, TX_GEO } from "@/lib/texasTowns";
 import { HOSPITALS } from "@/lib/places";
 import { CARE_FACILITIES } from "@/lib/carehomes";
 
@@ -38,7 +38,13 @@ export function TexasTown({ t }) {
   const cities = TX_NEAR[t.slug] || [t.name];
   const rank = (f) => cities.indexOf(cityOf(f));
   const pickNear = (list) => list.filter((f) => rank(f) >= 0).sort((a, b) => rank(a) - rank(b)).slice(0, 6);
-  const hospitals = pickNear(HOSPITALS);
+  const mi = (f) => {
+    const [a, b] = [TX_GEO[t.name], TX_GEO[cityOf(f)]];
+    return a && b ? Math.hypot((a[0] - b[0]) * 69, (a[1] - b[1]) * 60) : 999;
+  };
+  // Closest first, then fill up to five so the list never looks empty.
+  const picked = pickNear(HOSPITALS);
+  const hospitals = [...picked, ...HOSPITALS.filter((h) => !picked.includes(h) && mi(h) <= 45).sort((a, b) => mi(a) - mi(b)).slice(0, Math.max(0, 5 - picked.length))];
   const own = CARE_FACILITIES.filter((f) => cityOf(f) === t.name);
   const care = (own.length ? own : pickNear(CARE_FACILITIES)).slice(0, 6);
   const inTown = hospitals.some((h) => cityOf(h) === t.name);
