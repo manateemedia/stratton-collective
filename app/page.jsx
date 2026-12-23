@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomeHero, ThatEasy, Split, DocTiles, PlaceTiles, Reviews, Pricing, Steps, Faq, CtaBand, FloridaLinks, BookButtons } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import { HowItWorks } from "@/components/HowItWorks";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <HowItWorks />
       <Reviews />
       <ThatEasy />
       <Guarantee />

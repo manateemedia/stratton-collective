@@ -231,6 +231,7 @@ export function HomeHero() {
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>
           </div>
+          <a className="hero-how" href="#how-it-works">New to this? See how a visit works</a>
           <a className="hero-rating" href={SITE.googleReviews}>
             <span className="stars" aria-hidden>★★★★★</span>
             <span><strong>{SITE.rating}</strong> from {SITE.reviewCount} Google reviews</span>
