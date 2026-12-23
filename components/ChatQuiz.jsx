@@ -53,7 +53,7 @@ const usPhone = (v) => { const d = v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/,
 
 const Faces = ({ small, big, online, team }) => (
   <span className={`cq-faces ${small ? "cq-faces-sm" : ""} ${big ? "cq-faces-lg" : ""} ${big && team.length > 3 ? "cq-faces-many" : ""} ${online ? "" : "cq-off"}`} aria-hidden="true">
-    {(big ? team : team.slice(0, 3)).map((id) => <img key={id} src={`/team/${id}-sm.jpg`} alt="" width="44" height="44" />)}
+    {(big ? team : team.slice(0, 3)).map((id) => <img key={id} src={`/team/${id}-sm.jpg?v=2`} alt="" width="44" height="44" />)}
     {!big && team.length > 3 && <b className="cq-more">+{team.length - 3}</b>}
     <i className="cq-dot" />
   </span>
@@ -177,7 +177,12 @@ export default function ChatQuiz({ site }) {
       // data-cq-kind="mobile" or "online" skips the first question, data-cq-place="Zilker Park" remembers the spot.
       if (kind === "mobile" || kind === "online") {
         setA({ kind, when: "", place: el.getAttribute("data-cq-place") || "", preset: true });
-        setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false);
+        setDi(0); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false);
+        // data-cq-doc="Deed" (the document cards on city pages) ticks that document ahead of time. A document that is
+        // not in the quiz's own list goes in the "Something else" box.
+        const doc = el.getAttribute("data-cq-doc") || "";
+        const known = doc && DETAILS.find((d) => d.key === "doc").opts.includes(doc);
+        setSel(known ? [doc] : []); setTyping(!!doc && !known); setDraft(doc && !known ? doc : "");
         setStep("when");
       } else if (aRef.current.preset) {
         // A plain "Book a notary" button always lets them choose in person or online, even if an earlier

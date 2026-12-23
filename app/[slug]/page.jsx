@@ -2,30 +2,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, AreaLinks, JsonLd, Bring, DocTiles, FacilityList, PlaceTiles } from "@/components/ui";
 import { HOSPITALS, JAILS, EVERYDAY, placeBySlug, isHospital, everydayBySlug, ONE_HOUR_PROMISE, ONE_HOUR_FINE_PRINT } from "@/lib/places";
-import { TOWNS, townBySlug } from "@/lib/towns";
+import { TX_TOWNS, txTownBySlug } from "@/lib/texasTowns";
+import { TexasTown } from "@/components/TexasTown";
 import { SERVICES, serviceBySlug } from "@/lib/services";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { CARE_FACILITIES, careBySlug, KIND } from "@/lib/carehomes";
 import { VenuePage } from "@/components/Venue";
 
-const TOWN_IMAGES = {
-  "austin-texas": [IMG.officeMeeting, IMG.twoWomenSigning],
-  "round-rock-texas": [IMG.houseKeys, IMG.hospitalLobby],
-  "cedar-park-texas": [IMG.houseModel, IMG.signingTable],
-  "pflugerville-texas": [IMG.livingRoom, IMG.houseKeys],
-  "georgetown-texas": [IMG.seniorCouple, IMG.lastWill],
-  "leander-texas": [IMG.houseBlueprint, IMG.businessDoc],
-  "kyle-texas": [IMG.hospitalLobby, IMG.houseModel],
-  "buda-texas": [IMG.cafeTable, IMG.penOnPaper],
-  "lakeway-texas": [IMG.livingRoom, IMG.fountainPen],
-  "bee-cave-texas": [IMG.officeMeeting, IMG.handshakeDocs],
-  "manor-texas": [IMG.houseKeys, IMG.manSigning],
-};
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [...TOWNS, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY, ...CARE_FACILITIES].map((x) => ({ slug: x.slug }));
+  return [...TX_TOWNS, ...SERVICES, ...HOSPITALS, ...JAILS, ...EVERYDAY, ...CARE_FACILITIES].map((x) => ({ slug: x.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -50,11 +38,11 @@ export async function generateMetadata({ params }) {
       alternates: { canonical: `/${pl.slug}` },
     };
   }
-  const t = townBySlug(slug);
+  const t = txTownBySlug(slug);
   if (t)
     return {
       title: `Mobile Notary ${t.name}, TX | Same Day Service`,
-      description: `Mobile notary in ${t.name}, TX and ${t.county}. We come to your home, office or hospital, 7 days a week. Online notary too. Texas commissioned, bonded and insured. Call ${SITE.phone}.`,
+      description: `Mobile notary in ${t.name}, TX and ${t.county} County. We come to your home, office or hospital, 7 days a week. Online notary too. Texas commissioned, bonded and insured. Call ${SITE.phone}.`,
       alternates: { canonical: `/${t.slug}` },
     };
   return {};
@@ -70,8 +58,8 @@ export default async function Page({ params }) {
   if (cf) return <VenuePage v={cf} />;
   const pl = placeBySlug(slug);
   if (pl) return isHospital(pl) ? <VenuePage v={pl} /> : <PlacePage p={pl} />;
-  const t = townBySlug(slug);
-  if (t) return <TownPage t={t} />;
+  const t = txTownBySlug(slug);
+  if (t) return <TexasTown t={t} />;
   notFound();
 }
 
@@ -101,35 +89,6 @@ function ServicePage({ s }) {
       <Faq items={s.faqs} />
       <DocTiles title="Other documents we notarize" limit={8} />
       <CtaBand />
-    </>
-  );
-}
-
-function TownPage({ t }) {
-  const [hero, side] = TOWN_IMAGES[t.slug] || [IMG.stampOnDoc, IMG.manSigning];
-  const faqs = [
-    [`Do you really come to ${t.name}?`, `Yes. We travel to homes, offices, hospitals and senior living in ${t.name} and across ${t.county}. Travel cost depends on distance and shows before you book.`],
-    [`Can I get a same day notary in ${t.name}?`, "Most days, yes. Call or text for the fastest answer, or book online and we will confirm within the hour."],
-    [`Is there a notary open on weekends near ${t.name}?`, "Yes. We work 7 days a week, 6am to 10pm."],
-    ["Is there an online option?", "Yes. Texas online notarization by live video is available 7 days a week from anywhere."],
-  ];
-  return (
-    <>
-      <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: `${t.name}, TX`, path: `/${t.slug}` }]} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${t.name}, TX`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${t.name}, TX` } }} />
-      <Hero kicker={`${t.name}, ${t.county}`} title={`Mobile notary in ${t.name}, Texas`} lead={t.intro} image={hero} />
-      <Reviews count={3} />
-      <Split image={side} title={`How we help people in ${t.name}`}>
-        {t.focus.map(([h, d]) => (
-          <p key={h}><strong>{h}.</strong> {d}</p>
-        ))}
-        <p className="muted small">Places we often go in and around {t.name}: {t.places.join(", ")}.</p>
-      </Split>
-      <DocTiles title={`Documents we notarize in ${t.name}`} />
-      <Pricing tone="tone-mist" />
-      <Faq items={faqs} />
-      <AreaLinks current={t.slug} />
-      <CtaBand title={`Need a notary in ${t.name}?`} />
     </>
   );
 }
