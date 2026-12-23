@@ -3,6 +3,7 @@ import { HomeHero, ThatEasy, Split, PlaceTiles, Reviews, Pricing, Faq, CtaBand, 
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
+import { HowItWorks } from "@/components/HowItWorks";
 
 export const metadata = {
   title: { absolute: "Mobile Notary Austin TX | Same Day, 7 Days | The ATX Notary" },
@@ -26,6 +27,7 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <HowItWorks />
       <Reviews />
       <ThatEasy />
       <Guarantee />

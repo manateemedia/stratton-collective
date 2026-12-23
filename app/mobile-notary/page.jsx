@@ -1,6 +1,7 @@
-import { Hero, Split, Pricing, DocTiles, PlaceTiles, Reviews, Steps, Faq, CtaBand, AreaLinks, Breadcrumbs } from "@/components/ui";
+import { Hero, Split, Pricing, DocTiles, PlaceTiles, Reviews, Faq, CtaBand, AreaLinks, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
+import { HowItWorks } from "@/components/HowItWorks";
 
 export const metadata = {
   title: "Mobile Notary Austin TX | We Come to You Today",
@@ -22,17 +23,8 @@ export default function Page() {
     <>
       <Breadcrumbs items={[{ name: "Mobile Notary", path: "/mobile-notary" }]} />
       <Hero kicker="Mobile notary" title="Notarized today, at your door in Austin" lead="Same day appointments most days, emergency service within the hour, evenings and weekends. We bring the stamp, the printer and witnesses if you need them." image={IMG.manSigning} />
+      <HowItWorks />
       <Reviews />
-      <section className="band">
-        <div className="wrap">
-          <h2>How a mobile appointment works</h2>
-          <Steps items={[
-            ["Book online or call", "Choose a time and tell us what you are signing. We call to confirm within the hour."],
-            ["We travel to you", "Your home, office, hospital or anywhere else in Texas."],
-            ["Sign with confidence", "We check ID, witness the signing, stamp and record it in our Texas notary record book."],
-          ]} />
-        </div>
-      </section>
       <ValueStack only="In person" tone="tone-mist" title="Everything you get with a mobile visit" />
       <Guarantee />
       <Pricing />
