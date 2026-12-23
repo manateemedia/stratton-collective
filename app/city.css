@@ -153,3 +153,17 @@
 .tx-county { padding: 0 0 26px; }
 .tx-county h2 { font-size: 1.5rem; margin-bottom: 12px; }
 @media (max-width: 899px) { .fl-team-few .fl-faces { justify-content: space-evenly; } .fl-team-few .fl-faces img { flex: 0 0 26%; } }
+
+/* Hospitals and care homes on a town page */
+.fl-care .section-lead { max-width: 64ch; }
+.fl-visits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 22px; }
+.fl-visits-grid.is-one { grid-template-columns: minmax(0, 640px); }
+.fl-visit h3 { font-family: var(--serif); color: var(--ink-deep); font-size: 1.3rem; margin: 0 0 6px; }
+.fl-visit ul { list-style: none; margin: 0 0 12px; padding: 0; border-top: 2px solid var(--ink); }
+.fl-visit li a { display: block; padding: 12px 26px 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); position: relative; }
+.fl-visit li a::after { content: "\203A"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--seal); }
+.fl-visit li a:hover strong { text-decoration: underline; }
+.fl-visit li strong { display: block; color: var(--ink-deep); }
+.fl-visit li span { font-size: .92rem; color: var(--muted); }
+.fl-visit-all { color: var(--ink); font-weight: 700; }
+@media (max-width: 899px) { .fl-visits-grid { grid-template-columns: 1fr; gap: 28px; } }

@@ -34,7 +34,7 @@ export default function Page() {
       <Reviews count={3} />
       <section className="band">
         <div className="wrap">
-          <h2>All hospitals we visit</h2>
+          <h2>All hospitals we visit in Austin and Central Texas</h2>
           <p className="muted section-lead">Pick a hospital for parking and check-in tips and what families usually need signed there.</p>
           <FacilityList items={HOSPITALS} />
           <p className="disclaimer">We are an independent mobile notary and are not affiliated with these hospitals.</p>

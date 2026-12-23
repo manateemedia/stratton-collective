@@ -5,7 +5,9 @@ import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { SITE, PRICING, REVIEWS } from "@/lib/site";
 import { IMG } from "@/lib/images";
-import { TX_TOWNS } from "@/lib/texasTowns";
+import { TX_TOWNS, TX_NEAR } from "@/lib/texasTowns";
+import { HOSPITALS } from "@/lib/places";
+import { CARE_FACILITIES } from "@/lib/carehomes";
 
 // Texas city page. Same layout as the Florida city pages on strattoncollective.org (components/Florida.jsx there),
 // with Texas rules. No owner name, no review count and no distance from Austin on this site.
@@ -19,7 +21,27 @@ const SETS = {
 };
 const at = (set, i) => SETS[set][i % SETS[set].length];
 
+const cityOf = (f) => f.city || (f.address.match(/, ([^,]+), TX/) || [])[1];
+
+function VisitList({ title, items, more }) {
+  if (!items.length) return null;
+  return (
+    <div className="fl-visit">
+      <h3>{title}</h3>
+      <ul>{items.map((h) => <li key={h.slug}><Link href={`/${h.slug}`}><strong>{h.name}</strong><span>{h.address}</span></Link></li>)}</ul>
+      <Link className="fl-visit-all" href={more[0]}>{more[1]}</Link>
+    </div>
+  );
+}
+
 export function TexasTown({ t }) {
+  const cities = TX_NEAR[t.slug] || [t.name];
+  const rank = (f) => cities.indexOf(cityOf(f));
+  const pickNear = (list) => list.filter((f) => rank(f) >= 0).sort((a, b) => rank(a) - rank(b)).slice(0, 6);
+  const hospitals = pickNear(HOSPITALS);
+  const own = CARE_FACILITIES.filter((f) => cityOf(f) === t.name);
+  const care = (own.length ? own : pickNear(CARE_FACILITIES)).slice(0, 6);
+  const inTown = hospitals.some((h) => cityOf(h) === t.name);
   const i = TX_TOWNS.findIndex((x) => x.slug === t.slug);
   const price = (n) => PRICING.find((p) => p.name === n).price;
   const seat = t.seat === t.name ? `${t.name} is the county seat` : `the county seat is ${t.seat}`;
@@ -41,7 +63,7 @@ export function TexasTown({ t }) {
     ["My ID is expired, or my name changed. Is that a problem?", "Tell us before the visit. In Texas you should have a current ID with your photo and signature. If yours has expired, or your ID and your document show different names, there may be another way to identify you, but we have to plan it first."],
     ["Do I need witnesses?", "It depends on the document. A Texas will needs two witnesses. A Texas statutory power of attorney and most deeds need a notary, not witnesses, though a bank or title company may ask for them. We can bring witnesses for $40 each."],
     ["Can one of us sign somewhere else?", `Yes. One person can sign with us in ${t.name} and another can usually sign online by live video from a different city or state. Tell us when you book.`],
-    [`Do you visit hospitals and care homes near ${t.name}?`, `Yes, we come to the room${t.hospital ? `, including ${t.hospital}` : ""}. The patient needs ID and has to be awake and understand what they are signing. We are not affiliated with any hospital or care home.`],
+    [`Do you visit hospitals and care homes near ${t.name}?`, `Yes, we come to the room${hospitals.length ? `, including at ${hospitals.slice(0, 2).map((h) => h.name).join(" and ")}` : ""}. The patient needs ID and has to be awake and understand what they are signing. We are not affiliated with any hospital or care home.`],
     [`Where in ${t.name} do you go?`, `Anywhere in the area, including ${t.areas.join(", ")}. Your home, office, a coffee shop or a parking lot all work.${t.zips.length && t.zips.length <= 14 ? ` ${t.name} mailing ZIP ${t.zips.length > 1 ? "codes" : "code"}: ${t.zips.join(", ")}.` : ""}`],
     [`Where are deeds from ${t.name} recorded?`, `With the county clerk in the county where the property sits. For most of ${t.name} that is ${t.county} County (${seat}). We notarize the signatures. Recording is a separate step.`],
     GUARANTEE.faq,
@@ -104,6 +126,21 @@ export function TexasTown({ t }) {
           </div>
         </div>
       </section>
+
+      {hospitals.length > 0 && (
+        <section className="band fl-care">
+          <div className="wrap">
+            <h2>Hospitals and care homes near {t.name}</h2>
+            <p className="section-lead">We come to the room for powers of attorney, medical forms, wills and more. The patient needs ID and has to understand what they are signing.</p>
+            <div className={`fl-visits-grid${care.length ? "" : " is-one"}`}>
+              <VisitList title={inTown ? `Hospitals in and near ${t.name}` : "Closest hospitals we visit"} items={hospitals} more={["/hospital-notary-austin", "All hospitals we visit"]} />
+              <VisitList title="Assisted living, nursing and rehab" items={care} more={["/assisted-living-notary-austin", "All care homes we visit"]} />
+            </div>
+            <p className="fl-pnote">Somewhere else? We go to other hospitals, assisted living, memory care and rehab too. <a href={SITE.bookMobile}>Book a bedside visit</a></p>
+            <p className="small muted">We are an independent notary and are not affiliated with these places.</p>
+          </div>
+        </section>
+      )}
 
       <Guarantee tone="tone-mist" />
 
