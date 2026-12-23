@@ -5,23 +5,42 @@ import { GUARANTEE } from "@/lib/guarantee";
 // Same file on the Florida and Texas sites. Styles: end of app/globals.css.
 const Tick = () => <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
-// top: the small line above the title. Then title, one sentence, three facts, two buttons.
-export function HeroCard({ title, lead, top, book = "Book a notary" }) {
+// Our ink stamp, on the corner of the card.
+function CardStamp() {
+  const n = SITE.name.toUpperCase();
+  const long = n.length > 17;
   return (
-    <div className="fl-card hc">
-      {top && <div className="hc-top">{top}</div>}
-      <h1>{title}</h1>
+    <svg className="hc-stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="hcRing" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+      <circle cx="60" cy="60" r="57" fill="#fff" stroke="currentColor" strokeWidth="2.5" />
+      <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <text fontSize={long ? 9.4 : 10.5} fill="currentColor" fontWeight="700"><textPath href="#hcRing" textLength="270">{`WE COME TO YOU ✦ ${n} ✦ `}</textPath></text>
+      <path d="M46 61l10 10 19-21" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// The card on the photo: title, one sentence, one button, one link. Nothing else goes in here.
+export function HeroCard({ title, lead }) {
+  const [first, place] = title.split(/ in (.+)/);
+  return (
+    <div className="hc">
+      <CardStamp />
+      <h1><span>{place ? `${first} in` : first}</span> {place}</h1>
       <p className="hc-lead">{lead}</p>
-      <ul className="hc-facts">
-        <li><strong>{PRICING[0].price}</strong><span>We come to you</span></li>
-        <li><strong>7 days</strong><span>6am to 10pm</span></li>
-        <li className="hc-ok"><strong>Done right</strong><span>or we fix it free</span></li>
-      </ul>
-      <div className="hc-btns">
-        <a className="btn btn-call" href={SITE.bookMobile}>{book}</a>
-        <a className="btn hc-alt" href={SITE.bookOnline}>Sign online by video</a>
-      </div>
+      <a className="btn btn-call hc-book" href={SITE.bookMobile}>Book a visit</a>
+      <p className="hc-or">or <a href={SITE.bookOnline}>sign online by video</a></p>
     </div>
+  );
+}
+
+// The facts, in one even row under the photo. proof = [headline, small line].
+export function HeroFacts({ proof }) {
+  const facts = [[PRICING[0].price, "We come to you"], ["7 days a week", "6am to 10pm"], proof, ["Done right", "or we fix it free"]];
+  return (
+    <section className="hf" aria-label="At a glance">
+      <ul className="wrap">{facts.map(([a, b]) => <li key={a}><strong>{a}</strong><span>{b}</span></li>)}</ul>
+    </section>
   );
 }
 

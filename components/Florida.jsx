@@ -3,7 +3,7 @@ import { HOSPITALS } from "@/lib/places";
 import { CARE_FACILITIES } from "@/lib/carehomes";
 import "@/app/florida.css";
 import { Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, DocTiles, Pricing, Photo } from "@/components/ui";
-import { HeroCard, PriceTiers } from "@/components/Tiers";
+import { HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
 import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { IMG } from "@/lib/images";
@@ -304,9 +304,10 @@ export function FlCityPage({ c: city }) {
         <WikiPhoto photo={c.photo} alt={c.photo ? c.photo.alt : `${c.name}, Florida`} className="fl-hero-img" priority />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
-          <HeroCard title={`Mobile notary in ${c.name}, Florida`} lead={c.intro} top={<a href="#reviews"><span className="stars" aria-hidden>★★★★★</span> {SITE.rating} from {SITE.reviewCount} Google reviews</a>} book={`Book in ${c.name}`} />
+          <HeroCard title={`Mobile notary in ${c.name}, Florida`} lead={c.intro} />
         </div>
       </section>
+      <HeroFacts proof={[`${SITE.rating} on Google`, <a href="#reviews" key="r">{SITE.reviewCount} reviews</a>]} />
 
       <section className="band" id="pricing">
         <div className="wrap">

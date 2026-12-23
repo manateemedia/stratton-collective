@@ -1,4 +1,4 @@
-import { HeroCard } from "@/components/Tiers";
+import { HeroCard, HeroFacts } from "@/components/Tiers";
 import { Guarantee } from "@/components/Offer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -143,9 +143,10 @@ function TownPage({ t }) {
         <Photo image={hero} ratio={0.6} sizes="100vw" priority className="fl-hero-img" />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
-          <HeroCard title={`Mobile notary in ${t.name}, Florida`} lead={t.intro} top={<a href="#reviews"><span className="stars" aria-hidden>★★★★★</span> {SITE.rating} from {SITE.reviewCount} Google reviews</a>} book={`Book in ${t.name}`} />
+          <HeroCard title={`Mobile notary in ${t.name}, Florida`} lead={t.intro} />
         </div>
       </section>
+      <HeroFacts proof={[`${SITE.rating} on Google`, <a href="#reviews" key="r">{SITE.reviewCount} reviews</a>]} />
       <Pricing title="How soon do you need us?" />
       <div id="reviews"><Reviews count={3} /></div>
       <Split image={side} title={`How we help people in ${t.name}`}>
