@@ -57,7 +57,7 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap nav">
-        <Link href="/" className="brand" aria-label="Stratton Collective home">
+        <Link href="/" className="brand">
           <img src="/stratton-collective-logo.png" width={54} height={54} alt="" className="brand-logo" />
           <span className="brand-text">
             Stratton Collective
@@ -145,6 +145,7 @@ export function Footer() {
             <li><Link href="/faq">Questions</Link></li>
             <li><Link href="/what-is-a-notary-how-does-an-online-notary-work">How notarization works</Link></li>
             <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/accessibility">Accessibility</Link></li>
             <li><a href={SITE.googleWriteReview}>Leave a Google review</a></li>
           </ul>
         </div>
@@ -221,7 +222,7 @@ export function HomeHero() {
       <div className="home-hero-bg"><Photo image={IMG.twoWomenSigning} ratio={0.5} priority sizes="100vw" /></div>
       <div className="hh-photo">
         <Photo image={IMG.twoWomenSigning} ratio={0.62} priority sizes="100vw" />
-        <a href={SITE.googleReviews} className="hh-seal" aria-label={`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}><Seal size={104} /></a>
+        <a href={SITE.googleReviews} className="hh-seal"><span className="sr-only">{`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}</span><Seal size={104} /></a>
       </div>
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
@@ -302,7 +303,7 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", showBook 
         </div>
         <div className="hero-media">
           <Photo image={image} ratio={1.25} priority sizes="(max-width: 900px) 100vw, 46vw" />
-          <a href={SITE.googleReviews} className="hero-seal-link" aria-label={`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}>
+          <a href={SITE.googleReviews} className="hero-seal-link"><span className="sr-only">{`Rated ${SITE.rating} from ${SITE.reviewCount} Google reviews`}</span>
             <Seal size={150} className="hero-seal" />
           </a>
         </div>
