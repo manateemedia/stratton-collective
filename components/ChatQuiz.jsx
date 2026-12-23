@@ -62,6 +62,25 @@ const Us = ({ children }) => <div className="cq-msg cq-us">{children}</div>;
 const Me = ({ children }) => <div className="cq-msg cq-me">{children}</div>;
 const Opts = ({ children }) => <div className="cq-opts">{children}</div>;
 
+// Where this visit started (ad, Google search, Facebook, sticker...), remembered for the visit and shown in the lead email.
+function cameFrom() {
+  try {
+    const old = sessionStorage.getItem("cq_src");
+    if (old) return old;
+    const q = new URLSearchParams(location.search);
+    const host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+    const from = q.has("gclid") || q.has("gbraid") || q.has("wbraid") ? "Google ad"
+      : q.get("s") ? `Sticker (${q.get("s")})`
+      : q.get("utm_source") ? `Link tagged ${q.get("utm_source")}${q.get("utm_medium") ? ` / ${q.get("utm_medium")}` : ""}`
+      : !host || host === location.hostname ? "Typed in or unknown"
+      : /(^|\.)google\./.test(host) ? "Google (free)"
+      : host;
+    const v = `${from}, landed on ${location.pathname}`;
+    sessionStorage.setItem("cq_src", v);
+    return v;
+  } catch { return ""; }
+}
+
 export default function ChatQuiz({ site }) {
   const [open, setOpen] = useState(false);
   const [tease, setTease] = useState(false);
@@ -77,6 +96,7 @@ export default function ChatQuiz({ site }) {
   const [savedPhone, setSavedPhone] = useState("");
   const [hp, setHp] = useState("");
   const [err, setErr] = useState("");
+  useEffect(() => { cameFrom(); }, []);
   const [ink, setInk] = useState("262f6b");
   const t0 = useRef(0);
   const body = useRef(null);
@@ -244,7 +264,7 @@ export default function ChatQuiz({ site }) {
   const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); setPriceQ(""); setQText(""); setMsg(""); };
   const post = (answers, final) => fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-    body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
+    body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, source: cameFrom(), zq_hp_field: hp, ms: Date.now() - t0.current }),
   }).catch(() => {});
 
   const base = a.kind === "online" ? site.bookOnline : site.bookMobile;
@@ -351,7 +371,7 @@ export default function ChatQuiz({ site }) {
                   setErr(""); setMsg("sent"); track("chat_message", { page_path: location.pathname });
                   try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: savedPhone })); } catch {}
                   fetch("/api/chat-lead", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-                    body: JSON.stringify({ ...a, name, email, message: mText, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - (t0.current || Date.now()) }) }).catch(() => {});
+                    body: JSON.stringify({ ...a, name, email, message: mText, page: location.pathname + location.search, source: cameFrom(), zq_hp_field: hp, ms: Date.now() - (t0.current || Date.now()) }) }).catch(() => {});
                 }} noValidate>
                   <input type="text" name="name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
                   <input type="email" name="email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -476,7 +496,7 @@ export default function ChatQuiz({ site }) {
                     if (!qText.trim()) return setErr("Please type your question.");
                     setErr(""); setPriceQ("sent"); track("chat_answer", { question: "price", answer: "sent_question" });
                     fetch("/api/chat-lead", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-                      body: JSON.stringify({ ...a, name, email, question: qText, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }) }).catch(() => {});
+                      body: JSON.stringify({ ...a, name, email, question: qText, page: location.pathname + location.search, source: cameFrom(), zq_hp_field: hp, ms: Date.now() - t0.current }) }).catch(() => {});
                   }} noValidate>
                     <textarea rows={3} placeholder="Your question about pricing" aria-label="Your question about pricing" value={qText} onChange={(e) => setQText(e.target.value)} />
                     {err && <p className="cq-err" role="alert">{err}</p>}
