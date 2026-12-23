@@ -36,7 +36,7 @@ export default function Home() {
         <div className="wrap springs-in">
           <p className="springs-kicker">From Old Homosassa to Kings Bay</p>
           <h2>Local to the springs</h2>
-          <p>We live here. Whether you are on the river in Old Homosassa, in Sugarmill Woods, at a dock on Kings Bay or in a hospital bed in Inverness, a local notary can usually be there the same day. Snowbirds, boaters and families up north can sign online by video.</p>
+          <p>We travel everywhere. Whether you are on the river in Old Homosassa, in Sugarmill Woods, at a dock on Kings Bay or in a hospital bed in Inverness, a local notary can usually be there the same day. Snowbirds, boaters and families up north can sign online by video.</p>
           <ul className="springs-towns">
             {["Homosassa", "Crystal River", "Inverness", "Lecanto", "Beverly Hills", "Citrus Springs", "Hernando", "Weeki Wachee"].map((t) => <li key={t}>{t}</li>)}
           </ul>

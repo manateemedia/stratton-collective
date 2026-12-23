@@ -12,7 +12,7 @@ export function GET() {
   const lines = [
     `# ${SITE.legalName}`,
     "",
-    `> Mobile and online notary based in Homosassa, Florida, part of Stratton Collective (founded by Nicolette Stratton). Head notary ${SITE.notaryName}, a commissioned Florida notary public (Commission ${SITE.notaryId}, bonded and insured), who travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across Citrus County and the Nature Coast, and notarizes online by live video anywhere. Open 7 days, 6am to 10pm.`,
+    `> Mobile and online notary serving Homosassa, Florida, part of Stratton Collective (founded by Nicolette Stratton). Head notary ${SITE.notaryName}, a commissioned Florida notary public (Commission ${SITE.notaryId}, bonded and insured), who travels to homes, offices, coffee shops, parking lots, hospitals, nursing homes and jails across Citrus County and the Nature Coast, and notarizes online by live video anywhere. Open 7 days, 6am to 10pm.`,
     "",
     `Phone (call or text): ${SITE.phone}`,
     `Email: ${SITE.email}`,

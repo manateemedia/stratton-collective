@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "About", path: "/about" }]} />
-      <Hero kicker="About us" title="Your Homosassa notary, right down the road" lead={`${SITE.notaryName} is the head notary for The Homosassa Notary. She lives in Homosassa and brings patient, careful service to families, hospital patients, snowbirds and real estate professionals across Citrus County.`} image={IMG.writingClose} />
+      <Hero kicker="About us" title="Your Homosassa notary, wherever you are" lead={`${SITE.notaryName} is the head notary for The Homosassa Notary. She brings patient, careful service to families, hospital patients, snowbirds and real estate professionals. We travel to you.`} image={IMG.writingClose} />
       <Split image={IMG.brassSeal} title="Credentials">
         <ul>
           <li>Commissioned Florida notary public: {SITE.notaryName}, Commission {SITE.notaryId}, expires {SITE.commissionExpires}</li>
@@ -23,8 +23,8 @@ export default function Page() {
         </ul>
         <p className="small muted">You can confirm any Florida notary&apos;s commission on the Florida Department of State notary search.</p>
       </Split>
-      <Split image={IMG.officeMeeting} title="Local to the Nature Coast" flip tone="tone-mist">
-        <p>Tara lives in Homosassa. She knows the river roads, the hospitals in Crystal River and Inverness, and how long it really takes to get up US 19 or across SR 44. That is why we can usually be there the same day, and at TGH Crystal River or HCA Florida Citrus Hospital within the hour.</p>
+      <Split image={IMG.officeMeeting} title="We come to you" flip tone="tone-mist">
+        <p>We travel all over the Nature Coast, from the river roads to the hospitals in Crystal River and Inverness. Same day services are available, and we can be at TGH Crystal River or HCA Florida Citrus Hospital within the hour.</p>
       </Split>
       <Split image={IMG.handshakeDocs} title="Part of Stratton Collective">
         <p>The Homosassa Notary is part of Stratton Collective, the Florida mobile and online notary company founded by {SITE.owner}. Stratton Collective handles booking, payments and scheduling, so you get one easy way to book and a local notary at your door.</p>
