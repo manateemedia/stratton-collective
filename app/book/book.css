@@ -27,7 +27,7 @@
 .bk-card-h { font-family: "Shrikhand", serif; font-size: 1.3rem; color: #2a1240 !important; }
 .bk-card a { font-weight: 800; color: #9b2fbf; }
 .bk-foot { padding: 30px 22px 50px; text-align: center; }
-.bk-hand { font-family: "Caveat Brush", cursive; font-size: 1.8rem; color: #ff5f8f; margin-bottom: 6px; }
+.bk-hand { font-family: "Caveat Brush", cursive; font-size: 1.8rem; color: #b81e55; margin-bottom: 6px; }
 .bk-more { font-weight: 800; }
 @media (max-width: 640px) { .bk-btn { flex: 1 1 100%; } .bk-cal { height: 760px; } }
 
