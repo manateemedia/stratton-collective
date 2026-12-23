@@ -5,15 +5,15 @@ import { SITE } from "@/lib/site";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
-  title: { absolute: "Mobile Notary Gainesville FL | Same Day, 7 Days | Stratton Collective" },
+  title: { absolute: `Notary Gainesville FL | From $75 | ${SITE.rating} Stars on Google` },
   description:
-    `Gainesville's 5-star mobile notary, with ${SITE.reviewCount} Google reviews. We come to your home, office or hospital room the same day, or notarize online by video. Call (352) 443-6272.`,
+    `Need a notary public in Gainesville, FL? ${SITE.rating} stars from ${SITE.reviewCount} Google reviews. We come to you from $75, or meet you online by video from $50. Same day available, 7 days a week. Call (352) 443-6272.`,
   alternates: { canonical: "/" },
 };
 
 const faqs = [
-  ["How fast can a mobile notary get to me in Gainesville?", "Most days we can be there the same day, often within a few hours. For emergencies we offer service within the hour. Call or text to confirm."],
-  ["How much does a mobile notary cost in Gainesville?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat. Witnesses are $40 each in person."],
+  ["How fast can a notary get to me in Gainesville?", "Most days we can be there the same day, often within a few hours. For emergencies we offer service within the hour. Call or text to confirm."],
+  ["How much does a notary cost in Gainesville?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat. Witnesses are $40 each in person."],
   ["What do I need to bring?", "A current government photo ID such as a driver license or passport, and your documents unsigned. Do not sign before we arrive. If your document needs witnesses, we can bring them."],
   ["Can you come to the hospital?", "Yes. We visit patients at UF Health Shands, North Florida Regional, the Malcom Randall VA and senior living communities. The signer must be alert and able to understand what they are signing."],
   GUARANTEE.faq,
@@ -35,7 +35,7 @@ export default function Home() {
         <p>Scheduled visits start at $75, and same day service is available most days.</p>
         <div className="cta-row">
           <a className="btn btn-ink" href={SITE.bookMobile}>Book mobile notary</a>
-          <Link className="btn btn-line" href="/mobile-notary">How mobile works</Link>
+          <Link className="btn btn-line" href="/mobile-notary">Mobile notary in Gainesville</Link>
         </div>
       </Split>
 

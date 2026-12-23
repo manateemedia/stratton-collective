@@ -1,10 +1,11 @@
 import { Hero, Split, Pricing, DocTiles, PlaceTiles, Reviews, Steps, Faq, CtaBand, AreaLinks, Breadcrumbs } from "@/components/ui";
 import { IMG } from "@/lib/images";
+import { SITE } from "@/lib/site";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
-  title: "Mobile Notary Gainesville FL | We Come to You Today",
-  description: "Mobile notary in Gainesville and Alachua County. Same day and emergency within the hour. Homes, offices, hospitals, jails. From $75. Book online or call (352) 443-6272.",
+  title: { absolute: `Mobile Notary Gainesville FL | From $75 | ${SITE.rating} Stars` },
+  description: `Mobile notary in Gainesville, FL who comes to your home, office, hospital or jail. From $75, same day available, emergency within the hour. ${SITE.rating} stars from ${SITE.reviewCount} Google reviews. Call (352) 443-6272.`,
   alternates: { canonical: "/mobile-notary" },
 };
 
@@ -21,7 +22,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Mobile Notary", path: "/mobile-notary" }]} />
-      <Hero kicker="Mobile notary" title="Notarized today, at your door in Gainesville" lead="Same day appointments most days, emergency service within the hour, evenings and weekends. We bring the stamp, the printer and the witnesses." image={IMG.manSigning} />
+      <Hero kicker="Mobile notary" title="Mobile notary in Gainesville, FL" lead="We come to you, from $75. Same day appointments most days, emergency service within the hour, evenings and weekends. We bring the stamp, the printer and the witnesses." image={IMG.manSigning} />
       <Reviews />
       <section className="band">
         <div className="wrap">
