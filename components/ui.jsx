@@ -125,6 +125,7 @@ export function Footer() {
             {TOWNS.map((t) => (
               <li key={t.slug}><Link href={`/${t.slug}`}>Notary in {t.name}</Link></li>
             ))}
+            <li><Link href="/service-areas">All service areas</Link></li>
           </ul>
         </div>
         <div>

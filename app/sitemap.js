@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/enterprise";
-import { TOWNS } from "@/lib/towns";
+import { TX_TOWNS as TOWNS } from "@/lib/texasTowns";
 import { SERVICES } from "@/lib/services";
 import { GUIDES } from "@/lib/guides";
 import { HOSPITALS, JAILS, EVERYDAY } from "@/lib/places";

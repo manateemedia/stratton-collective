@@ -1,7 +1,7 @@
 import { GUIDES } from "@/lib/guides";
 import { SITE, PRICING, ADDONS } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
-import { TOWNS } from "@/lib/towns";
+import { TX_TOWNS as TOWNS } from "@/lib/texasTowns";
 import { HOSPITALS, JAILS, EVERYDAY } from "@/lib/places";
 import { CARE_FACILITIES } from "@/lib/carehomes";
 
