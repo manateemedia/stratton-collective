@@ -56,7 +56,7 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap nav">
-        <Link href="/" className="brand" aria-label="The Homosassa Notary home">
+        <Link href="/" className="brand">
           <Seal size={44} className="brand-seal" />
           <span className="brand-text">
             The Homosassa Notary
@@ -136,6 +136,7 @@ export function Footer() {
             <li><Link href="/faq">Questions</Link></li>
             <li><Link href="/what-is-a-notary-how-does-an-online-notary-work">How notarization works</Link></li>
             <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/accessibility">Accessibility</Link></li>
           </ul>
         </div>
       </div>
@@ -292,7 +293,7 @@ export function Hero({ kicker, title, lead, image, primary = "mobile", showBook 
         </div>
         <div className="hero-media">
           <Photo image={image} ratio={1.25} priority sizes="(max-width: 900px) 100vw, 46vw" />
-          <a href="/about" className="hero-seal-link" aria-label="About The Homosassa Notary">
+          <a href="/about" className="hero-seal-link"><span className="sr-only">About The Homosassa Notary</span>
             <Seal size={150} className="hero-seal" />
           </a>
         </div>

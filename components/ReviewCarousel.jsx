@@ -51,17 +51,17 @@ export default function ReviewCarousel({ reviews, googleUrl }) {
       <button className="rc-arrow rc-prev" aria-label="Previous reviews" onClick={() => go(-1)}>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
-      <div className="rc-track" ref={track} tabIndex={0} aria-label="Google reviews">
+      <div className="rc-track" ref={track} tabIndex={0} role="region" aria-label="Google reviews">
         {reviews.map((r, i) => (
           <figure className="rc-card" key={r.name}>
             <div className="rc-head">
               <span className="rc-avatar" style={{ background: COLORS[i % COLORS.length] }} aria-hidden="true">{r.name.trim()[0].toUpperCase()}</span>
               <div>
                 <p className="rc-name">{r.name}</p>
-                <p className="rc-when">Review on <GoogleG /></p>
+                <p className="rc-when">Review on <GoogleG /><span className="sr-only">Google</span></p>
               </div>
             </div>
-            <div className="rc-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <div className="rc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote className="rc-text">{r.text}</blockquote>
             {r.text.endsWith("…") && <a className="rc-more" href={googleUrl} target="_blank" rel="noopener">Read more on Google</a>}
           </figure>
