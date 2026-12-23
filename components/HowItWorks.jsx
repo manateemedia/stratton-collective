@@ -7,7 +7,7 @@ const STEPS = [
   ["Book a time", "Book online, call or text. Tell us what you're signing and where to meet you. You see the price before you confirm."],
   ["Get two things ready", "Your photo ID and your papers. No printer? Send them to us and we'll print up to 20 pages free. Please don't sign yet."],
   ["We come to you", "Your home, work, a coffee shop or a hospital room. We bring the stamp and a pen, plus witnesses if you ask for them."],
-  ["Sign, and you're done", "We check your ID, you sign, and we stamp it. The finished papers are yours to keep."],
+  ["Sign, and you're done", "We check your ID, you sign, and we stamp it. The finished papers are yours to keep. Most visits take 30 minutes to an hour, depending on how many documents you have."],
 ];
 
 export function HowItWorks() {
