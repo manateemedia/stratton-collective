@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { call } from "./api";
-import { DeskNav } from "./Desk";
 
 const DOCS = ["Power of attorney", "Will or trust", "Deed", "Vehicle title", "Affidavit"];
 const W = [["No, my documents do not need witnesses", "None"], ["Yes, please provide witnesses for me", "We bring them"], ["Yes, but I have my own witnesses that are not related to the signers", "They have their own"]];
@@ -26,14 +25,14 @@ export function PhoneBooking() {
   const day = days.find((d) => d.date === a.date);
   const to24 = (l) => { const m = l.match(/(\d+):(\d+)\s*(AM|PM)/i); return `${String((Number(m[1]) % 12) + (/pm/i.test(m[3]) ? 12 : 0)).padStart(2, "0")}:${m[2]}`; };
   if (res) return (
-    <div className="bk-desk"><DeskNav at="/desk/new" /><div className="bk-card"><h1>{res.booked ? "Booked" : "Saved. Now send the link"}</h1>
+    <div className="bk-desk"><div className="bk-card"><h1>{res.booked ? "Booked" : "Saved. Now send the link"}</h1>
       <p>{res.booked ? "No booking fee was asked for. Next, approve the price and pick a notary." : `${a.name.split(" ")[0]}'s time is kept for 24 hours. It books by itself once they pay the $25.`}</p>
       {!res.booked && <><a className="bk-btn" href={`sms:${a.phone.replace(/\D/g, "")}?&body=${encodeURIComponent(res.sms)}`}>Text the payment link</a><button className="bk-line" onClick={async () => { try { await navigator.clipboard.writeText(res.link); setCopied(true); } catch { setErr("Couldn't copy. Press and hold the link instead."); } }}>{copied ? "Copied" : "Copy the link"}</button><p className="bk-url"><a href={res.link}>{res.link}</a></p></>}
       {err && <p className="bk-err">{err}</p>}
       <div className="bk-row"><Link className="bk-line" href={`/desk?job=${res.id}`}>Open this job</Link><button className="bk-line" onClick={() => { setA(EMPTY); setDocs([]); setRes(null); setCopied(false); }}>Book another</button></div></div></div>
   );
   return (
-    <div className="bk-desk"><DeskNav at="/desk/new" />
+    <div className="bk-desk">
       <form className="bk-card bk-form" onSubmit={(e) => { e.preventDefault(); save(true); }}>
         <h1>Phone booking</h1>
         <Seg label="How are we doing it?" opts={[["mobile", "We go to them"], ["online", "Online by video"]]} v={a.kind} set={set("kind")} />
@@ -65,7 +64,7 @@ export function Notaries() {
   useEffect(() => { load(); }, []);
   const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
   return (
-    <div className="bk-desk"><DeskNav at="/desk/notaries" />
+    <div className="bk-desk">
       {link && <div className="bk-card"><h2>{link.name} is saved</h2><p>They can take jobs right away from the links we send. To see all their jobs in one place, send them this one-time link to choose a password:</p><p className="bk-url">{link.url}</p></div>}
       <div className="bk-card">{!list ? <p className="bk-wait">Loading…</p> : list.map((n) => <div className="bk-person" key={n.id}><span><b>{n.name}{n.active ? "" : " (off)"}</b><small>{[n.phone, n.email, n.areas, n.online && "Online"].filter(Boolean).join(" · ")}</small></span><button className="bk-link" onClick={() => setF({ name: n.name, email: n.email, phone: n.phone || "", areas: n.areas, online: n.online })}>Edit</button><button className="bk-link" onClick={async () => { await call("desk", { action: "notary_active", notary: n.id, active: !n.active }); load(); }}>{n.active ? "Turn off" : "Turn on"}</button></div>)}</div>
       <form className="bk-card bk-form" onSubmit={async (e) => { e.preventDefault(); setErr(""); const r = await call("desk", { action: "notary_save", ...f }); if (r.error) return setErr(r.error); setLink({ name: f.name, url: r.link }); setF({ name: "", email: "", phone: "", areas: "", online: false }); load(); window.scrollTo({ top: 0 }); }}>

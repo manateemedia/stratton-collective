@@ -5,7 +5,7 @@ import { isOwner, newToken } from "@/lib/booking/auth";
 import { answers } from "@/lib/booking/answers";
 import { q } from "@/lib/booking/db";
 import { RULES, money, suggestPrice } from "@/lib/booking/config";
-import { fmtWhen, peak, zoned } from "@/lib/booking/time";
+import { fmtDay, fmtTime, fmtWhen, peak, ymd, zoned } from "@/lib/booking/time";
 import { book, cancel, collect, days, getJob, hold, move, offer, retryCharge, saveLead, sendInvoice, sendPrice, settle, sweep, Oops } from "@/lib/booking/engine";
 import { say, textsOn } from "@/lib/booking/messages";
 import { SITE } from "@/lib/site";
@@ -22,7 +22,7 @@ export const POST = post(async (b, origin) => {
       const jobs = await q(`SELECT j.*, n.name AS notary_name, (SELECT json_agg(json_build_object('id', n2.id, 'name', n2.name, 'passed', o.passed_at IS NOT NULL)) FROM bk_offers o JOIN bk_notaries n2 ON n2.id = o.notary_id WHERE o.job_id = j.id) AS offers
         FROM bk_jobs j LEFT JOIN bk_notaries n ON n.id = j.notary_id WHERE j.site = $1 ORDER BY j.start_at NULLS LAST, j.created_at DESC LIMIT 400`, [SITE.name]);
       const notaries = await q("SELECT id, name, email, phone, areas, online, active, password_hash IS NOT NULL AS ready FROM bk_notaries ORDER BY active DESC, name");
-      return { texts: textsOn(), notaries, jobs: jobs.map((j) => ({ ...j, client_link: `${origin}/b/${j.token}`, suggest: suggestPrice(j), when: j.start_at && fmtWhen(j.start_at), lapsed: j.status === "hold" && new Date(j.hold_until) < new Date(), stripe_customer: undefined, stripe_pm: undefined, card: !!j.stripe_pm })) };
+      return { texts: textsOn(), notaries, jobs: jobs.map((j) => ({ ...j, client_link: `${origin}/b/${j.token}`, suggest: suggestPrice(j), when: j.start_at && fmtWhen(j.start_at), day: j.start_at && fmtDay(j.start_at), time: j.start_at && fmtTime(j.start_at), isToday: !!j.start_at && ymd(j.start_at) === ymd(Date.now()), isTomorrow: !!j.start_at && ymd(j.start_at) === ymd(Date.now() + 864e5), lapsed: j.status === "hold" && new Date(j.hold_until) < new Date(), stripe_customer: undefined, stripe_pm: undefined, card: !!j.stripe_pm })) };
     }
     case "messages": return { messages: await q("SELECT id, who, channel, address, subject, body, result, created_at FROM bk_messages WHERE job_id = $1 ORDER BY id", [String(b.id)]) };
     case "slots": return { days: await days(b.kind === "online" ? "online" : "mobile") };

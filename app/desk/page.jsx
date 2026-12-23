@@ -7,5 +7,5 @@ export const metadata = { title: "Job desk", robots: { index: false, follow: fal
 export const dynamic = "force-dynamic";
 export default async function Page({ searchParams }) {
   const job = String((await searchParams)?.job || "");
-  return <Shell>{(await isOwner()) ? <><Desk focus={job} /><div className="bk-desk"><SignOut /></div></> : <SignIn who="owner" demo={isDemo} />}</Shell>;
+  return (await isOwner()) ? <Shell work="desk" at="/desk"><Desk focus={job} /><SignOut /></Shell> : <Shell work="desk"><SignIn who="owner" demo={isDemo} /></Shell>;
 }

@@ -3,42 +3,48 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { call, money } from "./api";
 
+const Count = ({ label, v, set, min }) => (
+  <div className="nj-count"><span id={`c-${label}`}>{label}</span><div role="group" aria-labelledby={`c-${label}`}><button type="button" aria-label="One less" disabled={v <= min} onClick={() => set(v - 1)}>&minus;</button><output aria-live="polite">{v}</output><button type="button" aria-label="One more" onClick={() => set(v + 1)}>+</button></div></div>
+);
+const TITLES = { offer: "Can you take this job?", passed: "You passed on this job", gone: "This job is no longer available", assigned: "It's yours. Text the client hello", confirmed: "Confirmed with the client", on_the_way: "You're on the way", done: "Job finished. Thank you!", cancelled: "This job was cancelled" };
+
 export function NotaryJob({ j, token }) {
   const router = useRouter();
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [finish, setFinish] = useState(false), [same, setSame] = useState(null);
-  const act = async (d) => { setBusy(true); setErr(""); const r = await call("notary", { token, ...d }); setBusy(false); if (r.error) { setErr(r.error); return; } setFinish(false); router.refresh(); };
-  const title = { offer: "Can you take this job?", passed: "You passed on this job", gone: "This job is no longer available", assigned: "It's yours. Say hello", confirmed: "Confirmed with the client", on_the_way: "On the way", done: "All done. Thank you!", cancelled: "This job was cancelled" }[j.state];
-  const digits = String(j.phone || "").replace(/\D/g, "");
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [finish, setFinish] = useState(false);
+  const [acts, setActs] = useState(1), [wit, setWit] = useState(0), [same, setSame] = useState(null), [note, setNote] = useState("");
+  const act = async (d) => { setBusy(true); setErr(""); const r = await call("notary", { token, ...d }); setBusy(false); if (r.error) { setErr(r.error); return; } setFinish(false); window.scrollTo({ top: 0 }); router.refresh(); };
+  const tel = String(j.phone || "").replace(/\D/g, ""), online = j.kind === "online";
+  if (["gone", "passed", "cancelled"].includes(j.state)) return <div className="nj"><h1>{TITLES[j.state]}</h1><p>{j.state === "passed" ? "No problem. We'll send you the next one that fits." : "You don't need to do anything."}</p><a className="bk-line" href="/notary-jobs">See my jobs</a></div>;
+  const steps = ["assigned", "confirmed", ...(online ? [] : ["on_the_way"]), "done"], at = steps.indexOf(j.state);
+  const names = { assigned: "Accepted", confirmed: "Confirmed", on_the_way: "On the way", done: "Done" };
+  const bring = [j.witnesses === "bring" && (online ? "Have our witnesses join the call" : "Bring witnesses"), j.print === "bring" && "Print the documents"].filter(Boolean);
+  const know = [[j.doc, "Documents"], [j.pages, "Pages"], [j.signers, "People signing"], [j.witnesses === "own" ? "The client has their own" : j.witnesses === "none" ? "None needed" : "", "Witnesses"], [j.print === "have" ? "Already printed" : "", "Printing"], [j.notes, "Notes"]].filter(([v]) => v);
   return (
-    <div className="bk-card">
-      <p className="bk-eyebrow">{j.kind === "online" ? "Online signing" : "Mobile signing"}</p>
-      <h1>{title}</h1>
-      {j.state !== "gone" && <>
-        <dl className="bk-facts">
-          <div><dt>When</dt><dd>{j.when}</dd></div>
-          <div><dt>Where</dt><dd>{j.address ? <a href={`https://maps.google.com/?q=${encodeURIComponent(j.address)}`} target="_blank" rel="noopener">{j.address}</a> : j.place}</dd></div>
-          {j.name && <div><dt>Client</dt><dd>{j.name}<br /><a href={`tel:${digits}`}>{j.phone}</a></dd></div>}
-          <div><dt>Documents</dt><dd>{[j.doc, j.pages && `${j.pages} pages`].filter(Boolean).join(", ") || "Not given"}</dd></div>
-          <div><dt>Signers</dt><dd>{j.signers || "1"}</dd></div>
-          {j.witnesses && <div><dt>Witnesses</dt><dd>{j.witnesses}</dd></div>}
-          {j.printed && <div><dt>Printing</dt><dd>{j.printed}</dd></div>}
-          {j.notes && <div><dt>Notes</dt><dd>{j.notes}</dd></div>}
-          <div><dt>You earn</dt><dd><b>{money(j.pay)}</b></dd></div>
-        </dl>
-        {j.state === "offer" && <><button className="bk-btn" disabled={busy} onClick={() => act({ action: "accept" })}>Accept</button><button className="bk-line" disabled={busy} onClick={() => act({ action: "pass" })}>Pass</button><p className="bk-help">The client&apos;s name, phone and address show once you accept.</p></>}
-        {j.state === "assigned" && <><a className="bk-btn" href={`sms:${digits}?&body=${encodeURIComponent(j.hello)}`}>Text the client hello</a><button className="bk-line" disabled={busy} onClick={() => act({ action: "confirmed" })}>Confirmed with client</button></>}
-        {j.state === "confirmed" && j.kind !== "online" && <button className="bk-btn" disabled={busy} onClick={() => act({ action: "on_the_way" })}>I&apos;m on my way</button>}
-        {["assigned", "confirmed", "on_the_way"].includes(j.state) && !finish && <button className={j.state === "on_the_way" || j.kind === "online" ? "bk-btn" : "bk-line"} onClick={() => setFinish(true)}>Signing is done</button>}
-        {finish && <form className="bk-form" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.target); if (same === null) return setErr("Did it go as planned?"); act({ action: "done", acts: f.get("acts"), witnesses: f.get("witnesses"), note: f.get("note") || "", asPlanned: same }); }}>
-          <label>How many notarizations (stamps)?<input name="acts" type="number" inputMode="numeric" min="1" max="200" required /></label>
-          <label>How many witnesses did you bring?<input name="witnesses" type="number" inputMode="numeric" min="0" max="10" defaultValue="0" required /></label>
-          <fieldset><legend>Did everything go as planned?</legend><div className="bk-seg"><button type="button" className={same === true ? "on" : ""} aria-pressed={same === true} onClick={() => setSame(true)}>Yes</button><button type="button" className={same === false ? "on" : ""} aria-pressed={same === false} onClick={() => setSame(false)}>Something was different</button></div></fieldset>
-          {same !== null && <label>{same ? "Anything we should know? (optional)" : "What was different?"}<textarea name="note" rows={3} required={!same} /></label>}
-          <button className="bk-btn" disabled={busy}>Finish job</button>
-        </form>}
+    <div className="nj">
+      <h1>{TITLES[j.state]}</h1>
+      {at >= 0 && <ol className="bk-track">{steps.map((s, i) => <li key={s} className={i <= at ? "past" : ""} aria-current={i === at ? "step" : undefined}>{names[s]}</li>)}</ol>}
+      {!finish && <>
+        <div className="nj-top"><div><b className="nj-time">{j.time}</b><span>{j.day}</span></div><div className="nj-pay"><b>{money(j.pay)}</b><span>you earn</span></div></div>
+        <p className="nj-place">{j.address || j.place}</p>
+        {j.name && j.state !== "done" && <div className="nj-client"><p><b>{j.name}</b><span>{j.phone}</span></p><div className="bk-reach"><a href={`tel:${tel}`}>Call</a><a href={`sms:${tel}`}>Text</a>{j.address && <a href={`https://maps.google.com/?q=${encodeURIComponent(j.address)}`} target="_blank" rel="noopener">Directions</a>}</div></div>}
+        {bring.length > 0 && j.state !== "done" && <div className="nj-bring"><h2>Before you go</h2><ul>{bring.map((b) => <li key={b}>{b}</li>)}</ul></div>}
+        <dl className="bk-facts">{know.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
       </>}
-      {err && <p className="bk-err" role="alert">{err}</p>}
-      <p className="bk-help"><a href="/notary-jobs">See all my jobs</a></p>
+      {finish && <div className="nj-finish">
+        <Count label="Notarizations (stamps)" v={acts} set={setActs} min={1} />
+        <Count label="Witnesses you brought" v={wit} set={setWit} min={0} />
+        <fieldset><legend>Did it go as planned?</legend><div className="nj-two"><button type="button" className={same === true ? "on" : ""} aria-pressed={same === true} onClick={() => setSame(true)}>Yes</button><button type="button" className={same === false ? "on" : ""} aria-pressed={same === false} onClick={() => setSame(false)}>No, something changed</button></div></fieldset>
+        {same !== null && <label>{same ? "Anything we should know? (optional)" : "What changed?"}<textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} /></label>}
+      </div>}
+      {j.state === "done" ? <a className="bk-line" href="/notary-jobs">See my jobs</a> : (
+        <div className="nj-act">
+          {err && <p className="bk-err" role="alert">{err}</p>}
+          {finish ? <><button className="bk-btn" disabled={busy} onClick={() => (same === null ? setErr("Did it go as planned?") : act({ action: "done", acts, witnesses: wit, note, asPlanned: same }))}>Finish job</button><button className="bk-link" onClick={() => { setFinish(false); setErr(""); }}>Back</button></>
+            : j.state === "offer" ? <><button className="bk-btn" disabled={busy} onClick={() => act({ action: "accept" })}>Accept for {money(j.pay)}</button><button className="bk-line" disabled={busy} onClick={() => act({ action: "pass" })}>Pass</button><p className="bk-help">You&apos;ll see the client&apos;s name, phone and address after you accept.</p></>
+            : j.state === "assigned" ? <><a className="bk-btn" href={`sms:${tel}?&body=${encodeURIComponent(j.hello)}`}>Text the client hello</a><button className="bk-line" disabled={busy} onClick={() => act({ action: "confirmed" })}>They confirmed</button></>
+            : j.state === "confirmed" && !online ? <><button className="bk-btn" disabled={busy} onClick={() => act({ action: "on_the_way" })}>I&apos;m on my way</button><button className="bk-link" onClick={() => setFinish(true)}>Already done? Finish the job</button></>
+            : <button className="bk-btn" onClick={() => { setErr(""); setFinish(true); window.scrollTo({ top: 0 }); }}>The signing is done</button>}
+        </div>)}
     </div>
   );
 }
