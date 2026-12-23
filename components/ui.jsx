@@ -61,11 +61,11 @@ export function Header() {
           <img src="/stratton-collective-logo.png" width={54} height={54} alt="" className="brand-logo" />
           <span className="brand-text">
             Stratton Collective
-            <small>Mobile and online notary, Gainesville FL</small>
+            <small>Mobile and online notary across Florida</small>
           </span>
         </Link>
         <nav className="links" aria-label="Main">
-          <Link href="/mobile-notary">Mobile</Link>
+          <Link href="/florida-mobile-notary">Mobile</Link>
           <Link href="/online-notary">Online</Link>
           <Link href="/services">Documents</Link>
           <Link href="/places">Places</Link>
@@ -97,7 +97,7 @@ export function Footer() {
         <div>
           <img src="/stratton-collective-logo.png" width={128} height={127} alt="Stratton Collective logo" className="footer-logo" loading="lazy" />
           <p className="footer-name">Stratton Collective</p>
-          <p>Mobile and online notary in Gainesville, Florida. Commissioned Florida notary, remote online notary and certified loan signing agent.</p>
+          <p>Mobile and online notary in every Florida county. Commissioned Florida notary, remote online notary and certified loan signing agent.</p>
           <p>
             <a href={SITE.phoneHref}>{SITE.phone}</a> (call or text)
             <br />
@@ -225,8 +225,8 @@ export function HomeHero() {
       </div>
       <div className="wrap home-hero-in">
         <div className="home-hero-copy">
-          <h1>Your Gainesville notary, at your door today.</h1>
-          <p className="lead">Home, office, hospital bed or jail, anywhere in Alachua County, from $75. Or online from your phone in about 15 minutes, starting at $50.</p>
+          <h1>Notarized today, at your door.</h1>
+          <p className="lead">Home, office, hospital bed or jail, anywhere in Florida, from $75. Or online from your phone in about 15 minutes, starting at $50.</p>
           <div className="cta-row">
             <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text {SITE.phone}</a>
             <a className="btn btn-paper" href="#chat" data-cq-open>Book a notary</a>
@@ -524,5 +524,21 @@ export function Bring({ items }) {
       <p className="bring-h">What to have ready</p>
       <ul>{items.map((b) => <li key={b}>{b}</li>)}</ul>
     </div>
+  );
+}
+
+const HOME_CITIES = ["Gainesville", "Jacksonville", "Orlando", "Tampa", "St. Petersburg", "Miami", "Fort Lauderdale", "West Palm Beach", "Sarasota", "Fort Myers", "Naples", "Tallahassee", "Pensacola", "Daytona Beach", "Ocala", "Lakeland"];
+export function FloridaLinks() {
+  return (
+    <section className="band tone-mist">
+      <div className="wrap">
+        <h2>Find your city</h2>
+        <p className="section-lead">We send a notary to homes, offices and hospitals in all 67 Florida counties, and online notarization works from anywhere.</p>
+        <div className="chips">
+          {HOME_CITIES.map((n) => <Link className="chip" key={n} href={`/${n.toLowerCase().replace(/\./g, "").replace(/ /g, "-")}-florida`}>{n}</Link>)}
+          <Link className="chip chip-strong" href="/florida-mobile-notary">All of Florida</Link>
+        </div>
+      </div>
+    </section>
   );
 }

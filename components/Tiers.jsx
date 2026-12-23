@@ -29,7 +29,7 @@ export function HeroCard({ title = "", small, place, lead, book = "Book a visit"
   return (
     <div className="hc">
       <CardStamp />
-      <h1 className={big && big.length > 24 ? "hc-long" : ""}><span>{top}</span> {big}</h1>
+      <h1 className={big && big.length > 24 ? "hc-long" : ""}>{top && <span>{top}</span>} {big}</h1>
       <p className="hc-lead">{lead}</p>
       <a className="btn btn-call hc-book" href={SITE.bookMobile}>{book}</a>
       <p className="hc-or">{call ? <>or <a href={SITE.phoneHref}>call or text {SITE.phone}</a></> : <>or <a href={SITE.bookOnline}>sign online by video</a></>}</p>

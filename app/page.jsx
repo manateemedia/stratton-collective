@@ -1,24 +1,24 @@
 import Link from "next/link";
-import { HomeHero, ThatEasy, Split, DocTiles, PlaceTiles, Reviews, Pricing, Steps, Faq, CtaBand, AreaLinks, BookButtons } from "@/components/ui";
+import { HomeHero, ThatEasy, Split, DocTiles, PlaceTiles, Reviews, Pricing, Steps, Faq, CtaBand, FloridaLinks, BookButtons } from "@/components/ui";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 
 export const metadata = {
-  title: { absolute: `Notary Gainesville FL | From $75 | ${SITE.rating} Stars on Google` },
+  title: { absolute: `Florida Mobile and Online Notary | ${SITE.rating} Stars | Stratton Collective` },
   description:
-    `Need a notary public in Gainesville, FL? ${SITE.rating} stars from ${SITE.reviewCount} Google reviews. We come to you from $75, or meet you online by video from $50. Same day available, 7 days a week. Call (352) 443-6272.`,
+    `Need a notary anywhere in Florida? ${SITE.rating} stars from ${SITE.reviewCount} Google reviews. We come to you from $75, or meet you online by video from $50. Same day available, 7 days a week. Call (352) 443-6272.`,
   alternates: { canonical: "/" },
 };
 
 const faqs = [
-  ["How fast can a notary get to me in Gainesville?", "Most days we can be there the same day, often within a few hours. For emergencies we offer service within the hour. Call or text to confirm."],
-  ["How much does a notary cost in Gainesville?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat. Witnesses are $40 each in person."],
+  ["How fast can a notary get to me?", "Most days we can be there the same day, often within a few hours. For emergencies we offer service within the hour. Call or text to confirm."],
+  ["How much does a notary cost?", "Scheduled visits start at $75. Next day starts at $125, same day is $200 flat and emergency service within the hour is $275 flat. Witnesses are $40 each in person."],
   ["What do I need to bring?", "A current government photo ID such as a driver license or passport, and your documents unsigned. Do not sign before we arrive. If your document needs witnesses, we can bring them."],
-  ["Can you come to the hospital?", "Yes. We visit patients at UF Health Shands, North Florida Regional, the Malcom Randall VA and senior living communities. The signer must be alert and able to understand what they are signing."],
+  ["Can you come to the hospital?", "Yes. We visit patients at hospitals, rehab centers and senior living communities across Florida. The signer must be alert and able to understand what they are signing."],
   GUARANTEE.faq,
   ["Can I get notarized online instead?", "Yes. Florida allows remote online notarization by live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],
-  ["Is there a notary open on weekends in Gainesville?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
+  ["Is there a notary open on weekends?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
 ];
 
 export default function Home() {
@@ -31,11 +31,11 @@ export default function Home() {
       <PlaceTiles />
 
       <Split image={IMG.stampOnDoc} title="Mobile notary: we drive to you" tone="tone-mist">
-        <p>Homes, offices, coffee shops, hospitals, senior living and jails across Gainesville, Newberry, Alachua, High Springs and every corner of Alachua County. We bring the stamp, a printer and, when you need them, two witnesses.</p>
+        <p>Homes, offices, coffee shops, hospitals, senior living and jails in every Florida county, from Pensacola to Jacksonville to Miami. We bring the stamp, a printer and, when you need them, two witnesses.</p>
         <p>Scheduled visits start at $75, and same day service is available most days.</p>
         <div className="cta-row">
           <a className="btn btn-ink" href={SITE.bookMobile}>Book mobile notary</a>
-          <Link className="btn btn-line" href="/mobile-notary">Mobile notary in Gainesville</Link>
+          <Link className="btn btn-line" href="/florida-mobile-notary">Find your city</Link>
         </div>
       </Split>
 
@@ -50,10 +50,9 @@ export default function Home() {
 
 
       <Split image={IMG.hospitalRoom} title="Hospital and bedside notary" tone="tone-mist">
-        <p>When someone you love is at UF Health Shands, North Florida Regional or the VA, we come to the bedside, often within the hour. Powers of attorney, healthcare surrogates, living wills and HIPAA forms, handled calmly and kindly.</p>
+        <p>When someone you love is in the hospital, we come to the bedside. Same day services available. Powers of attorney, healthcare surrogates, living wills and HIPAA forms, handled calmly and kindly.</p>
         <div className="cta-row">
-          <Link className="btn btn-ink" href="/uf-shands-hospital-notary">UF Shands notary</Link>
-          <Link className="btn btn-line" href="/hospital-notary-gainesville">All hospitals we visit</Link>
+          <Link className="btn btn-ink" href="/hospital-notary-gainesville">Hospitals we visit</Link>
         </div>
       </Split>
 
@@ -63,16 +62,11 @@ export default function Home() {
       <Pricing tone="tone-mist" />
 
       <Split image={IMG.houseKeys} title="Real estate closings and loan signings">
-        <p>Certified loan signing agent for Gainesville title companies, lenders, buyers and sellers. Purchases, refinances, HELOCs and deeds, with dual tray printing and fast scan backs.</p>
+        <p>Certified loan signing agents for Florida title companies, lenders, buyers and sellers. Purchases, refinances, HELOCs and deeds, with dual tray printing and fast scan backs.</p>
         <Link className="btn btn-line" href="/real-estate">Loan signing details</Link>
       </Split>
 
-      <Split image={IMG.centuryTower} title="For UF faculty, staff and students" flip tone="tone-mist">
-        <p>New to Gainesville? We notarize the Florida loyalty oath, domestic partnership affidavits, retirement forms and documents for international students and scholars, online or in person.</p>
-        <Link className="btn btn-line" href="/uf-employees">UF forms we notarize</Link>
-      </Split>
-
-      <AreaLinks />
+      <FloridaLinks />
       <Faq items={faqs} />
       <CtaBand />
     </>

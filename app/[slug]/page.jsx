@@ -1,4 +1,5 @@
 import { HeroCard, HeroFacts } from "@/components/Tiers";
+import { GAINESVILLE } from "@/lib/gainesville";
 import { Guarantee } from "@/components/Offer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,6 +54,12 @@ export async function generateMetadata({ params }) {
       alternates: { canonical: `/${pl.slug}` },
     };
   }
+  if (slug === GAINESVILLE.slug)
+    return {
+      title: { absolute: `Notary Gainesville FL | From $75 | ${SITE.rating} Stars on Google` },
+      description: `Need a notary public in Gainesville, FL? ${SITE.rating} stars from ${SITE.reviewCount} Google reviews. We come to you from $75, or meet you online by video from $50. Same day available, 7 days a week. Call ${SITE.phone}.`,
+      alternates: { canonical: `/${GAINESVILLE.slug}` },
+    };
   const t = townBySlug(slug);
   if (t)
     return {
@@ -88,6 +95,7 @@ export default async function Page({ params }) {
   if (cf) return <VenuePage v={cf} />;
   const pl = placeBySlug(slug);
   if (pl) return isHospital(pl) ? <VenuePage v={pl} /> : <PlacePage p={pl} />;
+  if (slug === GAINESVILLE.slug) return <FlCityPage c={{ ...GAINESVILLE, nursing: careNearTown("Gainesville").nursing }} />;
   const t = townBySlug(slug);
   if (t) return <TownPage t={t} />;
   const fc = flCityBySlug(slug);

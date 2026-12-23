@@ -280,7 +280,8 @@ export function FlCityPage({ c: city }) {
   const c = { ...city, hospitals: current(fillHospitals(city)), nursing: current(city.nursing.filter((n) => !city.hospitals.some((h) => placeKey(h.address, h.city) === placeKey(n.address, n.city)))) };
   const county = countyByName(c.county);
   const zips = FL_ZIPS[c.slug] || [];
-  const near = nearbyCities(c, 5);
+  const isHome = c.slug === "gainesville-florida";
+  const near = isHome ? TOWNS.filter((x) => x.slug !== c.slug).slice(0, 9) : nearbyCities(c, 5);
   const tip = c.local || FL_TIPS[c.slug];
   const price = (n) => PRICING.find((p) => p.name === n).price;
   const seat = county.seat === c.name ? `${c.name} is the county seat` : `the county seat is ${county.seat}`;
@@ -305,7 +306,7 @@ export function FlCityPage({ c: city }) {
         <WikiPhoto photo={c.photo} alt={c.photo ? c.photo.alt : `${c.name}, Florida`} className="fl-hero-img" priority />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
-          <HeroCard title={`Mobile notary in ${c.name}, Florida`} lead={c.intro} />
+          {c.heading ? <HeroCard place={c.heading} lead={c.intro} /> : <HeroCard title={`Mobile notary in ${c.name}, Florida`} lead={c.intro} />}
         </div>
       </section>
       <HeroFacts proof={[`${SITE.rating} on Google`, <a href="#reviews" key="r">{SITE.reviewCount} reviews</a>]} />
@@ -339,6 +340,18 @@ export function FlCityPage({ c: city }) {
         </div>
       </section>
 
+      {isHome && (
+        <section className="band tone-mist">
+          <div className="wrap split">
+            <div className="split-media"><Photo image={IMG.centuryTower} ratio={0.62} /></div>
+            <div className="split-copy">
+              <h2>For UF faculty, staff and students</h2>
+              <p>New to Gainesville? We notarize the Florida loyalty oath, domestic partnership affidavits, retirement forms and documents for international students and scholars, online or in person.</p>
+              <p><Link className="btn btn-line" href="/uf-employees">UF forms we notarize</Link> <Link className="btn btn-line" href="/mobile-notary">Mobile notary in Gainesville</Link></p>
+            </div>
+          </div>
+        </section>
+      )}
       <RecentVisits slug={c.slug} name={c.name} />
       <Faq items={faqs} title={`${c.name} notary questions`} />
 
@@ -358,7 +371,7 @@ export function FlCityPage({ c: city }) {
             </div>
             <Credit photo={c.photo} what={c.photo ? c.photo.alt : ""} />
           </div>
-          <figure className="fl-mapfig"><LocalMap c={c} /></figure>
+          <figure className="fl-mapfig">{isHome ? <FloridaMap county="Alachua" label="Map of Florida showing Gainesville in Alachua County" /> : <LocalMap c={c} />}</figure>
         </div>
       </section>
       <CtaBand title={`Need a notary in ${c.name}?`} />

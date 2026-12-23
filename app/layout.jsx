@@ -11,11 +11,11 @@ import PostPing from "@/components/PostPing";
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Mobile Notary Gainesville FL | Same Day | Stratton Collective",
+    default: "Florida Mobile and Online Notary | Stratton Collective",
     template: "%s | Stratton Collective",
   },
   description:
-    `Same day mobile and online notary in Gainesville, FL. We come to your home, office or hospital room. 5.0 stars from ${SITE.reviewCount} Google reviews. Call (352) 443-6272.`,
+    `Same day mobile and online notary across Florida. We come to your home, office or hospital room. 5.0 stars from ${SITE.reviewCount} Google reviews. Call (352) 443-6272.`,
   applicationName: SITE.name,
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
