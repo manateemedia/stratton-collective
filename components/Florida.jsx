@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { HOSPITALS } from "@/lib/places";
+import { CARE_FACILITIES } from "@/lib/carehomes";
 import "@/app/florida.css";
 import { Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, DocTiles, Pricing, Photo } from "@/components/ui";
 import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
@@ -87,7 +89,7 @@ function Places({ title, intro, items, kind }) {
           <li key={p.name + p.address}>
             <span className={`fl-pin fl-pin-${kind}`} aria-hidden />
             <span>
-              <strong>{p.name}</strong>
+              <strong>{p.slug ? <Link href={`/${p.slug}`}>{p.name}</Link> : p.name}</strong>
               <span className="muted small">{p.address}, {p.city}</span>
             </span>
           </li>
@@ -194,7 +196,40 @@ function RecentVisits({ slug, name }) {
   );
 }
 
-export function FlCityPage({ c }) {
+// Match a Medicare list entry to our own page for that place
+// (number, first word of the street name, city; direction letters skipped).
+const placeKey = (address, city) => {
+  const w = address.toLowerCase().replace(/[.,]/g, "").split(/\s+/);
+  const street = w.slice(1).find((x) => !/^(n|s|e|w|ne|nw|se|sw|north|south|east|west)$/.test(x)) || "";
+  return `${w[0]}|${street}|${city.toLowerCase()}`;
+};
+const PAGES = new Map([...CARE_FACILITIES, ...HOSPITALS].reverse().map((p) => [placeKey(p.address, p.city || (p.address.match(/, ([^,]+), FL/) || [])[1] || ""), p]));
+// Names Medicare still lists the old way, and two entries we could not confirm at the listed address.
+const RENAMED = { "Central Florida Lake Monroe Hospital": "HCA Florida Lake Monroe Hospital" };
+const HIDE = new Set(["HCA Florida Mercy Hospital|Plantation", "South Florida Baptist Hospital|Plant City"]);
+const current = (list) => list.filter((h) => !HIDE.has(`${h.name}|${h.city}`)).map((h) => {
+  const page = PAGES.get(placeKey(h.address, h.city));
+  return { ...h, name: page ? page.name : RENAMED[h.name] || h.name, slug: page && page.slug };
+});
+
+function VisitList({ title, items, more }) {
+  if (!items.length) return null;
+  return (
+    <div className="fl-visit">
+      <h3>{title}</h3>
+      <ul>
+        {items.map((h) => {
+          const body = <><strong>{h.name}</strong><span>{h.address}, {h.city}</span></>;
+          return <li key={h.name + h.address}>{h.slug ? <Link href={`/${h.slug}`}>{body}</Link> : <div>{body}</div>}</li>;
+        })}
+      </ul>
+      {more && <Link className="fl-visit-all" href={more[0]}>{more[1]}</Link>}
+    </div>
+  );
+}
+
+export function FlCityPage({ c: city }) {
+  const c = { ...city, hospitals: current(city.hospitals), nursing: current(city.nursing.filter((n) => !city.hospitals.some((h) => placeKey(h.address, h.city) === placeKey(n.address, n.city)))) };
   const county = countyByName(c.county);
   const zips = FL_ZIPS[c.slug] || [];
   const near = nearbyCities(c, 5);
@@ -246,6 +281,22 @@ export function FlCityPage({ c }) {
 
       <CityReviews name={c.name} />
       <MainDocs c={c} />
+
+      {(c.hospitals.length > 0 || c.nursing.length > 0) && (
+        <section className="band fl-care">
+          <div className="wrap">
+            <h2>Hospitals and care homes near {c.name}</h2>
+            <p className="section-lead">We come to the room for powers of attorney, health care forms, wills and more. The patient needs ID and has to understand what they are signing.</p>
+            <div className={`fl-visits-grid${c.hospitals.length && c.nursing.length ? "" : " is-one"}`}>
+              <VisitList title={c.hospFar ? "Closest hospitals" : "Hospitals"} items={c.hospitals.slice(0, 6)} more={["/hospital-notary-gainesville", "More hospitals we visit"]} />
+              <VisitList title="Nursing homes and rehab" items={c.nursing.slice(0, 6)} />
+            </div>
+            <p className="fl-pnote">Somewhere else? We go to assisted living, memory care and hospice too. <a href={SITE.bookMobile}>Book a bedside visit</a></p>
+            <p className="small muted">Names and addresses are mostly from Medicare's public lists. We are an independent notary and are not affiliated with these places.</p>
+          </div>
+        </section>
+      )}
+
       <Guarantee tone="tone-mist" />
 
       <section className="band">
@@ -297,7 +348,7 @@ export function FlCountyPage({ k }) {
   const faqs = [
     [`Do you serve all of ${k.name} County?`, `Yes. We send mobile notaries to homes, offices, hospitals and nursing homes anywhere in ${k.name} County, 7 days a week, 6am to 10pm. Online notarization by video works from anywhere.`],
     [`Where are documents recorded in ${k.name} County?`, `Deeds, mortgages and other real estate documents are recorded in ${k.name} County's official records. The county seat is ${k.seat}. We notarize the signatures; recording is done with the county afterward.`],
-    [`Can you come to a hospital in ${k.name} County?`, k.hospitals.length ? `Yes. We do bedside visits at hospitals in the county, including ${k.hospitals.slice(0, 3).map((h) => h.name).join(", ")}.` : `Yes. We visit patients at hospitals and care facilities serving ${k.name} County.`],
+    [`Can you come to a hospital in ${k.name} County?`, k.hospitals.length ? `Yes. We do bedside visits at hospitals in the county, including ${current(k.hospitals).slice(0, 3).map((h) => h.name).join(", ")}.` : `Yes. We visit patients at hospitals and care facilities serving ${k.name} County.`],
     ["How much does it cost?", "The same as everywhere we work: scheduled visits from $75, next day from $125. Exact prices show before you book."],
   ];
   return (
@@ -333,7 +384,7 @@ export function FlCountyPage({ k }) {
                 ["Population (2020 Census)", k.pop.toLocaleString("en-US")],
                 ["Region", k.region],
                 ["Deeds recorded in", `${k.name} County official records`],
-                ["Hospitals in the county", String(k.hospitals.length)],
+                ["Hospitals in the county", String(current(k.hospitals).length)],
                 ["Hours", "7 days, 6am to 10pm"],
               ]}
             />
@@ -362,7 +413,7 @@ export function FlCountyPage({ k }) {
       {k.hospitals.length > 0 && (
         <section className="band">
           <div className="wrap fl-two">
-            <Places title={`Hospitals in ${k.name} County`} intro="Bedside notarizations with witnesses available." items={k.hospitals.slice(0, 8)} kind="h" />
+            <Places title={`Hospitals in ${k.name} County`} intro="Bedside notarizations with witnesses available." items={current(k.hospitals).slice(0, 8)} kind="h" />
             <div className="fl-jail">
               <h3>Everyday documents</h3>
               <p>Powers of attorney, car titles, deeds, wills, travel consent letters, affidavits and closing papers. If yours needs witnesses, we can bring them.</p>

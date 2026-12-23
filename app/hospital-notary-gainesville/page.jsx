@@ -24,9 +24,11 @@ export default function Page() {
       <Reviews count={3} />
       <section className="band">
         <div className="wrap">
-          <h2>Hospitals we visit</h2>
+          <h2>Hospitals in Gainesville and Lake City</h2>
           <p className="muted section-lead">Pick a hospital for parking and check-in tips and what families usually need signed there.</p>
-          <FacilityList items={HOSPITALS} />
+          <FacilityList items={HOSPITALS.filter((h) => !h.statewide)} />
+          <h2 style={{ marginTop: 44 }}>Hospitals in other parts of Florida</h2>
+          <FacilityList items={HOSPITALS.filter((h) => h.statewide)} />
           <p className="disclaimer">We are an independent mobile notary and are not affiliated with these hospitals.</p>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { HOSPITALS } from "@/lib/places";
 import { CARE_FACILITIES, KIND, VENUE } from "@/lib/carehomes";
 import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
+import { FL_CITIES } from "@/lib/florida";
 
 // Custom page for one care community or hospital (Dec 16, 2026).
 // Pieces: a "visit slip" card in the hero, a live map, a navy step band, nearby hospitals.
@@ -89,6 +90,7 @@ export function VenuePage({ v }) {
   const slipNo = String((d.hospital ? HOSPITALS.indexOf(v) + 101 : CARE_FACILITIES.indexOf(v) + 201)).padStart(4, "0");
   const st = steps(d);
   const f = faqs(d);
+  const cityPage = d.hospital && FL_CITIES.find((c) => c.name === v.city);
   return (
     <>
       <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: d.hubName, path: d.hub }, { name: d.short, path: `/${v.slug}` }]} />
@@ -178,7 +180,7 @@ export function VenuePage({ v }) {
               </>
             )}
             <h3 className="vnear-h3">{d.hospital ? "All hospitals we visit" : `Other ${d.hubName.toLowerCase()} we visit`}</h3>
-            <div className="vnear-chips">{d.others.map((o) => <Link key={o.slug} href={`/${o.slug}`}>{o.short}</Link>)}<Link href={d.hub} className="vnear-all">See all →</Link></div>
+            <div className="vnear-chips">{cityPage && <Link href={`/${cityPage.slug}`}>Notary in {cityPage.name}</Link>}{d.others.map((o) => <Link key={o.slug} href={`/${o.slug}`}>{o.short}</Link>)}<Link href={d.hub} className="vnear-all">See all →</Link></div>
           </div>
         </section>
       )}
