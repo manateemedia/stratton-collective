@@ -1,8 +1,13 @@
 import { POSTS, postDest } from "./lib/posts.js";
 
+const PG = ["./node_modules/@electric-sql/pglite/dist/*.{js,wasm,data}"];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
+  // The demo database (previews without DATABASE_URL) needs its own files next to the server code.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  ...(process.env.DATABASE_URL || process.env.VERCEL_ENV === "production" ? {} : { outputFileTracingIncludes: { "/api/bk/**": PG, "/b/**": PG, "/desk/**": PG, "/desk": PG, "/notary-jobs/**": PG, "/notary-jobs": PG } }),
   async redirects() {
     // Permanent (301) redirects from old Squarespace URLs so rankings carry over.
     return [

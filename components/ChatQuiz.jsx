@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import BookStep from "@/components/booking/BookStep";
+import "@/components/booking/booking.css";
 
 // Chat-style booking quiz in the bottom right corner of every page. One question at a time:
 // in person or online, when, name and email (the lead is emailed to us here), then the details we need
@@ -82,6 +84,8 @@ export default function ChatQuiz({ site }) {
   const body = useRef(null);
   const cal = useRef(null);
   const aRef = useRef(a); aRef.current = a;
+  const leadId = useRef("");           // our own booking system: one job per quiz
+  const lead = () => (leadId.current ||= crypto.randomUUID());
   const fromLink = useRef(false);   // opened from a Calendly booking link: the site already counted that click
   const [calH, setCalH] = useState(0);
   const [booked, setBooked] = useState(false);
@@ -176,6 +180,7 @@ export default function ChatQuiz({ site }) {
       setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now();
       // data-cq-kind="mobile" or "online" skips the first question, data-cq-place="Zilker Park" remembers the spot.
       if (kind === "mobile" || kind === "online") {
+        leadId.current = "";
         setA({ kind, when: "", place: el.getAttribute("data-cq-place") || "", preset: true });
         setDi(0); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false);
         // data-cq-doc="Deed" (the document cards on city pages) ticks that document ahead of time. A document that is
@@ -241,11 +246,15 @@ export default function ChatQuiz({ site }) {
   const start = () => { setOpen(true); setTease(false); markSeen(); if (!t0.current) t0.current = Date.now(); track("chat_open", { page_path: location.pathname }); };
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
-  const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); setPriceQ(""); setQText(""); setMsg(""); };
-  const post = (answers, final) => fetch("/api/chat-lead", {
+  const restart = () => { leadId.current = ""; setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); setPriceQ(""); setQText(""); setMsg(""); };
+  const all = (x) => ({ ...x, name: name.trim(), email: email.trim(), page: typeof location === "undefined" ? "" : location.pathname + location.search, zq_hp_field: hp });
+  const post = (answers, final) => {
+    if (site.own) fetch("/api/bk/lead", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ ...all(answers), id: lead() }) }).catch(() => {});
+    return fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, zq_hp_field: hp, ms: Date.now() - t0.current }),
   }).catch(() => {});
+  };
 
   const base = a.kind === "online" ? site.bookOnline : site.bookMobile;
   const calUrl = () => {
@@ -527,17 +536,19 @@ export default function ChatQuiz({ site }) {
                   value={draft || (cur.key === "phone" && !draft ? savedPhone : "")} onChange={(e) => { setDraft(e.target.value); if (cur.key === "phone") setSavedPhone(""); }} />}
                 {err && <p className="cq-err" role="alert">{err}</p>}
                 <button type="submit">{di + 1 < details.length ? "Next" : "Pick my time"}</button>
-                {di + 1 === details.length && <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>}
+                {di + 1 === details.length && <p className="cq-fine">{site.own ? "By giving your number you agree to texts about this appointment. Message and data rates may apply. Reply STOP to opt out. " : ""}A $25 deposit holds your time and goes toward your total.</p>}
               </form>
             )}
             {step === "book" && (
               <>
                 <Us>That&apos;s everything, {first}. No more questions! 🎉 <b>{a.when === "Today" ? "Tap a time for today" : a.when === "Tomorrow" ? "Tap a time for tomorrow" : "Tap a day and time"} below.</b> Your answers are already filled in, so all that&apos;s left is the $25 deposit to book. Every booking is covered by our {GUAR.name}.</Us>
                 {booked && <Us>You&apos;re booked! 🎉 A confirmation is on its way to {email.trim()}.</Us>}
+                {site.own ? <BookStep site={site} lead={lead()} answers={all(a)} onEvent={(n) => track(n, { page_path: location.pathname })} onScroll={() => { const b = body.current; const el = b && b.querySelector(".bk-chosen, .bk-done, .bk-pick"); if (el) b.scrollTo({ top: el.offsetTop - 14, behavior: "smooth" }); }} /> : <>
                 <iframe ref={cal} title="Pick a time" src={embedUrl()} className="cq-cal" style={calH ? { height: calH + 24 } : undefined} />
                 {/* Apple Pay never shows inside an embedded Calendly, only on the full booking page (Nicolette confirmed Dec 11 it shows there). */}
                 {apple && <p className="cq-fine cq-apay"><a href={calUrl()} target="_blank" rel="noopener" onClick={() => track("chat_answer", { question: "pay", answer: "apple_pay_link" })}>Prefer Apple Pay? Finish on the full booking page</a>. Your answers stay filled in.</p>}
                 <p className="cq-fine">Calendar not loading? <a href={calUrl()}>Open the booking page</a>.</p>
+                </>}
               </>
             )}
           </div>
