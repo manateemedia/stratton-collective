@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import useDialogFocus from "@/components/useDialogFocus";
 import { INDUSTRIES } from "@/lib/enterprise";
 
 const SECTIONS = [
@@ -15,6 +16,8 @@ const SECTIONS = [
 export default function MobileMenu({ phone, phoneHref, bookHref }) {
   const [open, setOpen] = useState(false);
   const scrollY = useRef(0);
+  const box = useRef(null);
+  useDialogFocus(open, box);
   const path = usePathname();
   useEffect(() => { setOpen(false); }, [path]);
 
@@ -45,8 +48,8 @@ export default function MobileMenu({ phone, phoneHref, bookHref }) {
       </button>
       {open && (
         <>
-        <button className="mmenu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
-        <div id="mobile-menu" className="mmenu" role="dialog" aria-modal="true" aria-label="Menu">
+        <button className="mmenu-backdrop" tabIndex={-1} aria-hidden="true" onClick={() => setOpen(false)} />
+        <div id="mobile-menu" className="mmenu" role="dialog" aria-modal="true" aria-label="Menu" ref={box} tabIndex={-1}>
           <div className="mmenu-top">
             <span className="mmenu-title">Menu</span>
             <button className="burger is-open mmenu-close" aria-label="Close menu" onClick={() => setOpen(false)}>

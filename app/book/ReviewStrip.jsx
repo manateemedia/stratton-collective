@@ -23,7 +23,7 @@ export default function ReviewStrip() {
   return (
     <section className="bk-reviews" aria-label="Client reviews">
       <div className="wrap">
-        <div className="bk-rev-row">
+        <div className="bk-rev-row" tabIndex={0} role="region" aria-label="Google reviews">
           {list.map((r) => (
             <figure key={r.name} className="bk-rev">
               <div className="bk-rev-stars" aria-label="5 stars">★★★★★</div>
