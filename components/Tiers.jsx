@@ -21,15 +21,18 @@ function CardStamp() {
 }
 
 // The card on the photo: title, one sentence, one button, one link. Nothing else goes in here.
-export function HeroCard({ title, lead }) {
-  const [first, place] = title.split(/ in (.+)/);
+// Town pages pass title ("Mobile notary in X"). Hospital pages pass small + place, and call for a phone link.
+export function HeroCard({ title = "", small, place, lead, book = "Book a visit", call }) {
+  const [first, rest] = title.split(/ in (.+)/);
+  const top = small || (rest ? `${first} in` : first);
+  const big = place || rest;
   return (
     <div className="hc">
       <CardStamp />
-      <h1><span>{place ? `${first} in` : first}</span> {place}</h1>
+      <h1 className={big && big.length > 24 ? "hc-long" : ""}><span>{top}</span> {big}</h1>
       <p className="hc-lead">{lead}</p>
-      <a className="btn btn-call hc-book" href={SITE.bookMobile}>Book a visit</a>
-      <p className="hc-or">or <a href={SITE.bookOnline}>sign online by video</a></p>
+      <a className="btn btn-call hc-book" href={SITE.bookMobile}>{book}</a>
+      <p className="hc-or">{call ? <>or <a href={SITE.phoneHref}>call or text {SITE.phone}</a></> : <>or <a href={SITE.bookOnline}>sign online by video</a></>}</p>
     </div>
   );
 }
