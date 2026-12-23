@@ -26,7 +26,7 @@ export default function Page() {
         <p className="small muted">You can confirm any Texas notary's commission with the Texas Secretary of State.</p>
       </Split>
       <Split image={IMG.officeMeeting} title="Local to Austin" flip tone="tone-mist">
-        <p>We live in Austin. We know the hospitals, the title companies and how long it really takes to get across town on I-35 and MoPac. That is why we can usually be there the same day.</p>
+        <p>We travel all over the Austin area. We know the hospitals, the title companies and how long it really takes to get across town on I-35 and MoPac. That is why we can usually be there the same day.</p>
       </Split>
       <CtaBand />
     </>
