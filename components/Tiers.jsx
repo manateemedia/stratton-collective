@@ -87,3 +87,18 @@ export function PriceTiers() {
     </>
   );
 }
+
+// Fills the open side when a town has only one list of places.
+export function BedsideChecks() {
+  return (
+    <div className="fl-visit bc">
+      <h3>Before a bedside visit</h3>
+      <ul>
+        <li><div><strong>They are awake and clear</strong><span>They know what the paper is and want to sign it.</span></div></li>
+        <li><div><strong>Their photo ID is close by</strong><span>Check their wallet, or ask the nurse.</span></div></li>
+        <li><div><strong>The papers are ready, not signed</strong><span>We have to watch them sign.</span></div></li>
+      </ul>
+      <a className="btn btn-call" href={SITE.bookMobile}>Book a bedside visit</a>
+    </div>
+  );
+}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import "@/app/city.css";
 import { Faq, CtaBand, Breadcrumbs, JsonLd, Photo } from "@/components/ui";
-import { HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
+import { BedsideChecks, HeroCard, HeroFacts, PriceTiers } from "@/components/Tiers";
 import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { SITE, PRICING, REVIEWS } from "@/lib/site";
@@ -130,9 +130,10 @@ export function TexasTown({ t }) {
           <div className="wrap">
             <h2>Hospitals and care homes near {t.name}</h2>
             <p className="section-lead">We come to the room for powers of attorney, medical forms, wills and more. The patient needs ID and has to understand what they are signing.</p>
-            <div className={`fl-visits-grid${care.length ? "" : " is-one"}`}>
+            <div className="fl-visits-grid">
               <VisitList title={inTown ? `Hospitals in and near ${t.name}` : "Closest hospitals we visit"} items={hospitals} more={["/hospital-notary-austin", "All hospitals we visit"]} />
               <VisitList title="Assisted living, nursing and rehab" items={care} more={["/assisted-living-notary-austin", "All care homes we visit"]} />
+              {!care.length && <BedsideChecks />}
             </div>
             <p className="fl-pnote">Somewhere else? We go to other hospitals, assisted living, memory care and rehab too. <a href={SITE.bookMobile}>Book a bedside visit</a></p>
             <p className="small muted">We are an independent notary and are not affiliated with these places.</p>

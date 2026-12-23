@@ -6,7 +6,7 @@ import { Guarantee } from "@/components/Offer";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { HOSPITALS } from "@/lib/places";
 import { CARE_FACILITIES, KIND, VENUE } from "@/lib/carehomes";
-import { milesBetween, cityPageFor } from "@/lib/geo";
+import { milesBetween, cityPageFor, townsNear } from "@/lib/geo";
 import { IMG } from "@/lib/images";
 import { SITE, PRICING, REVIEWS } from "@/lib/site";
 
@@ -32,7 +32,6 @@ const cityOf = (f) => f.city || (f.address.match(/, ([^,]+), (?:FL|TX)/) || [])[
 const closest = (list, v, max = 45) => list.filter((x) => x.slug !== v.slug).map((x) => [milesBetween(cityOf(v), cityOf(x)), x]).filter(([m]) => m <= max).sort((a, b) => a[0] - b[0]).slice(0, 5).map(([, x]) => x);
 
 function PlaceList({ title, items, more }) {
-  if (items.length < 2) return null;
   return (
     <div className="fl-visit">
       <h3>{title}</h3>
@@ -84,7 +83,12 @@ export function VenuePage({ v }) {
   const town = cityPageFor(cityOf(v));
   const hospitals = closest(HOSPITALS, v);
   const homes = closest(CARE_FACILITIES, v, 30);
-  const homesHub = KIND.assisted.hub;
+  const lists = [
+    hospitals.length > 1 && { title: "Hospitals", items: hospitals, more: [VENUE.hospitalHub, "All hospitals we visit"] },
+    homes.length > 1 && { title: "Assisted living, nursing and rehab", items: homes, more: [KIND.assisted.hub, "All care homes we visit"] },
+  ].filter(Boolean);
+  // Never leave half the row empty: nearby towns take the open side.
+  if (lists.length < 2) lists.push({ title: "Towns we serve nearby", items: townsNear(cityOf(v)).map((t) => ({ slug: t.slug, name: t.name, address: `Homes, offices and hospitals in ${t.name}` })), more: ["/service-areas", "All towns we serve"] });
   return (
     <div className="fl-page vn">
       <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: d.hubName, path: d.hub }, { name: d.short, path: `/${v.slug}` }]} />
@@ -159,13 +163,12 @@ export function VenuePage({ v }) {
       <Guarantee tone="tone-mist" />
       <Faq items={faqs(d)} title="Questions families ask" />
 
-      {(hospitals.length > 1 || homes.length > 1) && (
+      {lists[0].items.length > 0 && (
         <section className="band tone-mist">
           <div className="wrap">
             <h2>Other places we visit nearby</h2>
-            <div className={`fl-visits-grid${hospitals.length > 1 && homes.length > 1 ? "" : " is-one"}`}>
-              <PlaceList title="Hospitals" items={hospitals} more={[VENUE.hospitalHub, "All hospitals we visit"]} />
-              <PlaceList title="Assisted living, nursing and rehab" items={homes} more={[homesHub, "All care homes we visit"]} />
+            <div className={`fl-visits-grid${lists.length > 1 ? "" : " is-one"}`}>
+              {lists.map((l) => <PlaceList key={l.title} {...l} />)}
             </div>
             {town && <p className="fl-pnote">Need us at a home or office instead? See <Link href={`/${town.slug}`}>our {town.name} page</Link>.</p>}
           </div>
