@@ -14,6 +14,7 @@ export default function Page() {
       <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
       <Hero kicker="Contact" title="Talk to a notary today" lead="The fastest way to reach us is a call or text. Emails get a reply within 24 hours." image={IMG.penOnPaper} />
       <section className="band">
+        <h2 className="sr-only">Ways to reach us</h2>
         <div className="wrap cards">
           <div className="card-plain">
             <h3>Call or text</h3>

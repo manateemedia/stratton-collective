@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import useDialogFocus from "@/components/useDialogFocus";
 
 // Chat-style booking quiz in the bottom right corner of every page. One question at a time:
 // in person or online, when, name and email (the lead is emailed to us here), then the details we need
@@ -80,6 +81,9 @@ export default function ChatQuiz({ site }) {
   const [ink, setInk] = useState("262f6b");
   const t0 = useRef(0);
   const body = useRef(null);
+  const panel = useRef(null);
+  useDialogFocus(open, panel);
+  useEffect(() => { if (open && document.activeElement === document.body && panel.current) panel.current.focus({ preventScroll: true }); });
   const cal = useRef(null);
   const aRef = useRef(a); aRef.current = a;
   const fromLink = useRef(false);   // opened from a Calendly booking link: the site already counted that click
@@ -326,13 +330,13 @@ export default function ChatQuiz({ site }) {
         </div>
       )}
       {!open && (
-        <button className="cq-launch" onClick={start} aria-haspopup="dialog" aria-label={`Chat with us to book a notary. ${online ? "We are online now." : "We are back online at 6am."}`}>
+        <button className="cq-launch" onClick={start} aria-haspopup="dialog">
           <Faces online={online} team={team} />
           <span className={`cq-launch-t ${online ? "" : "cq-off"}`}><b>{online ? "Chat with us" : "Book a notary"}</b><small>{online ? "Online now" : "Back online at 6am"}</small></span>
         </button>
       )}
       {open && (
-        <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-label={`Book with ${site.name}`}>
+        <div className={`cq-panel ${step === "book" ? "cq-panel-book" : ""}`} role="dialog" aria-modal="true" aria-label={`Book with ${site.name}`} ref={panel} tabIndex={-1}>
           <div className={`cq-head ${step === "kind" && !msg ? "cq-head-min" : ""}`}>
             {step === "kind" && !msg && <button className="cq-justmsg" onClick={() => { setMsg("open"); setErr(""); }}>Just have a question? Message us</button>}
             {(step !== "kind" || msg) && <Faces small online={online} team={team} />}
@@ -342,7 +346,7 @@ export default function ChatQuiz({ site }) {
           {/* Not everyone wants to book: a quiet link lets them just send a message (Nicolette, Dec 11). It is an
               email to the team, not a live chat, so the wording promises a reply by email and points to the phone for speed. */}
           {msg ? (
-            <div className="cq-body cq-body-q" ref={body}>
+            <div className="cq-body cq-body-q" ref={body} aria-live="polite" aria-relevant="additions">
               <Us>Of course. Type your message and we&apos;ll reply by email. For a faster answer, call or text <a href={site.phoneHref}>{site.phone}</a>.</Us>
               {msg === "open" ? (
                 <form className="cq-form" onSubmit={(e) => {
@@ -376,7 +380,7 @@ export default function ChatQuiz({ site }) {
             <span className="cq-prog-t"><b>{step === "book" ? "All questions done" : `Question ${Math.min(qDone + 1, qTotal)} of ${qTotal}`}</b><span>{step === "book" ? "Last step: pick your time" : qDone === 0 ? "Takes about 2 minutes" : `${Math.round((qDone / qTotal) * 100)}% done`}</span></span>
             <span className="cq-prog-bar"><i style={{ width: `${Math.max(4, Math.round((qDone / qTotal) * 100))}%` }} /></span>
           </div>
-          <div className={`cq-body ${step === "book" ? "" : step === "kind" ? "cq-body-intro" : "cq-body-q"}`} ref={body}>
+          <div className={`cq-body ${step === "book" ? "" : step === "kind" ? "cq-body-intro" : "cq-body-q"}`} ref={body} aria-live="polite" aria-relevant="additions">
             {step === "kind" ? (
               <div className="cq-intro">
                 <Faces big online={online} team={team} />
