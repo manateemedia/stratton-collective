@@ -90,16 +90,38 @@
 
 /* City page (.fl-page): tighter rhythm, photo-led document cards, zoomed map */
 .fl-page .band { padding: 64px 0; }
-.fl-docs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
-.fl-doc { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
-.fl-doc:hover { border-color: var(--ink); }
+.fl-docs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+.fl-doc { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; }
+.fl-doc:hover, .fl-doc:focus-visible { border-color: var(--ink); }
 .fl-doc .photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-.fl-doc-copy { padding: 14px 16px 18px; display: block; }
-.fl-doc-copy strong { display: block; font-family: var(--serif); font-weight: 400; color: var(--ink-deep); font-size: 1.2rem; line-height: 1.22; margin-bottom: 6px; }
-.fl-doc-copy span { display: block; font-size: .95rem; line-height: 1.45; color: #3b4055; }
-.fl-more { margin: 24px 0 8px; line-height: 1.7; }
-.fl-more a { color: var(--ink); }
-.split-copy .fl-tiptext { font-size: 1.12rem; line-height: 1.65; }
+.fl-doc strong { padding: 13px 14px 15px; font-family: var(--serif); font-weight: 400; color: var(--ink-deep); font-size: 1.12rem; line-height: 1.25; }
+.fl-rating { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--text); font-weight: 700; text-decoration: none; margin-bottom: 14px; }
+.fl-rating .stars { color: #c98f1c; letter-spacing: 1px; }
+.fl-page .fl-lead { margin-bottom: 14px; }
+.fl-price { margin: 0 0 18px; }
+.fl-price strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--ink-deep); }
+.fl-main { display: flex; justify-content: center; text-align: center; }
+.fl-page .offer-line { margin: 14px 0 8px; }
+.fl-prices { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.fl-prices li { border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.fl-prices strong { display: block; color: var(--ink-deep); }
+.fl-prices span { color: var(--muted); font-size: .95rem; }
+.fl-prices b { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; color: var(--ink-deep); }
+.fl-pnote { margin: 16px 0 0; }
+.fl-team { display: flex; align-items: center; gap: 22px; margin: 16px 0 26px; }
+.fl-team p { margin: 0; line-height: 1.55; max-width: 60ch; }
+.fl-faces { display: inline-flex; flex: none; }
+.fl-faces img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--mist); background: #dfe3f0; }
+.fl-faces img + img { margin-left: -14px; }
+.fl-ready { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.fl-ready > .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.fl-steps { margin: 14px 0 0; padding-left: 1.3em; line-height: 1.55; }
+.fl-steps li { margin-bottom: 12px; }
+.fl-who { margin-top: 22px; font-size: .92rem; color: #3b4055; max-width: 62ch; }
+.fl-who p { margin: 0 0 8px; line-height: 1.55; }
+.fl-who a { color: var(--ink); }
+.fl-local { margin-top: 20px; padding: 16px 18px; background: var(--mist); border-left: 4px solid var(--brass); border-radius: 4px; }
+.fl-local p { margin: 6px 0 0; line-height: 1.6; }
 .fl-map-local { border-radius: 6px; background: #f8f9fc; border: 1px solid var(--line); }
 .fl-page .fl-map-local path { fill: #dfe3f0; stroke-width: 1.2; }
 .fl-page .fl-map-local path.on { fill: #8d97cb; }
@@ -107,18 +129,20 @@
 .fl-town-dot { fill: var(--ink-deep); stroke: #fff; stroke-width: 2; }
 .fl-lab { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--ink-deep); paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
 .fl-lab-town { font-size: 15px; font-weight: 800; }
-.split-copy .fl-places { margin-top: 20px; }
-.split-copy .fl-places ul { padding: 0; margin-top: 6px; }
-.split-copy .fl-places h3 { font-size: 1.15rem; }
 .fl-tip { max-width: 760px; margin-inline: auto; }
 .fl-visits { list-style: none; padding: 0; margin: 0; }
 .fl-visits li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .fl-visits strong { flex: 0 0 140px; }
 @media (max-width: 899px) {
   .fl-page .band { padding: 38px 0; }
+  .fl-page .fl-hero-inner { padding-top: 96px; }
   .fl-page .fl-docs { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .fl-doc-copy { padding: 12px 12px 14px; }
-  .fl-doc-copy strong { font-size: 1.08rem; }
-  .fl-page .split { gap: 20px; }
-  .fl-page .fl-src { margin-top: 12px; }
+  .fl-doc strong { font-size: 1.02rem; padding: 11px 12px 13px; }
+  .fl-prices { grid-template-columns: 1fr; gap: 0; border-top: 2px solid var(--ink); }
+  .fl-prices li { flex-direction: row; justify-content: space-between; align-items: center; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; padding: 12px 0; }
+  .fl-prices b { font-size: 1.2rem; white-space: nowrap; }
+  .fl-team { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .fl-faces img { width: 58px; height: 58px; }
+  .fl-ready { grid-template-columns: 1fr; gap: 20px; }
+  .fl-page .offer-g-badge svg { width: 56px; height: 56px; }
 }

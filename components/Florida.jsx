@@ -1,17 +1,21 @@
 import Link from "next/link";
 import "@/app/florida.css";
-import { Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, DocTiles, Pricing, Photo, Split, Steps } from "@/components/ui";
+import { Reviews, Faq, CtaBand, Breadcrumbs, JsonLd, DocTiles, Pricing, Photo } from "@/components/ui";
+import { Guarantee, GuaranteeLine, GUARANTEE } from "@/components/Offer";
+import ReviewCarousel from "@/components/ReviewCarousel";
 import { IMG } from "@/lib/images";
-import { SITE } from "@/lib/site";
+import { SITE, PRICING, REVIEWS } from "@/lib/site";
 import { FL_CITIES, FL_COUNTIES, FL_REGIONS, FL_MAP, countyByName, citiesInCounty, nearbyCities, wikiSrc, wikiSrcSet } from "@/lib/florida";
 import { TOWNS } from "@/lib/towns";
 import { FL_ZIPS } from "@/lib/floridaZips";
 import { FL_VISITS } from "@/lib/floridaVisits";
+import { FL_TIPS } from "@/lib/floridaTips";
 
 // Statewide city and county pages (Dec 2026). Data in lib/florida.js comes from:
 // Medicare (CMS) hospital and nursing home lists, Wikipedia/Wikimedia Commons photos (credited on the page),
 // the 2020 Census county figures, and local details written for each city.
 
+const LAW = (n) => `https://www.flsenate.gov/Laws/Statutes/2025/${n}`;
 const HUB = { name: "Florida", path: "/florida-mobile-notary" };
 
 function WikiPhoto({ photo, alt, className = "", priority = false }) {
@@ -124,39 +128,52 @@ const PICS = {
   deed: [IMG.houseKeys, IMG.houseModel, IMG.houseBlueprint, IMG.mortgageDocs],
   will: [IMG.lastWill, IMG.seniorCouple, IMG.coupleCouch, IMG.fountainPen],
   close: [IMG.handshakeDocs, IMG.businessDoc, IMG.writingClose],
-  care: [IMG.holdingHands, IMG.hospitalRoom, IMG.laughingTogether, IMG.walkerAssist],
 };
 const pick = (set, slug, shift = 0) => PICS[set][([...slug].reduce((n, ch) => n + ch.charCodeAt(0), 0) + shift) % PICS[set].length];
 
+// Each card opens the booking chat with that document already ticked (data-cq-doc in components/ChatQuiz.jsx).
 function MainDocs({ c }) {
   const docs = [
-    [pick("poa", c.slug), "Powers of attorney", "/power-of-attorney-in-florida", "For a parent, a closing or time away. We can bring the two witnesses."],
-    [IMG.carDealer, "Car titles and VIN checks", "/vin-verification-vehicle-title-notary", "Selling a car, or bringing one in from another state."],
-    [pick("deed", c.slug), "Deeds", "/quit-claim-deed-notary", `Signed with two witnesses, then recorded with ${c.county} County.`],
-    [pick("will", c.slug), "Wills and trusts", "/will-and-estate-notary", "Sign at your own kitchen table, with witnesses if you need them."],
-    [IMG.passport, "Child travel consent", "/travel-consent-letter-notary", "For trips with one parent, grandparents or a school group."],
-    [pick("close", c.slug), "Closings and loan papers", "/real-estate", "Buying, selling or refinancing. We go through the full package with you."],
-    [IMG.penOnPaper, "Affidavits and sworn statements", "/affidavit-notary", "Residency, name, support, school, work and court forms."],
-    [IMG.reviewingDocs, "Divorce and family papers", "/divorce-documents-notary", "Private and at a time that works. Each person can sign separately."],
+    [pick("poa", c.slug), "Powers of attorney", "Power of attorney"],
+    [IMG.carDealer, "Car titles and VIN checks", "Vehicle title"],
+    [pick("deed", c.slug), "Deeds", "Deed"],
+    [pick("will", c.slug), "Wills and trusts", "Will or trust"],
+    [IMG.passport, "Child travel consent", "Child travel consent"],
+    [pick("close", c.slug), "Closings and loan papers", "Closing or loan papers"],
+    [IMG.penOnPaper, "Affidavits", "Affidavit"],
+    [IMG.reviewingDocs, "Divorce papers", "Divorce papers"],
   ];
   return (
     <section className="band">
       <div className="wrap">
-        <h2>What do you need notarized in {c.name}?</h2>
-        <p className="muted section-lead">These are some of the most common ones. Tap yours to see what to have ready.</p>
+        <h2>What do you need notarized?</h2>
+        <p className="muted section-lead">Tap yours to book. Most other papers are fine too.</p>
         <div className="fl-docs">
-          {docs.map(([image, h, href, text]) => (
-            <Link className="fl-doc" key={h} href={href}>
+          {docs.map(([image, h, doc]) => (
+            <a className="fl-doc" key={h} href={SITE.bookMobile} data-cq-open data-cq-kind="mobile" data-cq-doc={doc}>
               <Photo image={image} ratio={0.62} sizes="(max-width: 900px) 50vw, 25vw" />
-              <span className="fl-doc-copy">
-                <strong>{h}</strong>
-                <span>{text}</span>
-              </span>
-            </Link>
+              <strong>{h}</strong>
+            </a>
           ))}
         </div>
-        <p className="fl-more">We also do <Link href="/healthcare-documents-notary">health care forms</Link>, <Link href="/apostille">apostilles</Link>, business contracts, permission forms and most other papers with a notary block. Not sure? Text us a photo at <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
-        <p className="muted small">We notarize documents. We do not give legal advice or choose documents for you.</p>
+      </div>
+    </section>
+  );
+}
+
+function CityReviews({ name }) {
+  const team = SITE.chatTeam.map((t) => t[0].toUpperCase() + t.slice(1));
+  return (
+    <section className="band tone-mist" id="reviews">
+      <div className="wrap">
+        <h2>Real people, real reviews</h2>
+        <div className="fl-team">
+          <span className="fl-faces">
+            {SITE.chatTeam.map((t, i) => <img key={t} src={`/team/${t}-sm.jpg`} alt={team[i]} width="64" height="64" loading="lazy" />)}
+          </span>
+          <p><strong>{SITE.rating} stars from {SITE.reviewCount} Google reviews.</strong><br />{team.slice(0, -1).join(", ")} and {team[team.length - 1]} are some of the people on our team, serving {name} and the rest of Florida. <Link href="/team">Meet the team</Link></p>
+        </div>
+        <ReviewCarousel reviews={REVIEWS.slice(0, 6)} googleUrl={SITE.googleReviews} />
       </div>
     </section>
   );
@@ -180,113 +197,92 @@ function RecentVisits({ slug, name }) {
 export function FlCityPage({ c }) {
   const county = countyByName(c.county);
   const zips = FL_ZIPS[c.slug] || [];
-  const isSeat = county.seat === c.name;
-  const near = nearbyCities(c, 8);
-  const hospNames = c.hospitals.slice(0, 3).map((h) => h.name);
+  const near = nearbyCities(c, 5);
+  const tip = c.local || FL_TIPS[c.slug];
+  const price = (n) => PRICING.find((p) => p.name === n).price;
+  const seat = county.seat === c.name ? `${c.name} is the county seat` : `the county seat is ${county.seat}`;
+  const places = (list) => list.slice(0, 3).map((h) => `${h.name} (${h.address}, ${h.city})`).join("; ");
   const faqs = [
-    [`Do you really come to ${c.name}?`, `Yes. Stratton Collective sends a commissioned Florida mobile notary to homes, offices, hospitals and nursing homes in ${c.name} and across ${c.county} County. Book online, or call or text ${SITE.phone} and we confirm a time.`],
-    hospNames.length
-      ? [`Can you notarize at a hospital ${c.hospFar ? "near" : "in or near"} ${c.name}?`, `Yes. We do bedside visits at hospitals ${c.hospFar ? "serving" : "in and near"} ${c.name}, including ${hospNames.join(", ")}. Bring the patient's photo ID, and tell us if you need witnesses; we can bring them.`]
-      : [`Can you notarize at a hospital near ${c.name}?`, `Yes. We do bedside visits at hospitals across ${c.county} County. Bring the patient's photo ID, and tell us if you need witnesses; we can bring them.`],
-    [`Do I need witnesses for a power of attorney or a deed?`, `Yes. In Florida, a power of attorney needs two witnesses and a notary. A deed needs two witnesses too, and a notary so the county will record it. If you don't have witnesses, we can bring them for a fee.`],
-    [`Where are deeds from ${c.name} recorded?`, `Deeds, mortgages and other real estate documents for property in ${c.name} are recorded in ${c.county} County's official records (county seat: ${county.seat}). We notarize the signatures; recording is a separate step done with the county.`],
-    [`Is there a weekend or evening notary in ${c.name}?`, `Yes. We work 7 days a week, 6am to 10pm. Same-day visits depend on the schedule, so call or text for the fastest answer.`],
-    [`Can I get it done online instead?`, `Yes. Florida online notarization by live video works from anywhere in ${c.name} or out of state, 7 days a week. Most documents can be signed online.`],
+    [`Can you come to ${c.name} today?`, `Often, yes. Same-day visits are ${price("Same day")}, usually within 4 to 8 hours. If you need us within the hour it is ${price("Emergency")}; please call so we can confirm someone is free. We work 7 days a week, 6am to 10pm.`],
+    ["Why not just go to my bank?", "If your bank will do it and you can get there, that can be the cheapest way. We are for the times that does not work: evenings and weekends, someone who cannot leave home, papers a bank will not notarize, or when you need two witnesses."],
+    ["My ID is expired, or my name changed. Is that a problem?", "Tell us before we drive over. Florida can accept an expired ID if it was issued in the past five years and still looks like you. If your ID and your document show different names, for example after a marriage or divorce, let us know when you book. There are other ways to prove who you are."],
+    ["Do I need witnesses?", "Powers of attorney, deeds and wills need two witnesses in Florida. Use two adults you trust who are not named in the document, or we can bring them for $40 each."],
+    ["Can one of us sign somewhere else?", `Yes. One person can sign with us in ${c.name} and another can usually sign online by live video from a different city or state. Tell us when you book.`],
+    [`Do you visit hospitals and care homes near ${c.name}?`, `Yes, we come to the room. The patient needs photo ID and has to be awake and understand what they are signing.${c.hospitals.length ? ` ${c.hospFar ? "The closest hospitals include" : `Hospitals in and near ${c.name} include`} ${places(c.hospitals)}.` : ""}${c.nursing.length ? ` Care homes nearby include ${places(c.nursing)}.` : ""} We are not affiliated with these facilities.`],
+    [`Where in ${c.name} do you go?`, `Anywhere in town, including ${c.areas.join(", ")}. Your home, office, a coffee shop or a parking lot near ${c.spots[0]} all work.${zips.length && zips.length <= 14 ? ` ${c.name} mailing ZIP codes: ${zips.join(", ")}.` : ""}`],
+    [`Where are deeds from ${c.name} recorded?`, `With ${c.county} County (${seat}). We notarize the signatures. Recording is a separate step with the county.`],
+    GUARANTEE.faq,
   ];
   return (
     <div className="fl-page">
       <Breadcrumbs items={[HUB, { name: `${c.county} County`, path: `/${county.slug}` }, { name: `${c.name}, FL`, path: `/${c.slug}` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${c.name}, FL`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${c.name}, FL`, containedInPlace: { "@type": "AdministrativeArea", name: `${c.county} County, Florida` } } }} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
 
       <section className="fl-hero">
         <WikiPhoto photo={c.photo} alt={c.photo ? c.photo.alt : `${c.name}, Florida`} className="fl-hero-img" priority />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
           <div className="fl-card">
-            <p className="fl-kicker">Mobile notary · {c.county} County</p>
             <h1>Mobile notary in {c.name}, Florida</h1>
+            <a className="fl-rating" href="#reviews"><span className="stars" aria-hidden>★★★★★</span> {SITE.rating} from {SITE.reviewCount} Google reviews</a>
             <p className="fl-lead">{c.intro}</p>
-            <div className="fl-actions">
-              <a className="btn btn-ink" href={SITE.bookMobile}>Book a mobile notary</a>
-              <a className="btn btn-line" href={SITE.bookOnline}>Notarize online</a>
-            </div>
-            <p className="fl-call">Call or text <a href={SITE.phoneHref}>{SITE.phone}</a> · Open 7 days, 6am to 10pm</p>
+            <p className="fl-price"><strong>{PRICING[0].price}</strong> · 7 days a week, 6am to 10pm</p>
+            <a className="btn btn-call fl-main" href={SITE.bookMobile}>Book a notary in {c.name}</a>
+            <GuaranteeLine />
+            <p className="fl-call">Rather sign by video? <a href={SITE.bookOnline}>Notarize online</a></p>
           </div>
         </div>
       </section>
 
-      <MainDocs c={c} />
+      <section className="band" id="pricing">
+        <div className="wrap">
+          <h2>How soon do you need us?</h2>
+          <ul className="fl-prices">
+            {PRICING.map((p) => <li key={p.name}><span><strong>{p.name}</strong>{p.when}</span><b>{p.price}</b></li>)}
+          </ul>
+          <p className="fl-pnote">Printing up to 20 pages is free. Witnesses are $40 each if you need us to bring them.</p>
+        </div>
+      </section>
 
-      {c.local && (
-        <Split image={pick("close", c.slug, 1)} title={`Before you sign in ${c.name}`} tone="tone-mist">
-          <p className="fl-tiptext">{c.local}</p>
-        </Split>
-      )}
+      <CityReviews name={c.name} />
+      <MainDocs c={c} />
+      <Guarantee tone="tone-mist" />
 
       <section className="band">
-        <div className="wrap">
-          <h2>How your visit works</h2>
-          <Steps items={[
-            ["Tell us what you have", "Book online, call or text. A photo of the document helps us tell you what to have ready."],
-            [`We come to you in ${c.name}`, "Your home, office, a coffee shop or a bedside. Keep the papers unsigned until we arrive."],
-            ["Sign and you're done", "We check ID, watch you sign and notarize. You keep the finished originals."],
-          ]} />
-        </div>
-      </section>
-
-      <section className="band tone-mist">
-        <div className="wrap fl-grid">
+        <div className="wrap fl-ready">
+          <Photo image={pick("poa", c.slug, 1)} ratio={0.75} />
           <div>
-            <h2>We come to you, all over {c.name}</h2>
-            <p className="muted">Pick the spot that's easiest. Areas we cover include:</p>
-            <div className="chips fl-chips">
-              {c.areas.map((a) => <span className="chip" key={a}>{a}</span>)}
-            </div>
-            <p className="fl-spots"><strong>Nearby landmarks:</strong> {c.spots.join(", ")}.</p>
-            <Ledger
-              rows={[
-                ["Deeds are recorded in", <Link key="c" href={`/${county.slug}`}>{c.county} County</Link>],
-                ["County seat", isSeat ? `${c.name} is the county seat` : c.seatMiles ? `${county.seat}, about ${c.seatMiles} miles away in a straight line` : county.seat],
-                ...(zips.length ? [[`${c.name} mailing ZIPs`, zips.length > 14 ? `${zips.slice(0, 14).join(", ")} and more` : zips.join(", ")]] : []),
-              ]}
-            />
+            <h2>What to have ready</h2>
+            <ol className="fl-steps">
+              <li><strong>Photo ID for everyone signing.</strong> The name should match the document.</li>
+              <li><strong>Your papers, filled in but not signed.</strong> We have to watch you sign.</li>
+              <li><strong>Two witnesses, if your document needs them.</strong> Or ask us to bring them.</li>
+            </ol>
+            {tip && <div className="fl-local"><strong>Good to know in {c.name}</strong><p>{tip}</p></div>}
           </div>
-          <figure className="fl-mapfig">
-            <LocalMap c={c} />
-            <figcaption>{c.name} is in {c.county} County, shown in blue.</figcaption>
-          </figure>
         </div>
       </section>
 
       <RecentVisits slug={c.slug} name={c.name} />
-
-      {(c.hospitals.length > 0 || c.nursing.length > 0) && (
-        <Split image={pick("care", c.slug)} title="Signing for a parent or a patient" flip>
-          <p>When someone can't get out, we come to the room. Bring the patient's photo ID. The patient has to be awake and understand what they are signing. We can bring two witnesses.</p>
-          {c.hospitals.length > 0 && <Places title={c.hospFar ? `Hospitals closest to ${c.name}` : `Hospitals in and near ${c.name}`} items={c.hospitals.slice(0, 3)} kind="h" />}
-          {c.nursing.length > 0 && <Places title="Nursing homes and rehab" items={c.nursing.slice(0, 3)} kind="n" />}
-          <p className="small muted fl-src">Names and addresses come from Medicare's public lists. We are not affiliated with these facilities.</p>
-        </Split>
-      )}
-
-      <Pricing tone="tone-mist" title={`Mobile notary pricing in ${c.name}`} />
-      <Reviews count={3} />
-      <Split image={IMG.videoCall} title="Not everyone in the same place?" tone="tone-mist">
-        <p>One person can sign with us in {c.name} while another signs online by live video from a different city or state. Most documents can be signed online, 7 days a week.</p>
-        <p><a className="btn btn-line" href={SITE.bookOnline}>Notarize online</a></p>
-      </Split>
       <Faq items={faqs} title={`${c.name} notary questions`} />
 
       <section className="band tone-mist">
-        <div className="wrap">
-          <h2>Nearby cities we serve</h2>
-          <div className="chips">
-            {near.map((n) => <Link className="chip" key={n.slug} href={`/${n.slug}`}>{n.name}</Link>)}
-            <Link className="chip chip-strong" href={`/${county.slug}`}>All of {c.county} County</Link>
-            <Link className="chip chip-strong" href={HUB.path}>All of Florida</Link>
+        <div className="wrap fl-grid">
+          <div>
+            <h2>Near {c.name}</h2>
+            <div className="chips">
+              {near.map((n) => <Link className="chip" key={n.slug} href={`/${n.slug}`}>{n.name}</Link>)}
+              <Link className="chip chip-strong" href={`/${county.slug}`}>All of {c.county} County</Link>
+              <Link className="chip chip-strong" href={HUB.path}>All of Florida</Link>
+            </div>
+            <div className="fl-who">
+              <p><strong>Who is behind this page?</strong> Stratton Collective, founded by Nicolette Stratton, a commissioned Florida notary. <Link href="/about">About us</Link></p>
+              <p><strong>Where the rules come from:</strong> Florida law on <a href={LAW("117.05")} rel="noopener" target="_blank">notaries and ID</a>, <a href={LAW("709.2105")} rel="noopener" target="_blank">powers of attorney</a>, <a href={LAW("689.01")} rel="noopener" target="_blank">deeds</a> and <a href={LAW("732.502")} rel="noopener" target="_blank">wills</a>. Hospital and care home names are from Medicare. This is general information, not legal advice.</p>
+              <p>Updated December 2026.</p>
+            </div>
+            <Credit photo={c.photo} what={c.photo ? c.photo.alt : ""} />
           </div>
-          <Credit photo={c.photo} what={c.photo ? c.photo.alt : ""} />
+          <figure className="fl-mapfig"><LocalMap c={c} /></figure>
         </div>
       </section>
       <CtaBand title={`Need a notary in ${c.name}?`} />
