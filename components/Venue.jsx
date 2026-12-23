@@ -84,11 +84,11 @@ export function VenuePage({ v }) {
   const hospitals = closest(HOSPITALS, v);
   const homes = closest(CARE_FACILITIES, v, 30);
   const lists = [
-    hospitals.length > 1 && { title: "Hospitals", items: hospitals, more: [VENUE.hospitalHub, "All hospitals we visit"] },
-    homes.length > 1 && { title: "Assisted living, nursing and rehab", items: homes, more: [KIND.assisted.hub, "All care homes we visit"] },
+    hospitals.length > 0 && { title: "Hospitals", items: hospitals, more: [VENUE.hospitalHub, "All hospitals we visit"] },
+    homes.length > 0 && { title: "Assisted living, nursing and rehab", items: homes, more: [KIND.assisted.hub, "All care homes we visit"] },
   ].filter(Boolean);
   // Never leave half the row empty: nearby towns take the open side.
-  if (lists.length < 2) lists.push({ title: "Towns we serve nearby", items: townsNear(cityOf(v)).map((t) => ({ slug: t.slug, name: t.name, address: `Homes, offices and hospitals in ${t.name}` })), more: ["/service-areas", "All towns we serve"] });
+  if (lists.length < 2) lists.push({ title: "Towns we serve nearby", items: townsNear(cityOf(v)).map((t) => ({ slug: t.slug, name: t.name, address: `${t.county.replace(/ County$/, "")} County, Florida` })), more: ["/service-areas", "All towns we serve"] });
   return (
     <div className="fl-page vn">
       <Breadcrumbs items={[{ name: "Places we go", path: "/places" }, { name: d.hubName, path: d.hub }, { name: d.short, path: `/${v.slug}` }]} />
