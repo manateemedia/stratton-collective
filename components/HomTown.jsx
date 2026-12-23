@@ -92,7 +92,6 @@ export function HomTown({ t }) {
             <span className="fl-faces">
               {SITE.chatTeam.map((p) => <img key={p} src={`/team/${p}-sm.jpg?v=2`} alt={`${SITE.name} team member`} width="64" height="64" loading="lazy" />)}
             </span>
-            <p>Our team is led by Tara Lindberg, who lives right here in Homosassa. <Link href="/about">Meet Tara</Link></p>
           </div>
           <ReviewCarousel reviews={REVIEWS} googleUrl={SITE.googleReviews} />
         </div>
