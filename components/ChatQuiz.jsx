@@ -110,8 +110,8 @@ export default function ChatQuiz({ site }) {
       return;
     }
     if (seen()) return;
-    // Phones wait 8 seconds so the greeting doesn't cover "New to this? See how a visit works" (Nicolette, Dec 23, 2026).
-    const wait = window.matchMedia("(max-width: 700px)").matches ? 8000 : 400;
+    // Phones wait 5 seconds so the greeting doesn't cover "New to this? See how a visit works" (Nicolette, Dec 23, 2026).
+    const wait = window.matchMedia("(max-width: 700px)").matches ? 5000 : 400;
     const t = setTimeout(() => { if (!seen()) setTease(true); }, wait);
     return () => clearTimeout(t);
   }, []);
