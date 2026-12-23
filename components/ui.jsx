@@ -121,11 +121,13 @@ export function Footer() {
               <li key={h.slug}><Link href={`/${h.slug}`}>{h.title}</Link></li>
             ))}
           </ul>
-          <p className="footer-h">Service areas</p>
+          <p className="footer-h">Areas we serve</p>
           <ul>
-            {TOWNS.map((t) => (
-              <li key={t.slug}><Link href={`/${t.slug}`}>Notary in {t.name}</Link></li>
-            ))}
+            <li><Link href="/austin-texas">Austin</Link></li>
+            <li><Link href="/round-rock-texas">Round Rock</Link></li>
+            <li><Link href="/georgetown-texas">Georgetown</Link></li>
+            <li><Link href="/cedar-park-texas">Cedar Park</Link></li>
+            <li><Link href="/san-antonio-texas">San Antonio</Link></li>
             <li><Link href="/service-areas">All service areas</Link></li>
           </ul>
         </div>
