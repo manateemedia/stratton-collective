@@ -105,7 +105,7 @@ export function TexasTown({ t }) {
             </span>
             <p>Some of the people on our team, serving {t.name} with notaries across Texas. <Link href="/team">Meet the team</Link></p>
           </div>
-          <ReviewCarousel reviews={REVIEWS.slice(0, 6)} googleUrl={SITE.googleReviews} />
+          <ReviewCarousel reviews={REVIEWS} googleUrl={SITE.googleReviews} />
         </div>
       </section>
 
