@@ -1,6 +1,8 @@
+import { HeroCard, HeroFacts } from "@/components/Tiers";
+import { Guarantee } from "@/components/Offer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, AreaLinks, JsonLd, Bring, DocTiles, FacilityList, PlaceTiles } from "@/components/ui";
+import { Hero, Split, Pricing, Reviews, Faq, CtaBand, Breadcrumbs, AreaLinks, JsonLd, Bring, DocTiles, FacilityList, PlaceTiles, Photo } from "@/components/ui";
 import { HOSPITALS, JAILS, EVERYDAY, placeBySlug, isHospital, everydayBySlug } from "@/lib/places";
 import { TOWNS, townBySlug } from "@/lib/towns";
 import { SERVICES, serviceBySlug } from "@/lib/services";
@@ -9,7 +11,7 @@ import { SITE } from "@/lib/site";
 import { CARE_FACILITIES, careBySlug, KIND } from "@/lib/carehomes";
 import { VenuePage } from "@/components/Venue";
 import { FL_CITIES, FL_COUNTIES, flCityBySlug, flCountyBySlug } from "@/lib/florida";
-import { FlCityPage, FlCountyPage } from "@/components/Florida";
+import { FlCityPage, FlCountyPage, NearbyCare, careNearTown } from "@/components/Florida";
 
 const TOWN_IMAGES = {
   "gainesville-florida": [IMG.centuryTower, IMG.twoWomenSigning],
@@ -20,7 +22,7 @@ const TOWN_IMAGES = {
   "hawthorne-florida": [IMG.marshGazebo, IMG.seniorCouple],
   "micanopy-florida": [IMG.paynesPrairie, IMG.lastWill],
   "waldo-florida": [IMG.springsOaks, IMG.penOnPaper],
-  "lake-city-florida": [IMG.hospitalLobby, IMG.manSigning],
+  "lake-city-florida": [IMG.holdingHands, IMG.manSigning],
   "jacksonville-florida": [IMG.courthouse, IMG.videoCall],
 };
 
@@ -134,11 +136,19 @@ function TownPage({ t }) {
     ["Is there an online option?", "Yes. Florida online notarization by live video is available 7 days a week from anywhere."],
   ];
   return (
-    <>
+    <div className="fl-page">
       <Breadcrumbs items={[{ name: "Service Areas", path: "/service-areas" }, { name: `${t.name}, FL`, path: `/${t.slug}` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile notary", name: `Mobile notary in ${t.name}, FL`, provider: { "@id": `${SITE.url}/#business` }, areaServed: { "@type": "City", name: `${t.name}, FL` } }} />
-      <Hero kicker={`${t.name}, ${t.county}`} title={`Mobile notary in ${t.name}, Florida`} lead={t.intro} image={hero} />
-      <Reviews count={3} />
+      <section className="fl-hero">
+        <Photo image={hero} ratio={0.6} sizes="100vw" priority className="fl-hero-img" />
+        <div className="fl-hero-shade" />
+        <div className="wrap fl-hero-inner">
+          <HeroCard title={`Mobile notary in ${t.name}, Florida`} lead={t.intro} />
+        </div>
+      </section>
+      <HeroFacts proof={[`${SITE.rating} on Google`, <a href="#reviews" key="r">{SITE.reviewCount} reviews</a>]} />
+      <Pricing title="How soon do you need us?" />
+      <div id="reviews"><Reviews count={3} /></div>
       <Split image={side} title={`How we help people in ${t.name}`}>
         {t.focus.map(([h, d]) => (
           <p key={h}><strong>{h}.</strong> {d}</p>
@@ -146,11 +156,12 @@ function TownPage({ t }) {
         <p className="muted small">Places we often go in and around {t.name}: {t.places.join(", ")}.</p>
       </Split>
       <DocTiles title={`Documents we notarize in ${t.name}`} />
-      <Pricing tone="tone-mist" />
+      <NearbyCare c={careNearTown(t.name)} />
+      <Guarantee tone="tone-mist" />
       <Faq items={faqs} />
       <AreaLinks current={t.slug} />
       <CtaBand title={`Need a notary in ${t.name}?`} />
-    </>
+    </div>
   );
 }
 
