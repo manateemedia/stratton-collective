@@ -279,9 +279,10 @@ export function careNearTown(name) {
 // Resident offers by town. Call it an offer, never a discount (Nicolette, Dec 28, 2026).
 const TOWN_OFFERS = {
   "the-villages-florida": {
-    title: "For Villages residents: your first witness is on us",
-    body: "Wills, deeds and powers of attorney need two witnesses in Florida. If you live in The Villages, we bring the first one at no charge, a $40 value.",
-    how: "Tell us you live in The Villages when you book. One offer per visit.",
+    title: "For Villages residents: same-day or next-day notary at no additional charge",
+    body: "Need it notarized today or tomorrow? If you live in The Villages, you pay our regular scheduled price, from $75. Same-day visits are normally $200 and next-day visits start at $125.",
+    how: "Tell us you live in The Villages when you book. Our booking chat shows the standard prices, and we take the extra off when we confirm. Emergency visits within the hour are $275.",
+    faqToday: "Often, yes. If you live in The Villages, same-day and next-day visits are our regular scheduled price, from $75, with no additional charge. If you need us within the hour it is $275; please call so we can confirm someone is free. We work 7 days a week, 6am to 10pm.",
   },
 };
 function TownOffer({ slug }) {
@@ -313,7 +314,7 @@ export function FlCityPage({ c: city }) {
   const seat = county.seat === c.name ? `${c.name} is the county seat` : `the county seat is ${county.seat}`;
   const places = (list) => list.slice(0, 3).map((h) => `${h.name} (${h.address}, ${h.city})`).join("; ");
   const faqs = [
-    [`Can you come to ${c.name} today?`, `Often, yes. Same-day visits are ${price("Same day")}, usually within 4 to 8 hours. If you need us within the hour it is ${price("Emergency")}; please call so we can confirm someone is free. We work 7 days a week, 6am to 10pm.`],
+    [`Can you come to ${c.name} today?`, TOWN_OFFERS[c.slug]?.faqToday || `Often, yes. Same-day visits are ${price("Same day")}, usually within 4 to 8 hours. If you need us within the hour it is ${price("Emergency")}; please call so we can confirm someone is free. We work 7 days a week, 6am to 10pm.`],
     ["Why not just go to my bank?", "If your bank will do it and you can get there, that can be the cheapest way. We are for the times that does not work: evenings and weekends, someone who cannot leave home, papers a bank will not notarize, or when you need two witnesses."],
     ["My ID is expired, or my name changed. Is that a problem?", "Tell us before we drive over. Florida can accept an expired ID if it was issued in the past five years and still looks like you. If your ID and your document show different names, for example after a marriage or divorce, let us know when you book. There are other ways to prove who you are."],
     ["Do I need witnesses?", "Powers of attorney, deeds and wills need two witnesses in Florida. Use two adults you trust who are not named in the document, or we can bring them for $40 each."],
