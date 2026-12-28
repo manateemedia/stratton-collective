@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "Mobile Notary Prices Gainesville | From $75, Same Day $200",
   description: "Clear mobile notary pricing in Gainesville: from $75 scheduled, $125 next day, $200 same day, $275 within the hour. Witnesses $40. Free printing up to 20 pages.",
-  alternates: { canonical: "/pricing" },
+  alternates: { canonical: "/pricing", languages: { en: "/pricing", es: "/es/precios" } },
 };
 
 export default function Page() {

@@ -6,6 +6,7 @@ import { TOWNS } from "@/lib/towns";
 import { SERVICES } from "@/lib/services";
 import { PLACE_HUBS, HOSPITALS, JAILS } from "@/lib/places";
 import { IMG, img, srcSet } from "@/lib/images";
+import { LangLink } from "@/components/LangSwap";
 import MobileMenu from "@/components/MobileMenu";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import { GuaranteeLine, GUARANTEE } from "@/components/Offer";
@@ -81,6 +82,7 @@ export function Header() {
             </div>
           </div>
         </nav>
+        <LangLink />
         <a className="nav-phone" href={SITE.phoneHref}>{SITE.phone}</a>
         <a className="btn btn-ink nav-cta" href="#chat" data-cq-open>Book a notary</a>
         <MobileMenu phone={SITE.phone} phoneHref={SITE.phoneHref} bookHref={SITE.bookMobile} />

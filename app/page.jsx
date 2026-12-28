@@ -9,7 +9,7 @@ export const metadata = {
   title: { absolute: `Florida Mobile and Online Notary | ${SITE.rating} Stars | Stratton Collective` },
   description:
     `Need a notary anywhere in Florida? ${SITE.rating} stars from ${SITE.reviewCount} Google reviews. We come to you from $75, or meet you online by video from $50. Same day available, 7 days a week. Call (352) 443-6272.`,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { en: "/", es: "/es", "x-default": "/" } },
 };
 
 const faqs = [

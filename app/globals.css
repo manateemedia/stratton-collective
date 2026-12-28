@@ -912,3 +912,20 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .cq-panel:focus, .mmenu:focus { outline: none; }
 .acc h2 { margin-top: 34px; }
 .acc li { margin-bottom: 8px; }
+
+/* Spanish pages (/es) and the English / Español switch */
+.lang-link { flex: none; font-weight: 700; font-size: .9rem; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 99px; padding: 7px 13px; text-decoration: none; }
+.lang-link:hover { background: var(--mist); }
+.es-nav .es-links { display: flex; gap: 22px; margin-left: auto; }
+.es-links a { color: var(--text); font-weight: 600; text-decoration: none; }
+.es-links a:hover { text-decoration: underline; }
+.es-notice { background: var(--ink-deep); color: #fff; padding: 26px 0; }
+.es-notice p { margin: 0; font-size: 1.05rem; line-height: 1.5; font-weight: 700; max-width: 62em; }
+.es-notice p + p { margin-top: 12px; }
+.es-list { margin: 24px 0; padding-left: 20px; } .es-list li { margin: 8px 0; }
+.es-rate { margin-top: 18px; font-weight: 600; }
+.es-form-note { background: var(--mist); border-radius: 10px; padding: 16px 18px; margin: 28px 0 36px; }
+.es-book h2 { margin-top: 28px; } .es-book .offer-card h2 { margin: 0; font-size: 1.5rem; }
+.es-foot { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; } .es-foot ul { list-style: none; padding: 0; margin: 0; } .es-foot li { margin: 8px 0; }
+@media (max-width: 760px) { .es-nav { height: auto; min-height: 72px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; gap: 8px 14px; } .es-nav .lang-link { margin-left: auto; } .es-nav .es-links { order: 3; width: 100%; margin: 0; } }
+@media (max-width: 640px) { .nav:not(.es-nav) .lang-link { margin-left: auto; } .nav .burger { margin-left: 0; } .nav:not(.es-nav) { gap: 10px; } .nav:not(.es-nav) .brand-text small { display: none; } .lang-link { padding: 7px 11px; font-size: .84rem; } }
