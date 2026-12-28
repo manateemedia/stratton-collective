@@ -477,7 +477,7 @@ export default function ChatQuiz({ site }) {
                 <input type="email" name="email" id="cq-email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="cq-hp" value={hp} onChange={(e) => setHp(e.target.value)} />
                 {code ? <p className="cq-code">Code <b>{code}</b> applied</p>
-                  : codeOpen ? <input type="text" autoFocus autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} placeholder="Code" aria-label="Code" value={codeText} onChange={(e) => setCodeText(e.target.value)} />
+                  : codeOpen ? <input type="text" autoFocus autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} placeholder="Code" aria-label="Code" value={codeText} onChange={(e) => { setCodeText(e.target.value); setErr(""); }} />
                   : <p className="cq-code"><a href="#code" role="button" onClick={(e) => { e.preventDefault(); setCodeOpen(true); }}>Have a code?</a></p>}
                 {err && <p className="cq-err" role="alert">{err}</p>}
                 <button type="submit">Next</button>
