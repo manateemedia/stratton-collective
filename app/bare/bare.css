@@ -1,0 +1,9 @@
+/* Partner code page (/bare) */
+.pc-hero { background: var(--ink-deep); color: #fff; padding: 56px 0 60px; }
+.pc-hero h1 { color: #fff; margin: 22px 0 14px; }
+.pc-hero .lead { color: #e4e7f4; max-width: 34em; }
+.pc-code { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding: 10px 16px; border: 1.5px dashed #d9b978; border-radius: 6px; }
+.pc-code span { font-size: .92rem; color: #e4e7f4; }
+.pc-code b { font-size: 1.15rem; letter-spacing: .06em; color: #fff; }
+.pc-offer { font-weight: 700; font-size: 1.15rem; color: #fff; }
+.pc-disclose { margin: 26px 0 0; font-size: .95rem; color: #d3d8ec; max-width: 36em; }
