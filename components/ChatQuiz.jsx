@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import useDialogFocus from "@/components/useDialogFocus";
+import { COUPONS, matchCoupon } from "@/lib/coupons";
 
 // Chat-style booking quiz in the bottom right corner of every page. One question at a time:
 // in person or online, when, name and email (the lead is emailed to us here), then the details we need
@@ -26,7 +27,9 @@ const DETAILS = [
   { key: "signers", q: "How many people are signing? (not counting the notary)", opts: ["1", "2", "3", "4 or more"], labels: { 1: "Just me" } },
   { key: "address", only: "mobile", q: "What is the exact address where we should meet you?", input: true,
     fields: [{ ph: "Street address (number and street)", auto: "address-line1", req: "Please add the street address." }, { ph: "City", auto: "address-level2", req: "Please add the city." }, { ph: "Apt, suite or hospital room number (optional)", auto: "address-line2" }] },
-  { key: "phone", q: "Last one: what is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
+  { key: "phone", q: "What is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
+  // Nicolette, Dec 28 2026: the last question. Codes live in lib/coupons.js; the discount comes off the final invoice.
+  { key: "coupon", q: "Last one: do you have a coupon code?", opts: ["No"], labels: { No: "No, pick my time" }, other: "Yes, I have a code", ph: "Coupon code" },
 ];
 const ORDER = ["kind", "how", "when", "contact", "price", "details", "book"];
 const track = (name, params) => { try { window.gtag && window.gtag("event", name, params || {}); } catch {} };
@@ -282,7 +285,9 @@ export default function ChatQuiz({ site }) {
     for (const d of DETAILS) {
       if (!slots[d.key] || !a[d.key]) continue;
       const m = (slots.maps || {})[d.key];
-      const v = m ? m[a[d.key]] : a[d.key];
+      let v = m ? m[a[d.key]] : a[d.key];
+      // The booking form has no coupon box, so the code rides along with the document answer, where we see it on the booking.
+      if (d.key === "doc" && COUPONS[a.coupon]) v = `${v} (COUPON ${a.coupon}: ${COUPONS[a.coupon].off} off final invoice)`;
       if (v) q.set(slots[d.key], v);
     }
     // Today or Tomorrow: open Calendly straight on that day's list of times, so there is no date to pick.
@@ -311,8 +316,8 @@ export default function ChatQuiz({ site }) {
     const next = { ...a, [cur.key]: v };
     setA(next); setTyping(false); setDraft(""); setSel([]); setErr("");
     track("chat_answer", { question: cur.key, answer: cur.input ? "(typed)" : v });
-    if (di + 1 < details.length) return setDi(di + 1);
     if (cur.key === "phone") { try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: v })); } catch {} }
+    if (di + 1 < details.length) return setDi(di + 1);
     setStep("book");
     if (!fromLink.current) track("click_book", { link_url: base, page_path: location.pathname, source: "chat" });
     post(next, true);
@@ -333,6 +338,10 @@ export default function ChatQuiz({ site }) {
       return answer([street, room, city].filter(Boolean).join(", "));
     }
     const v = (draft || (cur.key === "phone" ? savedPhone : "")).trim();
+    if (cur.key === "coupon") {
+      if (!v) return answer("No"); // left blank: carry on without a code
+      return matchCoupon(v) ? answer(matchCoupon(v)) : setErr("We don't recognize that code. Check the spelling, or leave it blank to keep going.");
+    }
     if (!v) return setErr("Please fill this in.");
     if (cur.key === "phone" && v.replace(/\D/g, "").length < 10) return setErr("Please check the phone number.");
     answer(v);
@@ -558,6 +567,7 @@ export default function ChatQuiz({ site }) {
             )}
             {step === "book" && (
               <>
+                {COUPONS[a.coupon] && <Us><b>Your code works!</b> {COUPONS[a.coupon].off} will be taken off your final invoice.</Us>}
                 <Us>That&apos;s everything, {first}. No more questions! 🎉 <b>{a.when === "Today" ? "Tap a time for today" : a.when === "Tomorrow" ? "Tap a time for tomorrow" : "Tap a day and time"} below.</b> Your answers are already filled in, so all that&apos;s left is the $25 deposit to book. Every booking is covered by our {GUAR.name}.</Us>
                 {booked && <Us>You&apos;re booked! 🎉 A confirmation is on its way to {email.trim()}.</Us>}
                 <iframe ref={cal} title="Pick a time" src={embedUrl()} className="cq-cal" style={calH ? { height: calH + 24 } : undefined} />
