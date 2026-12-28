@@ -279,10 +279,11 @@ export function careNearTown(name) {
 // Resident offers by town. Call it an offer, never a discount (Nicolette, Dec 28, 2026).
 const TOWN_OFFERS = {
   "the-villages-florida": {
-    title: "For Villages residents: same-day or next-day notary at no additional charge",
-    body: "Need it notarized today or tomorrow? If you live in The Villages, you pay our regular scheduled price, from $75. Same-day visits are normally $200 and next-day visits start at $125.",
-    how: "Tell us you live in The Villages when you book. Our booking chat shows the standard prices, and we take the extra off when we confirm. Emergency visits within the hour are $275.",
-    faqToday: "Often, yes. If you live in The Villages, same-day and next-day visits are our regular scheduled price, from $75, with no additional charge. If you need us within the hour it is $275; please call so we can confirm someone is free. We work 7 days a week, 6am to 10pm.",
+    kicker: "Villages resident offer",
+    title: "No rush fee for same-day or next-day visits",
+    body: "You pay for the notary visit, from $75, the same as if you had booked days ahead. We just don't charge Villages residents extra for coming today or tomorrow.",
+    how: "Tell us you live in The Villages when you book. Our booking chat shows the standard same-day and next-day prices; we take the rush fee off when we confirm. Visits within the hour are $275. Witnesses and other extras are priced as usual.",
+    faqToday: "Often, yes. The visit starts at $75, and if you live in The Villages there is no rush fee for same-day or next-day visits. If you need us within the hour it is $275; please call so we can confirm someone is free. We work 7 days a week, 6am to 10pm.",
   },
 };
 function TownOffer({ slug }) {
@@ -291,6 +292,7 @@ function TownOffer({ slug }) {
   return (
     <section className="band tone-mist fl-offer" aria-labelledby="town-offer">
       <div className="wrap">
+        <p className="kicker">{o.kicker}</p>
         <h2 id="town-offer">{o.title}</h2>
         <p className="section-lead">{o.body}</p>
         <div className="cta-row">
