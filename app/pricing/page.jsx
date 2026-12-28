@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Pricing, Faq, CtaBand, Breadcrumbs } from "@/components/ui";
+import { Pricing, Faq, CtaBand, Breadcrumbs, PhoneIcon } from "@/components/ui";
 import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
+import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Mobile Notary Prices Gainesville | From $75, Same Day $200",
@@ -17,6 +18,11 @@ export default function Page() {
           <p className="kicker">Pricing</p>
           <h1>Simple, upfront notary pricing</h1>
           <p className="lead">You pay for how soon you need us. No surprise fees, and the price shows before you confirm.</p>
+          {/* Added Dec 28, 2026: ad visitors were landing here and tapping nothing. */}
+          <div className="cta-row price-cta">
+            <a className="btn btn-call" href={SITE.phoneHref}><PhoneIcon /> Call or text<span className="price-cta-num">&nbsp;{SITE.phone}</span></a>
+            <a className="btn btn-ink" href="#chat" data-cq-open>Book a notary</a>
+          </div>
         </div>
       </section>
       <Pricing title="Mobile notary fees" />
