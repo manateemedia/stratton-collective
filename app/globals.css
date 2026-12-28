@@ -900,3 +900,7 @@ body.menu-open .cq, body.cq-open .to-top { display: none; }
 .cq-panel:focus, .mmenu:focus { outline: none; }
 .acc h2 { margin-top: 34px; }
 .acc li { margin-bottom: 8px; }
+
+/* Partner code line in the booking chat (lib/partners.js) */
+.cq-code { margin: 0; font-size: .92rem; color: var(--text); }
+.cq-code a { display: inline-block; padding: 6px 0; }

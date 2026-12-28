@@ -1,4 +1,5 @@
 "use client";
+import { visitCode, saveCode } from "@/lib/partners";
 import { useEffect, useRef, useState } from "react";
 import useDialogFocus from "@/components/useDialogFocus";
 
@@ -118,6 +119,11 @@ export default function ChatQuiz({ site }) {
   const [msg, setMsg] = useState("");         // "" | "open" | "sent": the "just send a message" side door
   const [mText, setMText] = useState("");
   const [online, setOnline] = useState(true);
+  // Partner code (lib/partners.js): from a link with ?code= or typed at the name and email step.
+  const [code, setCode] = useState("");
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [codeText, setCodeText] = useState("");
+  useEffect(() => { setCode(visitCode()); }, [open]);
   useEffect(() => {
     const check = () => setOnline(isOnline(site.tz || "America/New_York"));
     check();
@@ -268,9 +274,10 @@ export default function ChatQuiz({ site }) {
   const closeTease = (e) => { e.stopPropagation(); setTease(false); markSeen(); };
   const pick = (key, value, next) => { setA((p) => ({ ...p, [key]: value })); setStep(next); track("chat_answer", { question: key, answer: value }); };
   const restart = () => { setA({ kind: "", when: "" }); setStep("kind"); setDi(0); setTyping(false); setDraft(""); setSel([]); setErr(""); setCalH(0); setBooked(false); setAskedLegal(false); setShowPrices(false); setPriceQ(""); setQText(""); setMsg(""); };
+  const codeRef = useRef(""); codeRef.current = code;
   const post = (answers, final) => fetch("/api/chat-lead", {
     method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-    body: JSON.stringify({ ...answers, name, email, final, page: location.pathname + location.search, source: cameFrom(), zq_hp_field: hp, ms: Date.now() - t0.current }),
+    body: JSON.stringify({ ...answers, name, email, final, code: codeRef.current, page: location.pathname + location.search, source: cameFrom(), zq_hp_field: hp, ms: Date.now() - t0.current }),
   }).catch(() => {});
 
   const base = a.kind === "online" ? site.bookOnline : site.bookMobile;
@@ -293,6 +300,7 @@ export default function ChatQuiz({ site }) {
     }
     if (slots.location && a.address) q.set("location", a.address); // Calendly's own required Location box
     for (const [k, v] of Object.entries(slots.fixed || {})) q.set(k, v); // set answers for boxes the chat does not ask about
+    if (code) { q.set("utm_source", "partner"); q.set("utm_campaign", code); }
     return `${base}?${q.toString()}`;
   };
   const embedUrl = () => `${calUrl()}&embed_domain=${encodeURIComponent(typeof location === "undefined" ? "" : location.hostname)}&embed_type=Inline&hide_gdpr_banner=1&primary_color=${ink}`;
@@ -301,6 +309,11 @@ export default function ChatQuiz({ site }) {
     e.preventDefault();
     if (!name.trim()) return setErr("Please add your name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErr("Please check your email address.");
+    if (!code && codeText.trim()) {
+      const ok = saveCode(codeText);
+      if (!ok) return setErr("We don't recognize that code. Check the spelling, or clear it to keep going.");
+      setCode(ok); codeRef.current = ok; track("partner_code", { code: ok, source: "typed" });
+    }
     setErr("");
     try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: savedPhone })); } catch {}
     setDi(0); setStep("price");
@@ -463,6 +476,9 @@ export default function ChatQuiz({ site }) {
                 <input type="text" name="name" id="cq-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
                 <input type="email" name="email" id="cq-email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="cq-hp" value={hp} onChange={(e) => setHp(e.target.value)} />
+                {code ? <p className="cq-code">Code <b>{code}</b> applied</p>
+                  : codeOpen ? <input type="text" autoFocus autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} placeholder="Code" aria-label="Code" value={codeText} onChange={(e) => setCodeText(e.target.value)} />
+                  : <p className="cq-code"><a href="#code" role="button" onClick={(e) => { e.preventDefault(); setCodeOpen(true); }}>Have a code?</a></p>}
                 {err && <p className="cq-err" role="alert">{err}</p>}
                 <button type="submit">Next</button>
               </form>
