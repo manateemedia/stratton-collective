@@ -276,6 +276,32 @@ export function careNearTown(name) {
   return { name, hospitals: current(hospitals), nursing: nursing.length > 1 ? current(nursing) : [] };
 }
 
+// Resident offers by town. Call it an offer, never a discount (Nicolette, Dec 28, 2026).
+const TOWN_OFFERS = {
+  "the-villages-florida": {
+    title: "For Villages residents: your first witness is on us",
+    body: "Wills, deeds and powers of attorney need two witnesses in Florida. If you live in The Villages, we bring the first one at no charge, a $40 value.",
+    how: "Tell us you live in The Villages when you book. One offer per visit.",
+  },
+};
+function TownOffer({ slug }) {
+  const o = TOWN_OFFERS[slug];
+  if (!o) return null;
+  return (
+    <section className="band tone-mist fl-offer" aria-labelledby="town-offer">
+      <div className="wrap">
+        <h2 id="town-offer">{o.title}</h2>
+        <p className="section-lead">{o.body}</p>
+        <div className="cta-row">
+          <a className="btn btn-ink" href={SITE.bookMobile}>Book a visit</a>
+          <a className="btn btn-line" href={SITE.phoneHref}>Call {SITE.phone}</a>
+        </div>
+        <p className="small muted" style={{ marginTop: 14 }}>{o.how}</p>
+      </div>
+    </section>
+  );
+}
+
 export function FlCityPage({ c: city }) {
   const c = { ...city, hospitals: current(fillHospitals(city)), nursing: current(city.nursing.filter((n) => !city.hospitals.some((h) => placeKey(h.address, h.city) === placeKey(n.address, n.city)))) };
   const county = countyByName(c.county);
@@ -310,6 +336,7 @@ export function FlCityPage({ c: city }) {
         </div>
       </section>
       <HeroFacts proof={[`${SITE.rating} on Google`, <a href="#reviews" key="r">{SITE.reviewCount} reviews</a>]} />
+      <TownOffer slug={c.slug} />
 
       <section className="band" id="pricing">
         <div className="wrap">
