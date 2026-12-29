@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import useDialogFocus from "@/components/useDialogFocus";
 
 // Chat-style booking quiz in the bottom right corner of every page. One question at a time:
-// in person or online, when, name and email (the lead is emailed to us here), then the details we need
-// for the appointment (document, pages, printed, witnesses, address, phone), then the Calendly calendar
+// in person or online, when, name, email and phone (the lead is emailed to us here), then the details we need
+// for the appointment (document, pages, printed, witnesses, address), then the Calendly calendar
 // with everything already filled in, so the visitor only picks a time and pays the $25 deposit.
 // The answers are emailed to us twice (app/api/chat-lead): once at the name and email step and once with
 // every detail, so we can follow up even if the visitor never pays.
@@ -26,7 +26,8 @@ const DETAILS = [
   { key: "signers", q: "How many people are signing? (not counting the notary)", opts: ["1", "2", "3", "4 or more"], labels: { 1: "Just me" } },
   { key: "address", only: "mobile", q: "What is the exact address where we should meet you?", input: true,
     fields: [{ ph: "Street address (number and street)", auto: "address-line1", req: "Please add the street address." }, { ph: "City", auto: "address-level2", req: "Please add the city." }, { ph: "Apt, suite or hospital room number (optional)", auto: "address-line2" }] },
-  { key: "phone", q: "Last one: what is the best phone number for you?", input: true, ph: "Phone number", auto: "tel", type: "tel" },
+  // Asked with the name and email, so people who stop early can still be called (Nicolette, Dec 29 2026). Kept here for the Calendly slot.
+  { key: "phone", atContact: true, q: "Phone", input: true, ph: "Phone number", auto: "tel", type: "tel" },
 ];
 const ORDER = ["kind", "how", "when", "contact", "price", "details", "book"];
 const track = (name, params) => { try { window.gtag && window.gtag("event", name, params || {}); } catch {} };
@@ -221,11 +222,11 @@ export default function ChatQuiz({ site }) {
     b.scrollTo({ top: Math.max(0, top), behavior: last >= 0 ? "smooth" : "auto" });
   }, [step, di, typing, open, askedLegal, showPrices, priceQ, msg]);
 
-  const details = DETAILS.filter((d) => !d.only || d.only === a.kind);
+  const details = DETAILS.filter((d) => !d.atContact && (!d.only || d.only === a.kind));
   const cur = details[di];
   const past = (s) => ORDER.indexOf(step) > ORDER.indexOf(s);
   // Progress across the whole quiz. Before they choose, assume the in-person set of questions.
-  const qTotal = 3 + (a.kind ? details.length : DETAILS.length);
+  const qTotal = 3 + (a.kind ? details.length : DETAILS.filter((d) => !d.atContact).length);
   const qDone = step === "book" ? qTotal : step === "details" ? 3 + di : step === "price" ? 3 : step === "contact" ? 2 : step === "when" ? 1 : 0;
   const first = name.trim().split(" ")[0];
   const legal = LEGAL[site.region] || LEGAL.FL;
@@ -281,18 +282,19 @@ export default function ChatQuiz({ site }) {
     e.preventDefault();
     if (!name.trim()) return setErr("Please add your name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErr("Please check your email address.");
+    if (savedPhone.replace(/\D/g, "").length < 10) return setErr("Please check the phone number.");
     setErr("");
-    try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: savedPhone })); } catch {}
-    setDi(0); setStep("price");
-    post(a, false);
+    const phone = usPhone(savedPhone), next = { ...a, phone };
+    try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone })); } catch {}
+    setA(next); setSavedPhone(phone); setDi(0); setStep("price");
+    post(next, false);
   };
   const answer = (value) => {
-    const v = cur.key === "phone" ? usPhone(value) : value.trim();
+    const v = value.trim();
     const next = { ...a, [cur.key]: v };
     setA(next); setTyping(false); setDraft(""); setSel([]); setErr("");
     track("chat_answer", { question: cur.key, answer: cur.input ? "(typed)" : v });
     if (di + 1 < details.length) return setDi(di + 1);
-    if (cur.key === "phone") { try { localStorage.setItem("cq_me", JSON.stringify({ name: name.trim(), email: email.trim(), phone: v })); } catch {} }
     setStep("book");
     if (!fromLink.current) track("click_book", { link_url: base, page_path: location.pathname, source: "chat" });
     post(next, true);
@@ -312,9 +314,8 @@ export default function ChatQuiz({ site }) {
       const [street, city, room] = parts.map((x) => x.trim());
       return answer([street, room, city].filter(Boolean).join(", "));
     }
-    const v = (draft || (cur.key === "phone" ? savedPhone : "")).trim();
+    const v = draft.trim();
     if (!v) return setErr("Please fill this in.");
-    if (cur.key === "phone" && v.replace(/\D/g, "").length < 10) return setErr("Please check the phone number.");
     answer(v);
   };
 
@@ -442,6 +443,7 @@ export default function ChatQuiz({ site }) {
               <form className="cq-form" onSubmit={submitContact} noValidate autoComplete="on">
                 <input type="text" name="name" id="cq-name" autoComplete="name" autoCapitalize="words" placeholder="Your name" aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} />
                 <input type="email" name="email" id="cq-email" autoComplete="email" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <input type="tel" name="tel" id="cq-phone" autoComplete="tel" inputMode="tel" placeholder="Phone number" aria-label="Phone number" value={savedPhone} onChange={(e) => setSavedPhone(e.target.value)} />
                 <input type="text" name="zq_hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="cq-hp" value={hp} onChange={(e) => setHp(e.target.value)} />
                 {err && <p className="cq-err" role="alert">{err}</p>}
                 <button type="submit">Next</button>
@@ -530,7 +532,7 @@ export default function ChatQuiz({ site }) {
                   <input key={f.auto} type="text" name={f.auto} autoComplete={f.auto} placeholder={f.ph} aria-label={f.ph} autoFocus={i === 0} value={parts[i]} onChange={(e) => setParts((p) => p.map((x, j) => (j === i ? e.target.value : x)))} />
                 ))}
                 {!cur.fields && <input type={cur.type || "text"} name={cur.auto || cur.key} autoComplete={cur.auto || "off"} inputMode={cur.type === "tel" ? "tel" : undefined} placeholder={cur.ph} aria-label={cur.ph} autoFocus
-                  value={draft || (cur.key === "phone" && !draft ? savedPhone : "")} onChange={(e) => { setDraft(e.target.value); if (cur.key === "phone") setSavedPhone(""); }} />}
+                  value={draft} onChange={(e) => setDraft(e.target.value)} />}
                 {err && <p className="cq-err" role="alert">{err}</p>}
                 <button type="submit">{di + 1 < details.length ? "Next" : "Pick my time"}</button>
                 {di + 1 === details.length && <p className="cq-fine">A $25 deposit holds your time and goes toward your total.</p>}
