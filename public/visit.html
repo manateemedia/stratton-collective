@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Visit</title></head><body><script>
+// Loaded in a hidden frame by components/MetaPixel.jsx on hospital, care home and healthcare document pages.
+// Meta sees this plain address ("visit.html") and nothing about which page the person was on.
+(function(){
+  if(window.top===window||navigator.globalPrivacyControl)return;
+  try{if(localStorage.getItem("meta_opt_out")==="1")return}catch(e){}
+  var h=location.hash.slice(1).split("."),id=h[0],ev=h[1];
+  if(!/^\d+$/.test(id)||["PageView","Contact","Schedule"].indexOf(ev)<0)return;
+  history.replaceState(null,"",location.pathname);
+  var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  window._fbq=n;n.push=n;n.loaded=true;n.version="2.0";n.queue=[];n.disablePushState=true;
+  var s=document.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";document.head.appendChild(s);
+  fbq("set","autoConfig",false,id);fbq("init",id);fbq("track",ev);
+})();
+</script></body></html>
