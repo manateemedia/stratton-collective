@@ -146,6 +146,7 @@ export function Footer() {
             <li><Link href="/what-is-a-notary-how-does-an-online-notary-work">How notarization works</Link></li>
             <li><Link href="/contact">Contact</Link></li>
             <li><Link href="/accessibility">Accessibility</Link></li>
+            <li><Link href="/privacy">Privacy</Link></li>
           </ul>
           {SITE.profiles.length > 0 && (
             <>

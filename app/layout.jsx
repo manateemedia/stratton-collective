@@ -4,6 +4,8 @@ import { TOWNS } from "@/lib/towns";
 import { Header, Footer, StickyBook, JsonLd } from "@/components/ui";
 import BackToTop from "@/components/BackToTop";
 import Analytics from "@/components/Analytics";
+import MetaPixel from "@/components/MetaPixel";
+import { META_SKIP } from "@/lib/metaPages";
 import ChatQuiz from "@/components/ChatQuiz";
 import { IMG, img } from "@/lib/images";
 
@@ -77,6 +79,7 @@ export default function RootLayout({ children }) {
         <ChatQuiz site={{ name: SITE.name, phone: SITE.phone, phoneHref: SITE.phoneHref, smsHref: SITE.smsHref, bookMobile: SITE.bookMobile, bookOnline: SITE.bookOnline, slots: SITE.chatSlots || {}, tz: SITE.chatTimeZone, team: SITE.chatTeam, prices: PRICING.map(({ name, when, price }) => ({ name, when, price })), onlinePrice: SITE.onlinePrice, rating: SITE.rating, reviews: SITE.reviewCount, witness: SITE.witnessPrice, region: SITE.region, email: SITE.email, photos: { mobile: img(IMG.livingRoom, 500, 560), online: img(IMG.videoCall, 500, 560) } }} />
         <JsonLd data={business} />
         <Analytics />
+        {SITE.metaPixelId && <MetaPixel id={SITE.metaPixelId} skip={META_SKIP} />}
       </body>
     </html>
   );
