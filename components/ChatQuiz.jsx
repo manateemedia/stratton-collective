@@ -173,6 +173,7 @@ export default function ChatQuiz({ site }) {
       } else if (ev === "calendly.event_scheduled") {
         until = 0; setBooked(true);
         track("chat_booked", { page_path: location.pathname });
+        window.dispatchEvent(new Event("sc-booked")); // components/MetaPixel.jsx
         setTimeout(() => { const b = body.current, f = cal.current; if (b && f) b.scrollTo({ top: f.offsetTop - 60, behavior: "smooth" }); }, 300);
       }
     };
