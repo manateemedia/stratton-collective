@@ -85,7 +85,7 @@ export function TexasTown({ t }) {
         <Photo image={HERO[t.slug] || at("hero", i)} ratio={0.6} sizes="100vw" priority className="fl-hero-img" />
         <div className="fl-hero-shade" />
         <div className="wrap fl-hero-inner">
-          <HeroCard title={`Mobile notary in ${t.name}, Texas`} lead={t.intro} />
+          <HeroCard title={t.h1 || `Mobile notary in ${t.name}, Texas`} lead={t.intro} />
         </div>
       </section>
       <HeroFacts proof={["Texas commissioned", "Bonded and insured"]} />

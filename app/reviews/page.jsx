@@ -3,8 +3,8 @@ import { IMG } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "Reviews | The ATX Notary, Austin Mobile Notary",
-  description: `Read what clients say about ${SITE.name}, mobile and online notary in ${SITE.city}, ${SITE.region}.`,
+  title: "Notary Reviews Austin TX | What Clients Say",
+  description: `Notary reviews for ${SITE.name}, mobile and online notary in ${SITE.city}, ${SITE.region}. Read what clients wrote about their visit.`,
   alternates: { canonical: "/reviews" },
 };
 

@@ -41,8 +41,8 @@ export async function generateMetadata({ params }) {
   const t = txTownBySlug(slug);
   if (t)
     return {
-      title: `Mobile Notary ${t.name}, TX | Same Day Service`,
-      description: `Mobile notary in ${t.name}, TX and ${t.county} County. We come to your home, office or hospital, 7 days a week. Online notary too. Texas commissioned, bonded and insured. Call ${SITE.phone}.`,
+      title: t.seoTitle || `Mobile Notary ${t.name}, TX | Same Day Service`,
+      description: t.seoDescription || `Mobile notary in ${t.name}, TX and ${t.county} County. We come to your home, office or hospital, 7 days a week. Online notary too. Texas commissioned, bonded and insured. Call ${SITE.phone}.`,
       alternates: { canonical: `/${t.slug}` },
     };
   return {};

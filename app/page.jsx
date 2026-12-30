@@ -6,9 +6,9 @@ import { Guarantee, ValueStack, GUARANTEE } from "@/components/Offer";
 import { HowItWorks } from "@/components/HowItWorks";
 
 export const metadata = {
-  title: { absolute: "Mobile Notary Austin TX | Same Day, 7 Days | The ATX Notary" },
+  title: { absolute: "Notary Austin TX | Same Day Notary Near You | The ATX Notary" },
   description:
-    "Austin mobile and online notary. We come to your home, office or hospital room the same day, or notarize online by video. Texas commissioned, bonded and insured. Call (352) 443-6272.",
+    "Need a notary near you in Austin, TX? We come to your home, office or hospital room the same day, or notarize online by video. Texas commissioned, bonded and insured. Call (352) 443-6272.",
   alternates: { canonical: "/" },
 };
 
@@ -20,6 +20,7 @@ const faqs = [
   GUARANTEE.faq,
   ["Can I get notarized online instead?", "Yes. Texas allows online notarization by a commissioned Texas online notary over live video. You need a phone or computer with a camera, a valid ID and your document as a PDF."],
   ["Are you licensed, bonded and insured?", `Yes. ${SITE.commissionText}`],
+  ["Where can I find a notary near me in Austin?", "You do not have to go anywhere. One of our notaries comes to your home, office, hospital room or a coffee shop near you, often the same day. If you would rather not wait, you can be notarized online by video in about 15 minutes."],
   ["Is there a notary open on weekends in Austin?", "Yes. We are open 7 days a week, 6am to 10pm, including weekends and most holidays."],
 ];
 
