@@ -22,8 +22,8 @@ export default function Page() {
           <h2>What is collected automatically</h2>
           <p>We use Google Analytics to see which pages people visit, how they found us, their approximate location and device, and whether they tapped to call, text or book.</p>
           <h2>Facebook and Instagram ads</h2>
-          <p>We use the Meta Pixel, a tool from the company that runs Facebook and Instagram. It uses cookies and tells Meta that a browser visited certain pages, tapped to call or text, or finished a booking. Meta may connect that to a Facebook or Instagram account. We use it to show our ads to people who visited this website and to see if our ads work.</p>
-          <p>We do not send Meta your name, email, phone number, address or chat answers. We do not use the pixel on our pages about hospitals, care homes, jails, healthcare documents, divorce, wills or powers of attorney.</p>
+          <p>We use the Meta Pixel, a tool from the company that runs Facebook and Instagram. It uses cookies and tells Meta that a browser visited pages on this website, tapped to call or text, or finished a booking. Meta may connect that to a Facebook or Instagram account. We use it to show our ads to people who visited this website and to see if our ads work.</p>
+          <p>We do not send Meta your name, email, phone number, address or chat answers. We also leave the pixel off our pages about hospitals, care homes and healthcare documents.</p>
           <p>You can turn it off here. We also turn it off when your browser sends a Global Privacy Control signal.</p>
           <MetaOptOut />
           <p>You can also change what ads you see in your Facebook and Instagram settings.</p>

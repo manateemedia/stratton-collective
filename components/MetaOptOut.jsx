@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { META_OPT_OUT } from "@/lib/metaPages";
+import { META_OPT_OUT } from "@/lib/metaRules";
 
 export default function MetaOptOut() {
   const [off, setOff] = useState(false);

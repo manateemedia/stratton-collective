@@ -8,6 +8,7 @@ import ChatQuiz from "@/components/ChatQuiz";
 import { IMG, img } from "@/lib/images";
 import PostPing from "@/components/PostPing";
 import MetaPixel from "@/components/MetaPixel";
+import { META_SKIP } from "@/lib/metaPages";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -90,7 +91,7 @@ export default function RootLayout({ children }) {
         <JsonLd data={business} />
         <JsonLd data={website} />
         <Analytics />
-        <MetaPixel id={SITE.metaPixelId} />
+        {SITE.metaPixelId && <MetaPixel id={SITE.metaPixelId} skip={META_SKIP} />}
       </body>
     </html>
   );
